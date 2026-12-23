@@ -1,0 +1,2117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>When a marketer asks AI which design tool to buy, what does it recommend? | Mansi Srivastava</title>
+  <meta name="description" content="I asked 3 AI assistants 15 questions a marketing team would really ask, 5 times each. Out of 90 answers across 6 buying questions, AI mentioned Adobe Express in 45 of them and recommended it in none." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="When a marketer asks AI which design tool to buy, what does it recommend?" />
+  <meta property="og:description" content="Canva was recommended 19 times out of 90 buying answers. Adobe Express was mentioned in 45 and recommended in 0." />
+  <meta property="og:url" content="https://mansi-srivastava-pmmportfolio.netlify.app/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="When a marketer asks AI which design tool to buy, what does it recommend?" />
+  <meta name="twitter:description" content="An independent AI search study by Mansi Srivastava: 15 realistic buyer questions asked 5 times to 3 AI assistants." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FBFAF7;
+      --white: #FFFFFF;
+      --ink: #15151C;
+      --ink-2: #3F3F4A;
+      --muted: #6B6B78;
+      --line: #E8E6DF;
+
+      /* Three Brand Accents Only */
+      --green: #12A150;
+      --green-soft: #E7F7EE;
+      --green-mid: #86E0AC;
+      --red: #FF3D57;
+      --red-soft: #FFF0F2;
+      --red-border: #FFC4CD;
+      --purple: #7B4DFF;
+      --purple-soft: #F1ECFF;
+      --purple-border: #D9CCFF;
+
+      --card-shadow: 0 10px 30px rgba(21, 21, 28, 0.055), 0 1px 3px rgba(21, 21, 28, 0.04);
+      --radius: 20px;
+
+      --display: 'Bricolage Grotesque', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    button { font-family: var(--sans); cursor: pointer; }
+
+    .wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ================= TOP BAR ================= */
+    .topbar {
+      background: var(--bg);
+      padding: 18px 0 10px;
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .author-lockup {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .author-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .author-role {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-pill:hover { transform: translateY(-1px); }
+    .btn-pill.outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid #2A2A35;
+    }
+    .btn-pill.filled {
+      background: var(--ink);
+      color: #FFFFFF;
+      border: 1.5px solid var(--ink);
+    }
+
+    /* STICKY SECTION NAV: HIDDEN ON FIRST SCREEN, REVEALS ON SCROLL */
+    .sticky-menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(251, 250, 247, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 4px 16px rgba(21, 21, 28, 0.04);
+      transform: translateY(-105%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .sticky-menu.scrolled {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .menu-inner {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      height: 42px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .menu-inner::-webkit-scrollbar { display: none; }
+    .menu-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .menu-link:hover { color: var(--ink); }
+    .menu-link.active {
+      color: var(--ink);
+      border-bottom-color: var(--purple);
+    }
+
+    /* ================= FIRST SCREEN (HERO) ================= */
+    .hero-sec {
+      background: var(--bg);
+      padding: 28px 0 48px;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    .purple-pill {
+      display: inline-block;
+      background: var(--purple-soft);
+      color: var(--purple);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero-h1 {
+      font-family: var(--display);
+      font-size: clamp(32px, 3.8vw, 46px);
+      font-weight: 800;
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin: 0 0 20px;
+    }
+
+    .hero-num-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .num-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: 0 12px 32px rgba(21, 21, 28, 0.055), 0 1px 2px rgba(21, 21, 28, 0.03);
+      border: none;
+    }
+    .num-card-brand {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .num-card-val {
+      font-family: var(--display);
+      font-size: 62px;
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+    .num-card-val.green { color: var(--green); }
+    .num-card-val.red { color: var(--red); }
+    .num-card-desc {
+      font-size: 14px;
+      line-height: 1.42;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    @keyframes shakeZero {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      45% { transform: translateX(6px); }
+      70% { transform: translateX(-3px); }
+      88% { transform: translateX(3px); }
+    }
+    .shake-once {
+      animation: shakeZero 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97) 1;
+    }
+
+    .take-line {
+      border-left: 3.5px solid var(--red);
+      padding-left: 14px;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink);
+      margin: 0 0 10px;
+    }
+    .take-line .red-part { color: var(--red); }
+
+    .hero-meta-line {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+      letter-spacing: -0.005em;
+    }
+
+    /* HERO RIGHT: REAL GEMINI CHAT + 5 PLAYFUL FLOATING SHAPES */
+    .hero-chat-stage {
+      position: relative;
+      padding: 42px 24px 104px;
+    }
+
+    .shape {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes driftA {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(8px, -16px) rotate(5deg); }
+    }
+    @keyframes driftB {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-10px, 14px); }
+    }
+    @keyframes driftC {
+      0%, 100% { transform: translate(0, 0) rotate(-6deg); }
+      50% { transform: translate(12px, -14px) rotate(4deg); }
+    }
+    @keyframes driftD {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-12px, -14px); }
+    }
+    @keyframes driftE {
+      0%, 100% { transform: translate(0, 0) rotate(9deg); }
+      50% { transform: translate(14px, 10px) rotate(14deg); }
+    }
+
+    .shape-sq {
+      top: 4px;
+      left: 0;
+      width: 66px;
+      height: 66px;
+      border-radius: 18px;
+      background: var(--purple);
+      animation: driftA 6s ease-in-out infinite;
+    }
+    .shape-circle {
+      top: 18px;
+      right: 12px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #FBBF24;
+      animation: driftB 6s ease-in-out infinite 0.7s;
+    }
+    .shape-tri {
+      bottom: 24px;
+      left: 6px;
+      width: 0;
+      height: 0;
+      border-left: 28px solid transparent;
+      border-right: 28px solid transparent;
+      border-bottom: 50px solid var(--green);
+      animation: driftC 6s ease-in-out infinite 1.2s;
+    }
+    .shape-ring {
+      bottom: 32px;
+      right: 2px;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 10px solid #F43F6E;
+      animation: driftD 6s ease-in-out infinite 0.4s;
+    }
+    .shape-pill {
+      bottom: 4px;
+      left: 34%;
+      width: 84px;
+      height: 26px;
+      border-radius: 999px;
+      background: #22A6F2;
+      animation: driftE 6s ease-in-out infinite 1.6s;
+    }
+
+    .hero-chat-card {
+      position: relative;
+      z-index: 2;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: 0 18px 44px rgba(21, 21, 28, 0.075), 0 2px 6px rgba(21, 21, 28, 0.03);
+      border: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .hero-chat-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .chat-fade {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .chat-fade.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .hero-q-bubble {
+      align-self: flex-end;
+      max-width: 90%;
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 13px 16px;
+      border-radius: 16px 16px 4px 16px;
+      font-size: 14.5px;
+      line-height: 1.48;
+    }
+    .hero-a-bubble {
+      align-self: flex-start;
+      max-width: 96%;
+      background: #F4F3EE;
+      color: var(--ink);
+      padding: 15px 17px;
+      border-radius: 4px 16px 16px 16px;
+      font-size: 15px;
+      line-height: 1.62;
+    }
+    .hero-a-role {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .hl-green {
+      background: var(--green-soft);
+      color: #0B7A3B;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+    .ul-red {
+      text-decoration: underline;
+      text-decoration-color: var(--red);
+      text-decoration-thickness: 2.5px;
+      text-underline-offset: 4px;
+      color: var(--ink-2);
+    }
+    .yellow-tag {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FEF3C7;
+      color: #92400E;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid #FDE68A;
+    }
+
+    /* ================= 3 SUMMARY JUMP CARDS UNDER FIRST SCREEN ================= */
+    .jump-strip {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .jump-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: 0 12px 32px rgba(21, 21, 28, 0.055), 0 1px 2px rgba(21, 21, 28, 0.03);
+      border: none;
+      border-top: 4px solid var(--green);
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .jump-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(21, 21, 28, 0.08);
+    }
+    .jump-card.green { border-top-color: var(--green); }
+    .jump-card.purple { border-top-color: var(--purple); }
+    .jump-card.red { border-top-color: var(--red); }
+
+    .jump-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .jump-card.green .jump-kicker { color: var(--green); }
+    .jump-card.purple .jump-kicker { color: var(--purple); }
+    .jump-card.red .jump-kicker { color: var(--red); }
+
+    .jump-body {
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink);
+      margin: 0;
+    }
+    .jump-cta {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .hero-disclaimer {
+      margin: 18px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ================= SHARED SECTION RHYTHM ================= */
+    .sec-pad { padding: 84px 0; }
+    .bg-white { background: var(--white); }
+    .bg-warm { background: var(--bg); }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .sec-h2 {
+      font-family: var(--display);
+      font-size: clamp(28px, 3.2vw, 40px);
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      margin: 0 0 14px;
+      color: var(--ink);
+      max-width: 28ch;
+    }
+    .sec-sub {
+      font-size: 17px;
+      color: var(--ink-2);
+      margin: 0 0 32px;
+      max-width: 64ch;
+    }
+    .note {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 68ch;
+    }
+    .txt-green { color: var(--green); font-weight: 700; }
+    .txt-red { color: var(--red); font-weight: 700; }
+    .txt-purple { color: var(--purple); font-weight: 700; }
+
+    /* ================= SECTION 2: 90-DOT GRIDS ================= */
+    .dots-key-line {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .dots-stage {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+      margin: 0 0 24px;
+    }
+    .dot-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .dot-panel-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .dot-brand {
+      font-family: var(--display);
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .dot-total-tag {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .dot-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 16px);
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #D4D3CE;
+      transform: scale(0.6);
+      opacity: 0.35;
+      transition: background-color 0.35s ease, transform 0.35s ease, opacity 0.35s ease;
+    }
+    .dot.filled {
+      transform: scale(1);
+      opacity: 1;
+    }
+    .dot.canva-rec.filled { background: var(--green); }
+    .dot.canva-ment.filled { background: var(--green-mid); }
+    .dot.exp-ment.filled { background: #4A4A5A; }
+    .dot.empty.filled {
+      background: #CFCED6;
+      transform: scale(0.36);
+      opacity: 0.7;
+    }
+    .express-combo {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      flex-wrap: nowrap;
+    }
+    .big-zero-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      flex-shrink: 0;
+    }
+    .big-zero-num {
+      font-family: var(--display);
+      font-size: clamp(72px, 7.2vw, 98px);
+      font-weight: 800;
+      line-height: 0.88;
+      letter-spacing: -0.04em;
+      color: var(--red);
+    }
+    .big-zero-num.canva-num { color: var(--green); }
+    .big-zero-label {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--red);
+      margin-top: 8px;
+    }
+    .big-zero-label.canva-label { color: var(--green); }
+    .big-zero-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .dot-stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .dot-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+    }
+    .dot-stat-pill.rec-canva {
+      background: var(--green-soft);
+      border-color: #B7EACD;
+      color: #0B7A3B;
+    }
+    .dot-stat-pill.rec-zero {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+      color: var(--red);
+    }
+    .mini-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* ================= SECTION 3: ANNOTATED PERPLEXITY CHAT ================= */
+    .real-chat-stage {
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .q-bubble-meta {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      align-self: flex-end;
+      margin-bottom: -10px;
+    }
+    .q-bubble-right {
+      align-self: flex-end;
+      max-width: 78%;
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 16px 20px;
+      border-radius: 20px 20px 4px 20px;
+      font-size: 16.5px;
+      line-height: 1.5;
+      box-shadow: 0 8px 24px rgba(21, 21, 28, 0.12);
+    }
+    .a-bubble-left {
+      align-self: flex-start;
+      max-width: 90%;
+      background: var(--white);
+      border: 1px solid rgba(21, 21, 28, 0.06);
+      padding: 24px 26px;
+      border-radius: 4px 20px 20px 20px;
+      font-size: 18px;
+      line-height: 1.72;
+      color: var(--ink);
+      box-shadow: var(--card-shadow);
+    }
+    .a-bubble-meta {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .arrow-callout {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--red);
+      background: var(--red-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .chat-fact-caption {
+      margin-top: 24px;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink);
+      max-width: 58ch;
+    }
+
+    /* ================= SECTION 4: TWO MORE THINGS ================= */
+    .tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 24px;
+    }
+    .color-tile {
+      border-radius: var(--radius);
+      padding: 32px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .color-tile.green-top { border-top: 4px solid var(--green); }
+    .color-tile.purple-top { border-top: 4px solid var(--purple); }
+    .tile-num {
+      font-family: var(--display);
+      font-size: clamp(44px, 5vw, 60px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+    .color-tile.green-top .tile-num { color: var(--green); }
+    .color-tile.purple-top .tile-num { color: var(--purple); }
+    .tile-headline {
+      font-family: var(--display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .tile-q-highlight {
+      background: var(--white);
+      border-left: 3.5px solid var(--green);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.45;
+      margin: 2px 0;
+    }
+    .tile-body {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink-2);
+      margin: 4px 0 0;
+    }
+
+    /* ================= SECTION 4B: WHY BLOCK ================= */
+    .why-card {
+      background: var(--white);
+      border: 1px solid rgba(21, 21, 28, 0.05);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-top: 24px;
+      max-width: 860px;
+      box-shadow: var(--card-shadow);
+    }
+    .why-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin: 0 0 22px;
+    }
+    .why-row-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 16px;
+      margin-bottom: 7px;
+    }
+    .why-label {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .why-sub {
+      font-size: 14px;
+      color: var(--muted);
+      display: block;
+      font-weight: 400;
+      margin-top: 2px;
+    }
+    .why-count {
+      font-family: var(--display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .why-count.purple { color: var(--purple); }
+    .why-count.low { color: var(--red); }
+    .why-track {
+      height: 12px;
+      background: #EFEDE7;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .why-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--purple);
+    }
+    .why-fill.green { background: var(--green); }
+    .why-fill.red { background: var(--red); }
+    .why-takeaway {
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 16.5px;
+      line-height: 1.6;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    /* ================= SECTION 5: TWO MOVES & TARGET AUDIT ================= */
+    .pmm-bridge {
+      font-family: var(--display);
+      font-size: clamp(21px, 2.3vw, 26px);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+      margin: 0 0 10px;
+      max-width: 52ch;
+    }
+    .priority-callout {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--green);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin: 0 0 28px;
+      max-width: 860px;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink-2);
+      box-shadow: var(--card-shadow);
+    }
+    .priority-callout strong { color: var(--ink); }
+
+    .moves-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .move-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .move-big-num {
+      font-family: var(--display);
+      font-size: 48px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--purple);
+      letter-spacing: -0.04em;
+    }
+    .move-card h3 {
+      font-family: var(--display);
+      font-size: 23px;
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--ink);
+    }
+    .move-p {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink-2);
+      margin: 0;
+    }
+    .pmm-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pmm-row {
+      font-size: 15.5px;
+      line-height: 1.5;
+      color: var(--ink-2);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .pmm-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .pmm-k {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--purple);
+      margin-bottom: 2px;
+    }
+    .pmm-row.hear {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .pmm-row.hear .pmm-k { color: var(--green); }
+    .move-target-line {
+      font-size: 15px;
+      color: var(--ink);
+      margin: 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+    .move-strips {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 4px;
+    }
+    .strip {
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .strip.giveup {
+      background: var(--purple-soft);
+      color: #3B208A;
+    }
+    .strip.stopif {
+      background: var(--red-soft);
+      color: #88132B;
+    }
+    .strip-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .target-audit-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin-top: 28px;
+      box-shadow: var(--card-shadow);
+    }
+    .target-audit-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .target-audit-card h3 {
+      font-family: var(--display);
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--ink);
+    }
+    .target-audit-cols {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 24px;
+      margin-top: 20px;
+    }
+    .target-col-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .target-col-label.miss { color: var(--red); }
+    .target-col-label.brief { color: var(--green); }
+    .target-pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .target-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--ink);
+      transition: border-color 0.15s ease;
+    }
+    .target-pill:hover { border-color: var(--ink); }
+    .target-pill.miss {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+    }
+    .target-pill .t-counts { font-size: 13px; color: var(--muted); }
+    .target-pill.miss .t-zero { color: var(--red); font-weight: 700; }
+
+    /* ================= SECTIONS 6 & 7: QUESTIONS & METHOD ================= */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 24px;
+    }
+    .filter-btn {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+    .filter-btn:hover { border-color: var(--ink); }
+    .filter-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .q-row {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 0 22px;
+      box-shadow: 0 2px 10px rgba(21, 21, 28, 0.03);
+    }
+    .q-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 18px 0;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .q-text {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.45;
+      max-width: 68ch;
+    }
+    .q-toggle {
+      font-size: 20px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .q-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--muted);
+    }
+    .tag.canva { background: var(--green-soft); color: #0B7A3B; }
+    .tag.firefly { background: var(--purple-soft); color: var(--purple); }
+    .tag.express { background: var(--red-soft); color: var(--red); }
+    .tag.figma { background: #EDEDF2; color: var(--ink-2); }
+
+    .q-detail { display: none; padding: 0 0 22px; }
+    .q-row.open .q-detail {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .ex-item { padding-top: 14px; border-top: 1px solid var(--line); }
+    .ex-head { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+    .ex-quote { font-size: 15px; line-height: 1.55; color: var(--ink-2); margin: 0 0 8px; }
+    .ex-meta { font-size: 13.5px; color: var(--muted); }
+
+    details.method-box {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      margin-top: 48px;
+      box-shadow: var(--card-shadow);
+    }
+    details.method-box > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--display);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    details.method-box > summary::-webkit-details-marker { display: none; }
+    .summary-hint {
+      font-family: var(--sans);
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--purple);
+    }
+    .method-content {
+      margin-top: 26px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+    .method-block h3 {
+      font-family: var(--display);
+      font-size: 19px;
+      font-weight: 700;
+      margin: 0 0 10px;
+    }
+    .limits-list {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--ink-2);
+      font-size: 16px;
+      max-width: 68ch;
+    }
+    .mini-charts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+    }
+    .mini-bar-item { margin-bottom: 14px; }
+    .mini-bar-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 15px;
+      margin-bottom: 6px;
+      color: var(--ink-2);
+    }
+    .mini-bar-track {
+      height: 10px;
+      background: #EFEDE7;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .mini-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: #8E8E9E;
+    }
+    .mini-bar-fill.accent { background: var(--green); }
+
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    table.audit-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+    }
+    table.audit-table th {
+      text-align: left;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 10px 12px 10px 0;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    table.audit-table td {
+      padding: 10px 12px 10px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink-2);
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      padding: 48px 0;
+      font-size: 16px;
+      color: var(--ink-2);
+    }
+    .foot-closing {
+      font-family: var(--display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 10px;
+    }
+    .foot-closing a {
+      color: var(--green);
+      text-decoration: none;
+    }
+    .foot-closing a:hover { text-decoration: underline; }
+    .foot-meta {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* ================= RESPONSIVE (< 960px & PHONE < 768px) ================= */
+    @media (max-width: 960px) {
+      .hero-grid, .dots-stage, .tiles-grid, .moves-grid, .target-audit-cols, .mini-charts, .q-row.open .q-detail {
+        grid-template-columns: 1fr;
+      }
+      .jump-strip { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 767px) {
+      body { font-size: 16px; }
+      .wrap { padding: 0 18px; }
+      .sec-pad { padding: 60px 0; }
+      .hero-sec { padding: 14px 0 36px; }
+      .shape { display: none !important; }
+      .hero-chat-stage { padding: 0; }
+      .hero-num-cards { gap: 12px; }
+      .num-card { padding: 16px; }
+      .num-card-val { font-size: 52px; }
+      .dot-card { padding: 20px; }
+      .dot-grid { grid-template-columns: repeat(10, 15px); gap: 5px; }
+      .dot { width: 15px; height: 15px; }
+      .express-combo { flex-wrap: wrap; gap: 16px; }
+      .big-zero-num { font-size: 64px; }
+      .q-bubble-right, .a-bubble-left { max-width: 100%; }
+      .move-card, .color-tile, .why-card, .target-audit-card { padding: 22px; }
+      .why-row-top { grid-template-columns: 1fr; gap: 4px; }
+      .q-row { padding: 0 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .shape { animation: none !important; }
+      .shake-once { animation: none !important; }
+      .chat-fade { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .dot { transform: scale(1); opacity: 1; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="author-lockup">
+        <span class="author-name">Mansi Srivastava</span>
+      </div>
+      <div class="top-actions">
+        <a href="mailto:srimansi908@gmail.com" class="btn-pill filled">Email me</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY SECTION MENU -->
+  <nav class="sticky-menu" id="sticky-menu" aria-label="Study sections">
+    <div class="wrap menu-inner">
+      <a href="#finding" class="menu-link" data-step="finding">What I found</a>
+      <a href="#example" class="menu-link" data-step="example">Example</a>
+      <a href="#why" class="menu-link" data-step="why">Why</a>
+      <a href="#moves" class="menu-link" data-step="moves">What I'd do</a>
+      <a href="#questions" class="menu-link" data-step="questions">All 15 questions</a>
+      <a href="#method" class="menu-link" data-step="method">How I did it</a>
+    </div>
+  </nav>
+
+  <!-- ==================== FIRST SCREEN (LIGHT HERO) ==================== -->
+  <section class="hero-sec" id="question">
+    <div class="wrap">
+      <div class="hero-grid">
+        <!-- LEFT SIDE (~55%) -->
+        <div>
+          <span class="purple-pill">PROJECT 1 &middot; AI SEARCH STUDY &middot; DEC 2026</span>
+          <h1 class="hero-h1">When a marketer asks AI which design tool to buy, what does it recommend?</h1>
+
+          <div class="hero-num-cards">
+            <div class="num-card">
+              <div class="num-card-brand">Canva</div>
+              <div class="num-card-val green" id="hero-count-19">19</div>
+              <p class="num-card-desc">times recommended, out of 90 buying answers</p>
+            </div>
+            <div class="num-card">
+              <div class="num-card-brand">Adobe Express</div>
+              <div class="num-card-val red" id="hero-zero">0</div>
+              <p class="num-card-desc">times recommended, though mentioned in 45</p>
+            </div>
+          </div>
+
+          <p class="take-line">
+            AI knows Express exists. <span class="red-part">It doesn't know when to choose it.</span>
+          </p>
+          <p class="hero-meta-line">
+            3 AI assistants &middot; 15 realistic buyer questions &middot; asked 5 times each &middot; 57 answers checked by hand
+          </p>
+        </div>
+
+        <!-- RIGHT SIDE: REAL GEMINI CHAT + 5 PLAYFUL SHAPES -->
+        <div class="hero-chat-stage">
+          <span class="shape shape-sq" aria-hidden="true"></span>
+          <span class="shape shape-circle" aria-hidden="true"></span>
+          <span class="shape shape-tri" aria-hidden="true"></span>
+          <span class="shape shape-ring" aria-hidden="true"></span>
+          <span class="shape shape-pill" aria-hidden="true"></span>
+
+          <div class="hero-chat-card" aria-label="Real answer from Gemini to one of the buying questions">
+            <div class="hero-chat-kicker">A REAL ANSWER FROM THE STUDY</div>
+
+            <div class="hero-q-bubble chat-fade" id="hero-q">
+              I'm not a designer but need to make presentations, posters and short videos. What do you suggest?
+            </div>
+
+            <div class="hero-a-bubble chat-fade" id="hero-a">
+              <span class="hero-a-role">Gemini (exact words)</span>
+              ...1. The Best All-in-One Solution: <span class="hl-green">Canva</span>. If you only want to learn and manage one platform, choose <span class="hl-green">Canva</span> <span class="ul-red">(or its main competitor, Adobe Express)</span>...
+            </div>
+
+            <span class="yellow-tag chat-fade" id="hero-tag">Express, in brackets</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 SUMMARY JUMP CARDS UNDER FIRST SCREEN -->
+      <div class="jump-strip">
+        <a href="#questions" class="jump-card green">
+          <span class="jump-kicker">1 &middot; WHAT I FOUND</span>
+          <p class="jump-body">Express is in half the answers and is the recommendation in none.</p>
+          <span class="jump-cta">See the 15 questions &rarr;</span>
+        </a>
+        <a href="#why" class="jump-card purple">
+          <span class="jump-kicker">2 &middot; WHY</span>
+          <p class="jump-body">In 25 of 45 mentions, AI calls Express a Canva alternative.</p>
+          <span class="jump-cta">See how AI describes it &rarr;</span>
+        </a>
+        <a href="#moves" class="jump-card red">
+          <span class="jump-kicker">3 &middot; WHAT I'D DO</span>
+          <p class="jump-body">Get Express named on copyright-safe ads, where Adobe already wins 7 of 15.</p>
+          <span class="jump-cta">See my two moves &rarr;</span>
+        </a>
+      </div>
+
+      <p class="hero-disclaimer">
+        Independent personal study. Not connected to Adobe, Canva, Figma or my employer.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== 2. THE FINDING: 90-DOT GRIDS ==================== -->
+  <section id="finding" class="sec-pad bg-white">
+    <div class="wrap reveal">
+      <h2 class="sec-h2">
+        Out of 90 answers across 6 buying questions, AI mentioned Adobe Express in 45 of them and recommended it in <span class="txt-red">none</span>.
+      </h2>
+      <p class="sec-sub">
+        Adobe Express is Adobe's answer to Canva. <span class="txt-green">Canva</span> was mentioned in <strong>79 of the same 90</strong> answers and recommended in <strong>19 of 90</strong>.
+      </p>
+
+      <div class="dots-key-line">
+        <span>Each dot = 1 of the 90 buying answers.</span>
+        <span>Big dot = tool named.</span>
+        <span>Tiny dot = not named.</span>
+      </div>
+
+      <div class="dots-stage" id="dots-stage">
+        <!-- CANVA 90 DOTS + BIG GREEN 19 -->
+        <div class="dot-card">
+          <div class="dot-panel-head">
+            <span class="dot-brand txt-green">Canva</span>
+            <span class="dot-total-tag">90 answers</span>
+          </div>
+          <div class="express-combo">
+            <div class="dot-grid" id="grid-canva" role="img" aria-label="90 dots for Canva: 19 recommended in green, 60 mentioned in light green, 11 not named"></div>
+            <div class="big-zero-box">
+              <span class="big-zero-num canva-num">19</span>
+              <span class="big-zero-label canva-label">recommended</span>
+              <span class="big-zero-sub">out of 90 buying answers</span>
+            </div>
+          </div>
+          <div class="dot-stats-row">
+            <span class="dot-stat-pill rec-canva"><span class="mini-swatch" style="background:var(--green);"></span><strong>19</strong> recommended</span>
+            <span class="dot-stat-pill"><span class="mini-swatch" style="background:var(--green-mid);"></span><strong>60</strong> mentioned only</span>
+            <span class="dot-stat-pill"><span class="mini-swatch" style="background:#CFCED6; transform:scale(0.65);"></span>11 not named</span>
+          </div>
+        </div>
+
+        <!-- ADOBE EXPRESS 90 DOTS + BIG RED 0 -->
+        <div class="dot-card">
+          <div class="dot-panel-head">
+            <span class="dot-brand">Adobe Express</span>
+            <span class="dot-total-tag">90 answers</span>
+          </div>
+          <div class="express-combo">
+            <div class="dot-grid" id="grid-express" role="img" aria-label="90 dots for Adobe Express: 45 mentioned in dark slate, 0 recommended, 45 not named"></div>
+            <div class="big-zero-box">
+              <span class="big-zero-num">0</span>
+              <span class="big-zero-label">recommended</span>
+              <span class="big-zero-sub">out of 90 buying answers</span>
+            </div>
+          </div>
+          <div class="dot-stats-row">
+            <span class="dot-stat-pill rec-zero"><span class="mini-swatch" style="background:var(--red);"></span><strong>0</strong> recommended</span>
+            <span class="dot-stat-pill"><span class="mini-swatch" style="background:#4A4A5A;"></span><strong>45</strong> mentioned only</span>
+            <span class="dot-stat-pill"><span class="mini-swatch" style="background:#CFCED6; transform:scale(0.65);"></span>45 not named</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="note">
+        "Recommended" means the answer clearly told the reader to choose one tool. Being first in a list does not count. In <strong>63 of 90</strong> answers the AI did not choose a single tool at all. One of the three assistants chose a single tool only <strong>1 time in its 30</strong> answers.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== 3. THE EXAMPLE: ANNOTATED REAL PERPLEXITY CHAT ==================== -->
+  <section id="example" class="sec-pad bg-warm">
+    <div class="wrap reveal">
+      <h2 class="sec-h2">Another real example, from Perplexity</h2>
+      <p class="sec-sub">Exact words from Perplexity on a different buying question, scored as a Canva recommendation by both the script and my blind check.</p>
+
+      <div class="real-chat-stage">
+        <span class="q-bubble-meta">Marketer's question</span>
+        <div class="q-bubble-right">
+          I run marketing for a small business with no designer. What should we use for social posts and ads?
+        </div>
+
+        <div class="a-bubble-left">
+          <span class="a-bubble-meta">Perplexity (real answer)</span>
+          ...<span class="hl-green">Canva</span> is the strongest all-around free design option for social graphics... <span class="ul-red">Adobe Express if you want a similar template-based editor</span>... If you want the most practical answer: <span class="hl-green">use Canva first</span>...
+          <div>
+            <span class="arrow-callout">&uarr; Express, framed as "a similar editor"</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="chat-fact-caption">
+        Answers like this recommended <span class="txt-green">Canva</span> <strong>19 times</strong>. None recommended <span class="txt-red">Express</span>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== 4. TWO MORE THINGS I NOTICED ==================== -->
+  <section id="noticed" class="sec-pad bg-white">
+    <div class="wrap reveal">
+      <h2 class="sec-h2">Two more things I noticed</h2>
+
+      <div class="tiles-grid">
+        <div class="color-tile green-top">
+          <div class="tile-num">7 of 15</div>
+          <div class="tile-headline">Firefly wins the copyright question.</div>
+          <div class="tile-q-highlight">"Which AI image tool can we use in paid ads without copyright trouble?"</div>
+          <p class="tile-body">
+            Adobe Firefly was recommended in <strong>7 of 15</strong> answers. Firefly is built into Express, yet Express was mentioned in only <strong>2 of 15</strong> answers and recommended in <strong>0 of 15</strong>. I counted them separately because the buyer hears two different product names.
+          </p>
+        </div>
+
+        <div class="color-tile purple-top">
+          <div class="tile-num">4 of 45</div>
+          <div class="tile-headline">Express in big-company answers.</div>
+          <p class="tile-body">
+            On the 3 big-company questions, all <strong>45 of 45 big-company answers</strong> recommended a mix of tools. <span class="txt-green">Canva</span> appeared in <strong>27 of 45 big-company answers</strong>, Adobe Creative Cloud in <strong>23 of 45 big-company answers</strong>, and Adobe Express in just <strong>4 of 45 big-company answers</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4B. WHY AI MENTIONS EXPRESS YET NEVER RECOMMENDS IT ==================== -->
+  <section id="why" class="sec-pad bg-warm">
+    <div class="wrap reveal">
+      <h2 class="sec-h2">Why AI mentions Express, yet never recommends it</h2>
+      <p class="sec-sub" style="margin-bottom:0;">
+        Across all <strong>45 Express mentions</strong> in the 90 buying answers, here is how AI actually described it.
+      </p>
+
+      <div class="why-card">
+        <div class="why-list">
+          <div>
+            <div class="why-row-top">
+              <div class="why-label">
+                Framed as a Canva alternative or backup
+                <span class="why-sub">Listed as "Canva or Adobe Express", "Canva's closest rival", or "a similar template-based editor"</span>
+              </div>
+              <span class="why-count purple">25 of 45 Express mentions</span>
+            </div>
+            <div class="why-track"><div class="why-fill" style="width: 55.6%;"></div></div>
+          </div>
+
+          <div>
+            <div class="why-row-top">
+              <div class="why-label">
+                Linked to Adobe Firefly
+                <span class="why-sub">Mostly for AI template generation, rarely tied to safe paid ads</span>
+              </div>
+              <span class="why-count">19 of 45 Express mentions</span>
+            </div>
+            <div class="why-track"><div class="why-fill green" style="width: 42.2%;"></div></div>
+          </div>
+
+          <div>
+            <div class="why-row-top">
+              <div class="why-label">
+                Connected to copyright or AI safety
+                <span class="why-sub">Mostly on the one question that asks about legal concerns</span>
+              </div>
+              <span class="why-count low">7 of 45 Express mentions</span>
+            </div>
+            <div class="why-track"><div class="why-fill red" style="width: 15.6%;"></div></div>
+          </div>
+        </div>
+
+        <p class="note" style="margin:0 0 16px;">
+          One answer can fall into more than one group, so these counts add up to more than 45.
+        </p>
+
+        <p class="why-takeaway">
+          <strong>AI links Express to Firefly in 19 of 45 Express mentions, yet connects it to ad safety in only 7.</strong> So AI already knows Firefly is inside Express; it just doesn't carry the "safe for ads" point across. More often than not (<strong>25 of 45 Express mentions</strong>), AI describes Express as a Canva backup instead of a product with its own job.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. THE TWO MOVES & MOVE 1 TARGET LIST ==================== -->
+  <section id="moves" class="sec-pad bg-white">
+    <div class="wrap reveal">
+      <h2 class="sec-h2">What I'd test first if I worked on Express</h2>
+      <p class="pmm-bridge">
+        Give Express its own clear job, instead of letting AI file it under "Canva backup".
+      </p>
+      <p class="sec-sub" style="margin-bottom:20px;">
+        These are positioning proposals based on what AI says. They are not results, and I have not tested them with buyers.
+      </p>
+
+      <div class="priority-callout">
+        <strong>If I could do only one, I'd start with Move 1.</strong> Adobe already wins the copyright question (Firefly is recommended in <strong>7 of 15</strong> answers), so the trust already exists and only the Express name is missing. Move 2 depends on partners and Adobe's GenStudio plans, while Move 1 is mostly Adobe's own wording.
+      </div>
+
+      <div class="moves-grid">
+        <article class="move-card">
+          <div class="move-big-num">1</div>
+          <h3>Get Express named when the question is about copyright-safe ads.</h3>
+
+          <div class="pmm-rows">
+            <div class="pmm-row">
+              <span class="pmm-k">Who it's for</span>
+              Marketing teams that run paid ads and worry about using AI images.
+            </div>
+            <div class="pmm-row">
+              <span class="pmm-k">What AI tells them today</span>
+              Firefly is the safe AI. Express is a Canva alternative.
+            </div>
+            <div class="pmm-row hear">
+              <span class="pmm-k">What I want them to hear</span>
+              Express is the easy design tool where the AI images are safe to use in ads.
+            </div>
+            <div class="pmm-row">
+              <span class="pmm-k">Why they'd believe it</span>
+              Firefly is built into Express, and Adobe says Firefly is trained on licensed content, such as Adobe Stock, and public domain content where copyright has expired (<a href="https://helpx.adobe.com/legal/product-descriptions/adobe-firefly.html" target="_blank" rel="noopener noreferrer" style="color:var(--green); font-weight:600;">Adobe Firefly terms &nearr;</a>).
+            </div>
+            <div class="pmm-row">
+              <span class="pmm-k">Where I'd say it</span>
+              Adobe Express web pages, the 3 independent comparison sites below that name Firefly but skip Express (plus 2 non-rival marketing blogs), and a one-page guide for sales reps.
+            </div>
+          </div>
+
+          <p class="move-target-line">
+            <strong>Target:</strong> Express recommended in at least <strong>3 of 15</strong> answers on this question when repeated next quarter. Today it is <strong>0 of 15</strong>.
+          </p>
+          <div class="move-strips">
+            <div class="strip giveup">
+              <span class="strip-label">I'd give up</span>
+              Trying to beat Canva on general "easy design for a small business" questions.
+            </div>
+            <div class="strip stopif">
+              <span class="strip-label">I'd stop if</span>
+              Marketers tell me copyright safety is not a reason they choose a design tool.
+            </div>
+          </div>
+        </article>
+
+        <article class="move-card">
+          <div class="move-big-num">2</div>
+          <h3>For big companies, be one part of the toolkit.</h3>
+
+          <div class="pmm-rows">
+            <div class="pmm-row">
+              <span class="pmm-k">Who it's for</span>
+              Big marketing teams where designers already use Adobe Creative Cloud.
+            </div>
+            <div class="pmm-row">
+              <span class="pmm-k">What AI tells them today</span>
+              You need a mix of tools. Express is rarely one of them (<strong>4 of 45 big-company answers</strong>).
+            </div>
+            <div class="pmm-row hear">
+              <span class="pmm-k">What I want them to hear</span>
+              Designers work in Creative Cloud. Everyone else makes the on-brand versions in Express.
+            </div>
+            <div class="pmm-row">
+              <span class="pmm-k">Why they'd believe it</span>
+              Creative Cloud is already in <strong>23 of 45 big-company answers</strong>, so Express rides on something AI already recommends.
+            </div>
+            <div class="pmm-row">
+              <span class="pmm-k">Where I'd say it</span>
+              Setup guides with popular file-storage and translation tools (Bynder, Lokalise), plus Creative Cloud account teams.
+            </div>
+          </div>
+
+          <p class="move-target-line">
+            <strong>Target:</strong> Express named in at least <strong>12 of 45</strong> big-company answers on the next repeat. Today it is <strong>4 of 45</strong>.
+          </p>
+          <div class="move-strips">
+            <div class="strip giveup">
+              <span class="strip-label">I'd give up</span>
+              The "replace five tools with one" pitch.
+            </div>
+            <div class="strip stopif">
+              <span class="strip-label">I'd stop if</span>
+              Adobe would rather push GenStudio to these buyers. GenStudio was named in only <strong>1 of 45 big-company answers</strong> (Firefly Services in <strong>0 of 45</strong>), so I'd ask first.
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- WHERE AI GOT ITS COPYRIGHT ANSWERS (MOVE 1 NAMED TARGETS) -->
+      <div class="target-audit-card">
+        <div class="target-audit-head">
+          <h3>Where AI got its copyright answers (Move 1 target list)</h3>
+          <span class="note" style="margin:0;">Checked December 13, 2026</span>
+        </div>
+        <p class="move-p">
+          Perplexity built all 5 of its copyright answers mainly from <strong>9 readable comparison articles</strong> (1 other quoted page timed out). All <strong>9 of 9</strong> name Adobe Firefly, yet Adobe Express is named on only <strong>3 of 9</strong> and completely missing from <strong>6 of 9</strong>. Separating independent sites from rival AI tools leaves <strong>5 realistic outreach targets</strong> (3 that skip Express completely, 2 that mention it briefly).
+        </p>
+        <p class="note" style="margin:10px 0 0;">
+          Numbers show how many times each product name appears on the page.
+        </p>
+
+        <div class="target-audit-cols">
+          <div>
+            <span class="target-col-label miss">Independent &amp; non-rival targets to brief (5 of 9)</span>
+            <div class="target-pill-list">
+              <a class="target-pill miss" href="https://thestudiodesk.com/blog/best-ai-image-tools-ad-agencies" target="_blank" rel="noopener noreferrer"><strong>thestudiodesk.com</strong> <span class="t-counts">Firefly 18 &middot; <span class="t-zero">Express 0</span></span></a>
+              <a class="target-pill miss" href="https://adtestbench.com/best/ai-image-generators-for-ads/" target="_blank" rel="noopener noreferrer"><strong>adtestbench.com</strong> <span class="t-counts">Firefly 14 &middot; <span class="t-zero">Express 0</span></span></a>
+              <a class="target-pill miss" href="https://ignitevisibility.com/ai-image-generators/" target="_blank" rel="noopener noreferrer"><strong>ignitevisibility.com</strong> <span class="t-counts">Firefly 9 &middot; <span class="t-zero">Express 0</span></span></a>
+              <a class="target-pill" href="https://systeme.io/blog/best-ai-image-generation-tools-for-marketers" target="_blank" rel="noopener noreferrer"><strong>systeme.io</strong> <span class="t-counts">Firefly 21 &middot; Express 2</span></a>
+              <a class="target-pill" href="https://metricool.com/ai-image-tools-social-media" target="_blank" rel="noopener noreferrer"><strong>metricool.com</strong> <span class="t-counts">Firefly 5 &middot; Express 1</span></a>
+            </div>
+          </div>
+          <div>
+            <span class="target-col-label" style="color:var(--muted);">Competitor's own blog, not a target (4 of 9)</span>
+            <div class="target-pill-list">
+              <a class="target-pill" href="https://pexo.ai/blog/best-ai-image-generator-for-ads-5939" target="_blank" rel="noopener noreferrer"><strong>pexo.ai</strong> <span class="t-counts">Firefly 21 &middot; Express 0</span></a>
+              <a class="target-pill" href="https://www.photoroom.com/blog/best-ai-image-generator" target="_blank" rel="noopener noreferrer"><strong>photoroom.com</strong> <span class="t-counts">Firefly 18 &middot; Express 0</span></a>
+              <a class="target-pill" href="https://getimg.ai/blog/best-ai-image-generator-for-marketing" target="_blank" rel="noopener noreferrer"><strong>getimg.ai</strong> <span class="t-counts">Firefly 16 &middot; Express 1</span></a>
+              <a class="target-pill" href="https://pikes.ai/blog/ai-image-commercial-use-licence" target="_blank" rel="noopener noreferrer"><strong>pikes.ai</strong> <span class="t-counts">Firefly 3 &middot; Express 0</span></a>
+            </div>
+          </div>
+        </div>
+
+        <p class="note" style="margin-top:16px;">
+          Note: OpenAI's 5 searched answers on this question mostly quoted raw legal terms pages (such as adobe.com and docs.midjourney.com) rather than review blogs, and Gemini answered without web search.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6 & 7. ALL 15 QUESTIONS + HOW I DID IT ==================== -->
+  <section id="questions" class="sec-pad bg-warm">
+    <div class="wrap">
+      <h2 class="sec-h2" style="max-width:none;">All 15 questions</h2>
+      <p class="note" style="margin-bottom:8px;">
+        Click any question to read short real excerpts from each AI assistant.
+      </p>
+
+      <div class="filter-row" id="q-filters">
+        <button class="filter-btn active" data-filter="all">All 15</button>
+        <button class="filter-btn" data-filter="in_scope_direct_buying">Buying 6</button>
+        <button class="filter-btn" data-filter="adjacent_stack_problem">Big company 3</button>
+        <button class="filter-btn" data-filter="comparison">Comparing two tools 3</button>
+        <button class="filter-btn" data-filter="switching">Switching 3</button>
+      </div>
+
+      <div id="q-list" class="q-list"></div>
+
+      <!-- SECTION 7: HOW I DID IT (CLOSED BY DEFAULT) -->
+      <details id="method" class="method-box">
+        <summary>
+          <span>How I did it</span>
+          <span class="summary-hint">Method, limits and 30-answer check</span>
+        </summary>
+
+        <div class="method-content">
+          <div class="method-block">
+            <h3>1. What I did and what AI built</h3>
+            <p class="move-p">
+              I wrote the 15 questions, set the rule for "recommended", checked 57 answers by hand and wrote the proposals. I used AI coding tools to build the script and this page.
+            </p>
+          </div>
+
+          <div class="method-block">
+            <h3>2. Limits</h3>
+            <ul class="limits-list">
+              <li>I wrote the 15 questions myself. They are not taken from real search data.</li>
+              <li>Asking the same question 5 times is not the same as asking 5 different buyers.</li>
+              <li>I asked the AI assistants through their developer access with web search turned on, which can differ from what people see in the regular apps.</li>
+              <li>The copyright-safe ad question naturally fits Adobe Firefly, and the 3 big-company questions naturally invite a mix of tools.</li>
+              <li>This study shows what AI says, not what human buyers do.</li>
+            </ul>
+          </div>
+
+          <div class="method-block">
+            <h3>3. The check on my counting</h3>
+            <p class="move-p">
+              After setting the counting rules on 27 early answers (with a second check from AI), I hand-checked <strong>30 of 135</strong> new answers without seeing the script's result. We agreed on <strong>27 of 30</strong> answers (<strong>14 of 15</strong> times when the script called a recommendation, and <strong>13 of 15</strong> times when it called no single tool). Re-checking the 3 disagreements showed all 3 were borderline multi-tool answers.
+            </p>
+            <p class="move-p" style="margin-top:12px;">
+              The <strong>45-Express-mentions</strong> breakdown (Canva backup, Firefly link, and safety link) was counted by keyword rules on the Express paragraphs in each answer, then spot-checked against the raw text.
+            </p>
+          </div>
+
+          <div class="method-block">
+            <h3>4. Web search and quoted websites</h3>
+            <div class="mini-charts">
+              <div>
+                <p class="note" style="margin-bottom:14px;"><strong>How often each assistant searched the web</strong> (out of 75 times asked)</p>
+                <div id="search-chart"></div>
+              </div>
+              <div>
+                <p class="note" style="margin-bottom:14px;"><strong>Most quoted websites</strong> (across the 9 questions that don't name a brand)</p>
+                <div id="domains-chart"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="method-block">
+            <h3>5. Exact AI assistant names and 30-answer check table</h3>
+            <p class="note">
+              Tested in December 2026 via OpenRouter with web search enabled: <strong>google/gemini-3.8-flash</strong>, <strong>openai/gpt-5-mini</strong>, and <strong>perplexity/sonar</strong>. Every question was sent on its own with no extra instruction (225 answers reported: 15 questions asked 5 times to each of 3 AI assistants).
+            </p>
+            <div class="table-wrap">
+              <table class="audit-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Question</th>
+                    <th>AI assistant</th>
+                    <th>Script</th>
+                    <th>My blind check</th>
+                    <th>Result</th>
+                  </tr>
+                </thead>
+                <tbody id="audit-rows"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap">
+      <p class="foot-closing">
+        Happy to walk through the data. <a href="mailto:srimansi908@gmail.com">srimansi908@gmail.com</a>
+      </p>
+      <p class="foot-meta">
+        Independent personal study. Not connected to Adobe, Canva, Figma or my employer.<br />
+        GEO Radar, by Mansi Srivastava, December 2026.
+      </p>
+    </div>
+  </footer>
+
+  <script src="./data/geo_radar_bundle.js"></script>
+  <script>
+    (function () {
+      const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // ==================== 1. FIRST-SCREEN MOTION (ONCE ON LOAD) ====================
+      const c19 = document.getElementById("hero-count-19");
+      const c0 = document.getElementById("hero-zero");
+      const hQ = document.getElementById("hero-q");
+      const hA = document.getElementById("hero-a");
+      const hTag = document.getElementById("hero-tag");
+
+      if (!prefersReduced) {
+        // Count 19 up once, then shake 0 once
+        if (c19) {
+          c19.textContent = "0";
+          let val = 0;
+          const iv = setInterval(() => {
+            val += 1;
+            c19.textContent = String(val);
+            if (val >= 19) {
+              clearInterval(iv);
+              if (c0) c0.classList.add("shake-once");
+            }
+          }, 42);
+        }
+        // Fade chat bubbles sequentially: question -> answer -> yellow tag
+        setTimeout(() => { if (hQ) hQ.classList.add("show"); }, 120);
+        setTimeout(() => { if (hA) hA.classList.add("show"); }, 520);
+        setTimeout(() => { if (hTag) hTag.classList.add("show"); }, 920);
+      } else {
+        if (hQ) hQ.classList.add("show");
+        if (hA) hA.classList.add("show");
+        if (hTag) hTag.classList.add("show");
+      }
+
+      // ==================== 2. 90-DOT GRIDS (FILL ONCE ON SCROLL) ====================
+      function buildDotGrid(containerId, counts) {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        const classes = [];
+        counts.forEach(([cls, n]) => {
+          for (let i = 0; i < n; i++) classes.push(cls);
+        });
+        el.innerHTML = classes.map((cls, i) =>
+          `<span class="dot ${cls}" style="transition-delay:${Math.min(i * 7, 500)}ms"></span>`
+        ).join("");
+      }
+
+      buildDotGrid("grid-canva", [
+        ["canva-rec", 19],
+        ["canva-ment", 60],
+        ["empty", 11]
+      ]);
+      buildDotGrid("grid-express", [
+        ["exp-ment", 45],
+        ["empty", 45]
+      ]);
+
+      let dotsDone = false;
+      function fillDots() {
+        if (dotsDone) return;
+        dotsDone = true;
+        document.querySelectorAll("#dots-stage .dot").forEach((d) => d.classList.add("filled"));
+      }
+
+      if ("IntersectionObserver" in window && !prefersReduced) {
+        const revObs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+              revObs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        document.querySelectorAll(".reveal").forEach((el) => revObs.observe(el));
+
+        const dotStage = document.getElementById("dots-stage");
+        if (dotStage) {
+          const dotObs = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) {
+              fillDots();
+              dotObs.disconnect();
+            }
+          }, { threshold: 0.18 });
+          dotObs.observe(dotStage);
+        }
+      } else {
+        document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in-view"));
+        fillDots();
+      }
+
+      // ==================== 3. STICKY MENU & OPEN METHOD ====================
+      const stickyMenu = document.getElementById("sticky-menu");
+      const menuLinks = Array.from(document.querySelectorAll(".menu-link"));
+      const sections = ["finding", "example", "why", "moves", "questions", "method"].map((id) => document.getElementById(id));
+
+      function openMethod() {
+        const m = document.getElementById("method");
+        if (m) m.open = true;
+      }
+      const navMethodLink = document.querySelector('a[data-step="method"]');
+      if (navMethodLink) navMethodLink.addEventListener("click", openMethod);
+
+      function onScroll() {
+        const y = window.scrollY;
+        const heroEl = document.getElementById("question");
+        const triggerY = heroEl ? Math.max(360, heroEl.offsetHeight - 160) : 520;
+        if (stickyMenu) stickyMenu.classList.toggle("scrolled", y > triggerY);
+        let current = "";
+        sections.forEach((sec) => {
+          if (sec && y >= sec.offsetTop - 140) current = sec.id;
+        });
+        menuLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("data-step") === current));
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      // ==================== 4. RENDER SECTIONS 6 & 7 FROM VERIFIED DATA ====================
+      const DATA = window.GEO_RADAR_DATA;
+      if (!DATA || !DATA.summary) return;
+      const S = DATA.summary;
+      const H = DATA.holdout;
+
+      function escHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function cleanExcerpt(raw, maxLen) {
+        const cleaned = String(raw || "")
+          .replace(/#{1,6}\s*/g, "")
+          .replace(/\*\*/g, "")
+          .replace(/\*/g, "")
+          .replace(/\[\d+\]/g, "")
+          .replace(/\u2014/g, ", ")
+          .replace(/\s+/g, " ")
+          .trim();
+        if (cleaned.length <= maxLen) return cleaned;
+        return cleaned.slice(0, maxLen).replace(/\s+\S*$/, "") + "...";
+      }
+
+      const BRAND_LABELS = {
+        canva: { name: "Canva", cls: "canva" },
+        adobe_express: { name: "Adobe Express", cls: "express" },
+        adobe_firefly: { name: "Adobe Firefly", cls: "firefly" },
+        adobe_cc: { name: "Adobe Creative Cloud", cls: "" },
+        figma: { name: "Figma", cls: "figma" },
+        no_single_pick: { name: "No single tool", cls: "" }
+      };
+
+      const ASSISTANTS = {
+        gemini_native: "Gemini",
+        openai_native: "GPT-5-mini",
+        perplexity_sonar: "Perplexity"
+      };
+
+      function renderQuestions(filterKey) {
+        const list = S.prompts.filter((p) => filterKey === "all" || p.scope_group === filterKey || p.intent === filterKey);
+        const wrap = document.getElementById("q-list");
+        wrap.innerHTML = list.map((p) => {
+          const tags = ["gemini_native", "openai_native", "perplexity_sonar"].map((ek) => {
+            const ce = p.consistency_by_engine[ek];
+            const pk = ce ? ce.modal_pick : "no_single_pick";
+            const info = BRAND_LABELS[pk] || BRAND_LABELS.no_single_pick;
+            const agree = ce ? ce.agreement_runs : 0;
+            const total = ce ? ce.n_runs : 5;
+            const label = pk === "no_single_pick"
+              ? `${ASSISTANTS[ek]}: No single tool, ${agree} of ${total}`
+              : `${ASSISTANTS[ek]}: ${info.name}, ${agree} of ${total}`;
+            return `<span class="tag ${info.cls}">${escHtml(label)}</span>`;
+          }).join("");
+
+          const excerpts = ["gemini_native", "openai_native", "perplexity_sonar"].map((ek) => {
+            const sm = p.samples_by_engine && p.samples_by_engine[ek];
+            if (!sm) return "";
+            const pickInfo = BRAND_LABELS[sm.explicit_pick] || BRAND_LABELS.no_single_pick;
+            const txt = cleanExcerpt(sm.short_excerpt, 220);
+            const searchTxt = sm.did_search ? `Searched the web (${sm.citation_count} links)` : "Answered without web search";
+            return `
+              <div class="ex-item">
+                <div class="ex-head">${escHtml(ASSISTANTS[ek])}: ${escHtml(pickInfo.name)}</div>
+                <p class="ex-quote">"${escHtml(txt)}"</p>
+                <div class="ex-meta">${escHtml(searchTxt)}</div>
+              </div>
+            `;
+          }).join("");
+
+          return `
+            <div class="q-row">
+              <button class="q-trigger" type="button" aria-expanded="false">
+                <div class="q-top">
+                  <div class="q-text">${escHtml(p.prompt_text)}</div>
+                  <span class="q-toggle" aria-hidden="true">+</span>
+                </div>
+                <div class="q-tags">${tags}</div>
+              </button>
+              <div class="q-detail">${excerpts}</div>
+            </div>
+          `;
+        }).join("");
+
+        wrap.querySelectorAll(".q-trigger").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const row = btn.closest(".q-row");
+            const isOpen = row.classList.toggle("open");
+            btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+            btn.querySelector(".q-toggle").textContent = isOpen ? "-" : "+";
+          });
+        });
+      }
+
+      document.querySelectorAll("#q-filters .filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#q-filters .filter-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderQuestions(btn.getAttribute("data-filter"));
+        });
+      });
+      renderQuestions("all");
+
+      const searchNames = {
+        perplexity_sonar: "Perplexity Sonar",
+        openai_native: "GPT-5-mini",
+        gemini_native: "Gemini 3.8 Flash"
+      };
+      const sortedEngines = [...(S.engines_used || [])].sort((a, b) => b.searched_runs - a.searched_runs);
+      document.getElementById("search-chart").innerHTML = sortedEngines.map((e) => {
+        const pct = Math.round((e.searched_runs / e.n_runs) * 100);
+        return `
+          <div class="mini-bar-item">
+            <div class="mini-bar-head">
+              <span>${escHtml(searchNames[e.engine] || e.requested_model)}</span>
+              <strong>${escHtml(e.searched_runs)} of ${escHtml(e.n_runs)} answers</strong>
+            </div>
+            <div class="mini-bar-track"><div class="mini-bar-fill ${pct === 100 ? 'accent' : ''}" style="width:${pct}%;"></div></div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("domains-chart").innerHTML = (S.unbranded_cited_domains || []).slice(0, 5).map((d) => {
+        const pct = Math.round((d.distinct_unbranded_prompts / 9) * 100);
+        const isCanva = d.domain.includes("canva");
+        return `
+          <div class="mini-bar-item">
+            <div class="mini-bar-head">
+              <span>${escHtml(d.domain)}</span>
+              <strong>${escHtml(d.distinct_unbranded_prompts)} of 9 questions</strong>
+            </div>
+            <div class="mini-bar-track"><div class="mini-bar-fill ${isCanva ? 'accent' : ''}" style="width:${pct}%;"></div></div>
+          </div>
+        `;
+      }).join("");
+
+      const promptMap = {};
+      (S.prompts || []).forEach((p) => { promptMap[p.prompt_id] = p.prompt_text; });
+      if (H && H.rows) {
+        document.getElementById("audit-rows").innerHTML = H.rows.map((r, idx) => {
+          const scriptLbl = (BRAND_LABELS[r.v3_pred] || { name: r.v3_pred }).name;
+          const myLbl = (BRAND_LABELS[r.mansi_blind] || { name: r.mansi_blind }).name;
+          const qShort = cleanExcerpt(promptMap[r.prompt_id] || r.prompt_id, 52);
+          return `
+            <tr style="${r.exact_match ? '' : 'background:#FFF0F2;'}">
+              <td>${idx + 1}</td>
+              <td>${escHtml(qShort)}</td>
+              <td>${escHtml(r.model)}</td>
+              <td>${escHtml(scriptLbl)}</td>
+              <td><strong>${escHtml(myLbl)}</strong></td>
+              <td><strong>${r.exact_match ? 'Agreed' : 'Different'}</strong></td>
+            </tr>
+          `;
+        }).join("");
+      }
+    })();
+  </script>
+</body>
+</html>

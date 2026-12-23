@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why people cancel LinkedIn Premium | Mansi Srivastava</title>
+  <meta name="description" content="I read 145 public posts from people who cancelled LinkedIn Premium in 2026. The biggest group said it wasn't worth the money. People on a free trial had the hardest time leaving." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Why people cancel LinkedIn Premium | Mansi Srivastava" />
+  <meta property="og:description" content="145 public 2026 cancellation posts analyzed: value gap, free-trial exit friction, and the trial screen rewrite I would test first." />
+  <meta property="og:url" content="https://mansi-srivastava-pmmportfolio.netlify.app/linkedin-premium.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0E1320;
+      --navy-card: #171E30;
+      --navy-line: rgba(255, 255, 255, 0.14);
+      --bg: #FBFAF7;
+      --white: #FFFFFF;
+      --ink: #15151C;
+      --ink-2: #3F3F4A;
+      --muted: #6B6B78;
+      --grey-light: #B8BECB;
+      --line: #E8E6DF;
+      --gold: #C9A227;
+      --gold-dark: #8C6D11;
+      --gold-soft: #FBF5E3;
+      --red: #FF3D57;
+      --red-soft: #FFF0F2;
+      --card-shadow: 0 12px 32px rgba(21, 21, 28, 0.06), 0 1px 3px rgba(21, 21, 28, 0.04);
+      --radius: 20px;
+      --display: 'Bricolage Grotesque', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans);
+      font-size: 18px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button { font-family: var(--sans); cursor: pointer; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
+
+    /* TOP SCROLL PROGRESS LINE */
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 100;
+      background: var(--gold); transition: width 0.08s linear;
+    }
+
+    /* BAND 1: DARK HERO */
+    .band-dark { background: var(--navy); color: #FFFFFF; }
+    .topbar { padding: 18px 0 10px; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand-name { font-family: var(--display); font-weight: 800; font-size: 18px; text-decoration: none; color: #FFFFFF; white-space: nowrap; }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 9px 17px;
+      border-radius: 999px; font-size: 14px; font-weight: 600; text-decoration: none;
+      white-space: nowrap; flex-shrink: 0; transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-dark-outline { border: 1.5px solid rgba(255,255,255,0.28); background: transparent; color: #FFFFFF; }
+    .btn-gold { background: var(--gold); color: #0E1320; border: 1.5px solid var(--gold); font-weight: 700; }
+    .btn-light-outline { border: 1.5px solid var(--line); background: var(--white); color: var(--ink); }
+    .btn-black { background: var(--ink); color: var(--white); border: 1.5px solid var(--ink); }
+
+    .hero { padding: 20px 0 38px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 38px; align-items: center; }
+    .small-label {
+      display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.05em;
+      text-transform: uppercase; color: var(--gold); background: rgba(201, 162, 39, 0.14);
+      border: 1px solid rgba(201, 162, 39, 0.35); padding: 5px 12px; border-radius: 999px; margin-bottom: 16px;
+    }
+    h1 {
+      font-family: var(--display); font-weight: 800; font-size: clamp(32px, 5vw, 64px);
+      line-height: 1.03; letter-spacing: -0.03em; margin: 0 0 18px; color: #FFFFFF;
+    }
+    .answer-line { font-size: 19px; font-weight: 500; color: #FFFFFF; max-width: 56ch; margin: 0 0 14px; }
+    .rev-line { font-size: 16px; color: var(--grey-light); max-width: 58ch; margin: 0; }
+    .rev-line a { color: var(--gold); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+    /* HERO RIGHT: DRIFTING FEED + REALISTIC PROFILE CARD */
+    .hero-stage {
+      position: relative; height: 380px; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; border-radius: 24px;
+    }
+    .gold-glow {
+      position: absolute; width: 320px; height: 320px; border-radius: 999px;
+      background: radial-gradient(circle, rgba(201,162,39,0.28) 0%, rgba(14,19,32,0) 70%);
+      pointer-events: none; z-index: 0;
+    }
+    .feed-backdrop {
+      position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1;
+      mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
+    }
+    .feed-track {
+      display: flex; flex-direction: column; gap: 12px; padding: 10px 18px;
+      animation: feedDrift 22s linear infinite;
+    }
+    @keyframes feedDrift {
+      from { transform: translateY(0); }
+      to { transform: translateY(-50%); }
+    }
+    .mini-post {
+      background: rgba(23, 30, 48, 0.85); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px; padding: 12px 14px; font-size: 13px; color: rgba(255,255,255,0.75);
+      filter: blur(0.4px); opacity: 0.72; display: flex; flex-direction: column; gap: 5px;
+    }
+    .mini-post-head { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: rgba(255,255,255,0.5); font-weight: 600; }
+    .mini-dot { width: 18px; height: 18px; border-radius: 999px; background: linear-gradient(135deg, #6B7280, #374151); flex-shrink: 0; }
+
+    .profile-card {
+      position: relative; z-index: 2; width: 100%; max-width: 356px; overflow: hidden;
+      background: var(--navy-card); border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.48);
+    }
+    .pc-cover {
+      height: 58px;
+      background: linear-gradient(120deg, #1E2942 0%, #2C3654 60%, rgba(201,162,39,0.28) 100%);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .pc-body { padding: 0 22px 20px; }
+    .pc-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: -28px; margin-bottom: 12px; }
+    .pc-avatar {
+      width: 58px; height: 58px; border-radius: 999px; flex-shrink: 0;
+      border: 3px solid var(--navy-card);
+      background: linear-gradient(135deg, #FF3D57 0%, #C9A227 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--display); font-weight: 800; font-size: 20px; color: #FFFFFF;
+    }
+    .pc-name-text { font-family: var(--display); font-weight: 800; font-size: 19px; color: #FFFFFF; line-height: 1.2; margin: 0 0 2px; }
+    .pc-role-text { font-size: 13.5px; color: var(--grey-light); margin: 0 0 8px; }
+    .pc-meta-text { font-size: 12px; color: #8B93A7; margin: 0 0 14px; }
+    .pc-badges { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .prem-pill {
+      position: relative; overflow: hidden; display: inline-flex; align-items: center;
+      padding: 6px 15px; border-radius: 999px; font-size: 13px; font-weight: 800;
+      letter-spacing: 0.05em; text-transform: uppercase; background: var(--gold); color: #0E1320;
+      transition: background 0.8s ease, color 0.8s ease;
+    }
+    .prem-pill::after {
+      content: ""; position: absolute; top: 0; left: -120%; width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
+      transform: skewX(-20deg); animation: shine 1.6s ease 0.3s 1;
+    }
+    @keyframes shine { to { left: 160%; } }
+    .prem-pill.faded { background: #3A4154; color: #A6ADBE; }
+    .cancel-tag {
+      display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      background: rgba(255,61,87,0.18); color: #FF7588; border: 1px solid rgba(255,61,87,0.4);
+      opacity: 0; transform: translateX(-8px); transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .cancel-tag.show { opacity: 1; transform: translateX(0); }
+    .pc-foot { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--navy-line); display: flex; flex-direction: column; gap: 7px; }
+    .pc-foot-line { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.16); width: 88%; }
+    .pc-foot-line.s { width: 60%; }
+
+    .hero-strip {
+      margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--navy-line);
+      display: flex; gap: 40px; flex-wrap: wrap; align-items: baseline;
+    }
+    .strip-item { font-size: 15px; color: var(--grey-light); }
+    .strip-num { font-family: var(--display); font-weight: 800; font-size: 24px; color: #FFFFFF; margin-right: 4px; }
+
+    /* BAND 2: THREE FINDINGS (LIGHT #FBFAF7) */
+    .band-light { background: var(--bg); color: var(--ink); padding: 54px 0; }
+    h2 {
+      font-family: var(--display); font-weight: 800; font-size: clamp(28px, 3.2vw, 38px);
+      line-height: 1.1; letter-spacing: -0.025em; margin: 0 0 28px;
+    }
+    .finding-row {
+      display: grid; grid-template-columns: 230px 1fr 1fr; gap: 28px; align-items: start;
+      padding: 30px 0; border-top: 1px solid var(--line);
+      opacity: 0; transform: translateY(16px); transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .finding-row.in { opacity: 1; transform: translateY(0); }
+    .finding-row:last-of-type { border-bottom: 1px solid var(--line); }
+
+    .f-num {
+      font-family: var(--display); font-weight: 800; font-size: 120px; line-height: 0.92;
+      letter-spacing: -0.04em; color: var(--gold); margin-bottom: 8px;
+    }
+    .f-num.red { color: var(--red); }
+    .f-base { font-size: 14.5px; font-weight: 700; color: var(--muted); }
+    .f-title { font-family: var(--display); font-weight: 800; font-size: 24px; line-height: 1.2; margin: 0 0 10px; }
+    .f-text { font-size: 17px; color: var(--ink-2); margin: 0 0 10px; max-width: 44ch; }
+    .f-text a, .f-note a { color: var(--gold-dark); font-weight: 700; }
+    .f-note { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
+    .modal-btn {
+      background: none; border: none; padding: 0; font-size: 14.5px; font-weight: 700;
+      color: var(--red); text-decoration: underline; text-underline-offset: 3px;
+    }
+
+    /* DOT ROWS IN FINDING 2 */
+    .dot-block { margin-top: 14px; }
+    .dot-lbl { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .dots { display: flex; flex-wrap: wrap; gap: 3px; max-width: 210px; }
+    .dot { width: 6px; height: 6px; border-radius: 999px; background: #DEDAD0; }
+    .dot.red { background: var(--red); }
+
+    /* MONTH STRIP IN FINDING 3 */
+    .month-strip { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 14px; }
+    .m-chip {
+      font-size: 11px; font-weight: 700; padding: 3px 6px; border-radius: 6px;
+      background: #ECEAE2; color: var(--muted);
+    }
+    .m-chip.aug { background: var(--gold); color: #0E1320; }
+
+    /* POST QUOTE CARDS */
+    .post-card {
+      background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 20px;
+      box-shadow: var(--card-shadow); transition: transform 0.18s ease;
+    }
+    .post-card.tilt-r { transform: rotate(1.3deg); }
+    .post-card.tilt-l { transform: rotate(-1.4deg); }
+    .post-card:hover { transform: rotate(0deg) translateY(-2px); }
+    .pc-meta { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+    .grad-av { width: 26px; height: 26px; border-radius: 999px; background: linear-gradient(135deg, #C9A227, #FF3D57); flex-shrink: 0; }
+    .post-q { font-size: 15.5px; line-height: 1.5; color: var(--ink); margin: 0 0 10px; }
+    .src-link { font-size: 13px; font-weight: 700; color: var(--gold-dark); text-decoration: none; }
+    .src-link:hover { text-decoration: underline; }
+
+    /* BAR CHART */
+    .chart-wrap { margin-top: 36px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; box-shadow: var(--card-shadow); }
+    .chart-h { font-family: var(--display); font-weight: 800; font-size: 21px; margin: 0 0 18px; }
+    .bar-row { display: grid; grid-template-columns: 310px 1fr 125px; gap: 14px; align-items: center; margin-bottom: 12px; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-lbl { font-size: 15px; font-weight: 600; color: var(--ink); }
+    .bar-track { height: 14px; background: #EFECE5; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--gold); border-radius: 999px; width: 0%; transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+    .bar-cnt { font-family: var(--display); font-weight: 800; font-size: 15px; text-align: right; white-space: nowrap; }
+    .who-line { margin: 18px 0 0; font-size: 16.5px; color: var(--ink-2); max-width: 65ch; }
+
+    /* BAND 3: WHAT I'D CHANGE (DARK NAVY) */
+    .band-dark-sec { background: var(--navy); color: #FFFFFF; padding: 56px 0; }
+    .band-dark-sec h2 { color: #FFFFFF; margin-bottom: 12px; }
+    .dark-sub { font-size: 18px; color: var(--grey-light); max-width: 62ch; margin: 0 0 32px; }
+
+    .phones-wrap { display: grid; grid-template-columns: 1fr 48px 1fr; gap: 18px; align-items: center; }
+    .phone-frame {
+      border-radius: 32px; padding: 18px 24px 26px; position: relative;
+    }
+    .phone-notch {
+      width: 96px; height: 14px; border-radius: 999px; margin: 0 auto 16px;
+      background: rgba(255,255,255,0.12);
+    }
+    .phone-frame.before {
+      background: #141A2A; border: 2px solid rgba(255,255,255,0.14); color: var(--grey-light);
+    }
+    .phone-frame.after {
+      background: #192136; border: 2.5px solid var(--gold); color: #FFFFFF;
+      box-shadow: 0 18px 50px rgba(201,162,39,0.18);
+      opacity: 0; transform: translateY(16px); transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .phone-frame.after.in { opacity: 1; transform: translateY(0); }
+    .frame-tag {
+      display: inline-block; font-size: 12px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.05em; padding: 4px 11px; border-radius: 999px; margin-bottom: 12px;
+      background: rgba(255,255,255,0.1); color: var(--grey-light);
+    }
+    .phone-frame.after .frame-tag { background: rgba(201,162,39,0.18); color: var(--gold); }
+    .frame-title { font-family: var(--display); font-weight: 800; font-size: 22px; margin: 0 0 14px; }
+    .frame-ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 14px; font-size: 15.5px; }
+    .after-li { opacity: 0; transform: translateY(8px); transition: opacity 0.35s ease, transform 0.35s ease; }
+    .after-li.in { opacity: 1; transform: translateY(0); }
+    .gold-tag {
+      display: inline-block; margin-top: 5px; font-size: 12px; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px; background: rgba(201,162,39,0.16); color: var(--gold);
+    }
+    .phone-arrow { font-family: var(--display); font-weight: 800; font-size: 34px; color: var(--gold); text-align: center; }
+    .doc-links { font-size: 14px; color: var(--grey-light); margin-top: 18px; }
+    .doc-links a { color: var(--gold); font-weight: 600; }
+
+    /* 3 ROWS UNDER PHONES */
+    .dark-rows { margin-top: 40px; border-top: 1px solid var(--navy-line); }
+    .dark-row {
+      display: grid; grid-template-columns: 230px 1fr; gap: 20px; padding: 22px 0;
+      border-bottom: 1px solid var(--navy-line); align-items: baseline;
+    }
+    .dr-title { font-family: var(--display); font-weight: 800; font-size: 19px; color: #FFFFFF; }
+    .dr-num { color: var(--gold); margin-right: 6px; }
+    .dr-body { font-size: 17px; color: #E2E5EE; max-width: 65ch; margin: 0; }
+
+    /* BAND 4: HOW I DID IT & FOOTER */
+    .band-footer { background: var(--bg); color: var(--ink); padding: 48px 0 44px; }
+    details.method {
+      background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 20px 24px; box-shadow: var(--card-shadow);
+    }
+    details.method summary {
+      font-family: var(--display); font-weight: 800; font-size: 20px; cursor: pointer;
+      list-style: none; display: flex; justify-content: space-between; align-items: center;
+    }
+    details.method summary::-webkit-details-marker { display: none; }
+    .method-body { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 16px; color: var(--ink-2); }
+    .method-body ul { margin: 0 0 18px; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; max-width: 65ch; }
+    .method-links { display: flex; gap: 12px; flex-wrap: wrap; }
+    footer { padding-top: 28px; text-align: center; font-size: 14px; color: var(--muted); }
+
+    /* MODAL */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(14,19,32,0.78); z-index: 200;
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      background: var(--white); border-radius: 20px; max-width: 720px; width: 100%;
+      padding: 20px; box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+    }
+    .modal-box img { width: 100%; border-radius: 12px; border: 1px solid var(--line); display: block; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 14px; font-weight: 700; }
+
+    @media (max-width: 920px) {
+      .hero-grid, .finding-row, .phones-wrap, .dark-row { grid-template-columns: 1fr; }
+      .bar-row { grid-template-columns: 1fr; gap: 6px; }
+      .bar-cnt { text-align: left; }
+      .phone-arrow { transform: rotate(90deg); margin: 4px 0; }
+      .f-num { font-size: 72px; }
+      .post-card.tilt-r, .post-card.tilt-l { transform: none; }
+    }
+    @media (max-width: 520px) {
+      .wrap { padding: 0 18px; }
+      h1 { font-size: 32px; }
+      .brand-name { font-size: 16px; }
+      .top-actions .btn { padding: 7px 12px; font-size: 13px; }
+      .hero-stage { height: 310px; }
+      .mini-post:nth-child(n+4) { display: none; }
+      .hero-strip { gap: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .feed-track, .prem-pill::after { animation: none !important; }
+      .prem-pill, .cancel-tag, .finding-row, .bar-fill, .phone-frame.after, .after-li {
+        transition: none !important; opacity: 1 !important; transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- BAND 1: HERO (DARK NAVY) -->
+  <div class="band-dark">
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand-name" href="index.html">Mansi Srivastava</a>
+        <div class="top-actions">
+          <a class="btn btn-dark-outline" href="https://www.linkedin.com/in/mansi-srivastava-586a83235" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-gold" href="mailto:srimansi908@gmail.com">Email me</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <div class="small-label">Case study 2 · Customer research · December 2026</div>
+            <h1>Why people cancel LinkedIn Premium</h1>
+            <p class="answer-line" id="answerLine">
+              I read 145 public posts from people who cancelled in 2026. The biggest group said it wasn't worth the money. People on a free trial had the hardest time leaving.
+            </p>
+            <p class="rev-line">
+              Premium earns LinkedIn <a href="https://www.microsoft.com/en-us/investor/events/fy-2025/earnings-fy-2025-q2" target="_blank" rel="noopener">over $2 billion</a> a year (January 2025). LinkedIn doesn't say how many people cancel, so I read what people say in public.
+            </p>
+          </div>
+
+          <div class="hero-stage">
+            <div class="gold-glow"></div>
+            <div class="feed-backdrop" aria-hidden="true">
+              <div class="feed-track">
+                <div class="mini-post">
+                  <div class="mini-post-head"><span class="mini-dot"></span><span>Theme from the posts</span></div>
+                  <div>Cost too much for what I used</div>
+                </div>
+                <div class="mini-post">
+                  <div class="mini-post-head"><span class="mini-dot"></span><span>Theme from the posts</span></div>
+                  <div>Classic job search was replaced</div>
+                </div>
+                <div class="mini-post">
+                  <div class="mini-post-head"><span class="mini-dot"></span><span>Theme from the posts</span></div>
+                  <div>Refund refused after clicking a notification</div>
+                </div>
+                <div class="mini-post">
+                  <div class="mini-post-head"><span class="mini-dot"></span><span>Theme from the posts</span></div>
+                  <div>Charged with no reminder email</div>
+                </div>
+                <div class="mini-post">
+                  <div class="mini-post-head"><span class="mini-dot"></span><span>Theme from the posts</span></div>
+                  <div>InMail outreach got no replies</div>
+                </div>
+                <div class="mini-post">
+                  <div class="mini-post-head"><span class="mini-dot"></span><span>Theme from the posts</span></div>
+                  <div>Profile viewers hidden in Private Mode</div>
+                </div>
+                <div class="mini-post">
+                  <div class="mini-post-head"><span class="mini-dot"></span><span>Theme from the posts</span></div>
+                  <div>Used for one job hunt, then left</div>
+                </div>
+                <div class="mini-post">
+                  <div class="mini-post-head"><span class="mini-dot"></span><span>Theme from the posts</span></div>
+                  <div>AI search showed wrong roles</div>
+                </div>
+                <!-- duplicate for smooth loop -->
+                <div class="mini-post">
+                  <div class="mini-post-head"><span class="mini-dot"></span><span>Theme from the posts</span></div>
+                  <div>Cost too much for what I used</div>
+                </div>
+                <div class="mini-post">
+                  <div class="mini-post-head"><span class="mini-dot"></span><span>Theme from the posts</span></div>
+                  <div>Classic job search was replaced</div>
+                </div>
+                <div class="mini-post">
+                  <div class="mini-post-head"><span class="mini-dot"></span><span>Theme from the posts</span></div>
+                  <div>Refund refused after clicking a notification</div>
+                </div>
+                <div class="mini-post">
+                  <div class="mini-post-head"><span class="mini-dot"></span><span>Theme from the posts</span></div>
+                  <div>Charged with no reminder email</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="profile-card">
+              <div class="pc-cover"></div>
+              <div class="pc-body">
+                <div class="pc-head">
+                  <div class="pc-avatar"></div>
+                  <div class="pc-badges">
+                    <span class="prem-pill" id="premPill">Premium</span>
+                    <span class="cancel-tag" id="cancelTag">Cancelled</span>
+                  </div>
+                </div>
+                <div class="pc-name-text">A Premium member</div>
+                <div class="pc-role-text">Career plan trial</div>
+                <div class="pc-foot" style="margin-top:12px; padding-top:12px;">
+                  <div style="font-size:13px; color:var(--grey-light);">Stopped renewing after 30 days</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-strip">
+          <div class="strip-item"><span class="strip-num count-up" id="stripTotal" data-target="145">145</span> posts</div>
+          <div class="strip-item"><span class="strip-num count-up" data-target="5">5</span> platforms</div>
+          <div class="strip-item"><span class="strip-num">2026</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- BAND 2: THE THREE FINDINGS (LIGHT) -->
+  <section class="band-light" id="findings">
+    <div class="wrap">
+      <h2>Three patterns that stood out</h2>
+
+      <!-- Finding 1 -->
+      <div class="finding-row">
+        <div>
+          <div class="f-num count-up" id="f1Num" data-target="67">67</div>
+          <div class="f-base" id="f1Base">of 145 posts</div>
+        </div>
+        <div>
+          <h3 class="f-title">It wasn't worth the money</h3>
+          <p class="f-text" id="f1Text">38 of 145 posts said the features didn't do what was promised. 29 of 145 posts said it cost too much for what they used.</p>
+        </div>
+        <div class="post-card tilt-r">
+          <div class="pc-meta"><span class="grad-av"></span><span>Reddit · Feb 15, 2026</span></div>
+          <p class="post-q">"The only features I found useful are seeing jobs where you're the top candidate and knowing who's viewed your profile, which should honestly be free. It's just not worth the fee they charge."</p>
+          <a class="src-link" href="https://www.reddit.com/r/jobsearchhacks/comments/1r5149q/comment/o5fy3hh/" target="_blank" rel="noopener">source &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Finding 2 -->
+      <div class="finding-row">
+        <div>
+          <div class="f-num red count-up" id="f2Num" data-target="18">18</div>
+          <div class="f-base" id="f2Base">of 30 free-trial posts</div>
+          <div class="dot-block">
+            <div class="dot-lbl" id="dotTrialLbl">Free-trial posts (18 of 30)</div>
+            <div class="dots" id="dotsTrial"></div>
+          </div>
+          <div class="dot-block">
+            <div class="dot-lbl" id="dotPaidLbl">Paying posts (19 of 115)</div>
+            <div class="dots" id="dotsPaid"></div>
+          </div>
+        </div>
+        <div>
+          <h3 class="f-title">People on a free trial had the hardest time leaving</h3>
+          <p class="f-text" id="f2Text">They were charged without warning, refused a refund, or billed after cancelling. Among people already paying, it was 19 of 115.</p>
+          <p class="f-text">
+            I saw part of this myself. I took the trial through the iPhone app, and LinkedIn's website couldn't change or cancel my plan. I had to go to Apple.
+            <button type="button" class="modal-btn" id="openShot">see my screenshot</button>
+          </p>
+          <p class="f-note">I searched for free-trial posts on purpose, so this is a count, not a rate.</p>
+        </div>
+        <div class="post-card tilt-l">
+          <div class="pc-meta"><span class="grad-av"></span><span>Reddit · Aug 4, 2026</span></div>
+          <p class="post-q">"They replied on the ticket that I used premium features hence there won't be any refund. I actually clicked on the notification mentioning 'someone viewed your profile!!'"</p>
+          <a class="src-link" href="https://www.reddit.com/r/linkedin/comments/1t4k633/comment/p1lgo4o/" target="_blank" rel="noopener">source &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Finding 3 -->
+      <div class="finding-row">
+        <div>
+          <div class="f-num count-up" id="f3Num" data-target="15">15</div>
+          <div class="f-base" id="f3Base">of 145 posts, 7 in August 2026</div>
+          <div class="month-strip" aria-label="Months in 2026 with August highlighted">
+            <span class="m-chip">J</span><span class="m-chip">F</span><span class="m-chip">M</span><span class="m-chip">A</span>
+            <span class="m-chip">M</span><span class="m-chip">J</span><span class="m-chip">J</span><span class="m-chip aug">Aug</span>
+            <span class="m-chip">S</span><span class="m-chip">O</span><span class="m-chip">N</span><span class="m-chip">D</span>
+          </div>
+        </div>
+        <div>
+          <h3 class="f-title">A search change set off a wave of cancellations</h3>
+          <p class="f-text">LinkedIn replaced its classic job search with an <a href="https://news.linkedin.com/2025/navigating-your-career-in-the-ai-era" target="_blank" rel="noopener">AI search</a> (announced in May 2025; posts say the classic search was removed in mid-2026). Paying members said it showed the wrong roles and old listings.</p>
+        </div>
+        <div class="post-card tilt-r">
+          <div class="pc-meta"><span class="grad-av"></span><span>Reddit · Nov 13, 2026</span></div>
+          <p class="post-q">"Cancelled my premium membership over this change. Classic job search was the value prop, you absolute dweebs."</p>
+          <a class="src-link" href="https://www.reddit.com/r/linkedin/comments/1vsyksl/comment/19sleqcwqfp8i/" target="_blank" rel="noopener">source &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Chart -->
+      <div class="chart-wrap">
+        <h3 class="chart-h">All reasons, ranked</h3>
+        <div id="reasonsChart"></div>
+        <p class="who-line" id="whoLine"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 3: WHAT I'D CHANGE (DARK NAVY) -->
+  <section class="band-dark-sec" id="change">
+    <div class="wrap">
+      <h2>What I'd change first: the free-trial offer screen</h2>
+      <p class="dark-sub">
+        I'd start here because marketing owns this screen, and both big problems begin on it: what people expect to get, and when they expect to pay.
+      </p>
+
+      <div class="phones-wrap">
+        <div class="phone-frame before">
+          <div class="phone-notch"></div>
+          <span class="frame-tag">LinkedIn's trial offer, seen on Dec 20, 2026</span>
+          <h3 class="frame-title">Try Career for free</h3>
+          <ul class="frame-ul">
+            <li>Top applicant jobs: increase your chance of hearing back.</li>
+            <li>Message hiring managers directly with 5 InMail credits each month.</li>
+            <li>Explore a list of profile viewers for the past 365 days.</li>
+            <li>Start your free trial today. Easy to cancel. (Price and renewal terms sit in a collapsed FAQ.)</li>
+          </ul>
+        </div>
+
+        <div class="phone-arrow" aria-hidden="true">&rarr;</div>
+
+        <div class="phone-frame after" id="afterPhone">
+          <div class="phone-notch"></div>
+          <span class="frame-tag">My rewrite. Not a LinkedIn design.</span>
+          <h3 class="frame-title">Try Premium Career for 30 days</h3>
+          <ul class="frame-ul">
+            <li class="after-li">
+              Message 5 people a month outside your network. Replies aren't guaranteed.
+              <div><span class="gold-tag" id="tagInmail">7 of 145 posts were let down by InMail</span></div>
+            </li>
+            <li class="after-li">
+              See jobs where you're in the top half of applicants.
+              <div><span class="gold-tag" id="tagTop">10 of 145 posts were let down by Top Applicant</span></div>
+            </li>
+            <li class="after-li">
+              See viewers who turn off Private Mode (anonymous visitors stay hidden).
+              <div><span class="gold-tag" id="tagWho">12 of 145 posts were let down by Who's Viewed Your Profile</span></div>
+            </li>
+            <li class="after-li">
+              Free until Dec 30, 2026. Then US$39.99 a month. Cancel anytime in Settings, or in the App Store if you subscribed there.
+              <div><span class="gold-tag" id="tagPay">26 of 145 posts say they never meant to pay</span></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="doc-links">
+        Checked on LinkedIn Help and Career pages on Dec 20, 2026 (US$39.99/month is the US list price):
+        <a href="https://premium.linkedin.com/careers/career" target="_blank" rel="noopener">Premium Career</a> ·
+        <a href="https://www.linkedin.com/help/linkedin/answer/a543695" target="_blank" rel="noopener">InMail</a> ·
+        <a href="https://www.linkedin.com/help/linkedin/answer/a548337" target="_blank" rel="noopener">Top Applicant</a> ·
+        <a href="https://www.linkedin.com/help/linkedin/answer/a1337140" target="_blank" rel="noopener">Refund rule</a>
+      </p>
+
+      <div class="dark-rows">
+        <div class="dark-row">
+          <div class="dr-title"><span class="dr-num">1.</span> The test</div>
+          <p class="dr-body">
+            Show the new screen to job seekers who are offered a trial. Enrol for 30 days. At day 61, count how many trial starters are still paying by choice. Stop if fewer people start a trial and paying members don't rise.
+          </p>
+        </div>
+        <div class="dark-row">
+          <div class="dr-title"><span class="dr-num">2.</span> Next</div>
+          <p class="dr-body" id="nextBody">
+            A 60-day job-hunt pass, price to be tested. 13 of 145 posts said they only needed Premium for one job search.
+          </p>
+        </div>
+        <div class="dark-row">
+          <div class="dr-title"><span class="dr-num">3.</span> For the product team</div>
+          <p class="dr-body" id="prodBody">
+            Reminder before the charge, a cancel that works first time, and a clearer refund rule. LinkedIn's policy says refunds apply "within 7 days from the date the subscription is charged without premium usage". 11 of 145 posts report being refused.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 4: HOW I DID IT & FOOTER (LIGHT) -->
+  <section class="band-footer" id="method">
+    <div class="wrap">
+      <details class="method" id="methodBox">
+        <summary>
+          <span>How I did it</span>
+          <span id="methodToggle" style="font-size:14px; font-weight:600; color:var(--gold-dark);">Open &darr;</span>
+        </summary>
+        <div class="method-body">
+          <ul>
+            <li>I only counted posts where someone said they cancelled or were about to. AI collected the posts and sorted them by reason. To check the AI, I sorted 30 posts myself without seeing its answers. We agreed on 29.</li>
+            <li id="sourcesLine">Sources: Reddit 93 of 145, X 36 of 145, Play Store 12 of 145, Trustpilot 2 of 145, YouTube 2 of 145.</li>
+            <li>Left out: 14 Sales Navigator posts (a different product), 4 Trustpilot rows without their own link, and 1 short post to reach 145.</li>
+            <li>Limits: people who post in public are mostly unhappy. These are counts of posts, not shares of subscribers. 88 of 145 posts did not state the writer's role. I have no LinkedIn data. The rewrite and the test are proposals.</li>
+          </ul>
+          <div class="method-links">
+            <a class="btn btn-light-outline" href="data/linkedin_premium_reviews.csv" download>Download the data (CSV)</a>
+            <a class="btn btn-black" href="linkedin-premium-stories.html" id="browseLink">Browse all 145 posts &rarr;</a>
+          </div>
+        </div>
+      </details>
+
+      <footer>Independent personal study. Not connected to LinkedIn or my employer.</footer>
+    </div>
+  </section>
+
+  <!-- SCREENSHOT POPUP MODAL -->
+  <div class="modal-bg" id="shotModal" role="dialog" aria-modal="true" aria-label="LinkedIn iTunes management screen">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span>My own trial · Dec 20, 2026</span>
+        <button type="button" class="btn btn-light-outline" id="closeShot" style="padding:5px 12px; font-size:13px;">Close</button>
+      </div>
+      <img src="assets/linkedin-itunes-lockout.png" alt="LinkedIn screen: Sorry, this option is unavailable. Your subscription was purchased via the iTunes store." />
+    </div>
+  </div>
+
+  <script src="data/linkedin_premium_bundle.js"></script>
+  <script>
+    const posts = window.LINKEDIN_PREMIUM_STORIES || [];
+    const total = posts.length;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function countBy(arr, fn) {
+      const m = {};
+      arr.forEach(x => { const k = fn(x); m[k] = (m[k] || 0) + 1; });
+      return m;
+    }
+
+    const why = countBy(posts, p => p.why_out || "No reason given");
+    if (why["No reason given"] === 0) delete why["No reason given"];
+    const roles = countBy(posts, p => p.user_type || "General / Unstated");
+    const fric = countBy(posts, p => p.leave_friction || "");
+    const srcs = countBy(posts, p => p.source || "Other");
+    const trialPosts = posts.filter(p => p.stage === "Free trial");
+    const otherPosts = posts.filter(p => p.stage !== "Free trial");
+    const trialFric = trialPosts.filter(p => p.leave_friction).length;
+    const otherFric = otherPosts.filter(p => p.leave_friction).length;
+
+    const featDisp = {};
+    posts.forEach(p => (p.features_disappointed || []).forEach(f => { featDisp[f] = (featDisp[f] || 0) + 1; }));
+
+    const searchKws = ["ai search", "new ai", "slopbot", "actual idiocy", "classic search", "classic job search", "search function", "search option", "job search ai", "people search", "job matching"];
+    const searchPosts = posts.filter(p => {
+      const ql = p.quote.toLowerCase();
+      return searchKws.some(k => ql.includes(k)) || (ql.includes("search") && ["ai","ruined","unusable","broken","horrible","worse"].some(w => ql.includes(w)));
+    });
+    const augSearch = searchPosts.filter(p => p.date.startsWith("2026-08")).length;
+
+    const featNot = why["Features didn't deliver what was promised"] || 0;
+    const tooExp = why["Too expensive for what I used"] || 0;
+    const valueTotal = featNot + tooExp;
+    const neverMeant = why["Never meant to pay / forgot to cancel"] || 0;
+    const shortTerm = why["Only needed it for a short time"] || 0;
+    const refused = fric["Refund refused"] || 0;
+    const jobSeekers = roles["Active job seeker"] || 0;
+    const unstated = roles["General / Unstated"] || 0;
+
+    const groupPhrase = valueTotal > total / 2 ? "Most" : "The biggest group";
+    document.getElementById("answerLine").textContent =
+      `I read ${total} public posts from people who cancelled in 2026. ${groupPhrase} said it wasn't worth the money. People on a free trial had the hardest time leaving.`;
+
+    document.getElementById("stripTotal").dataset.target = total;
+    document.getElementById("stripTotal").textContent = total;
+    document.getElementById("f1Num").dataset.target = valueTotal;
+    document.getElementById("f1Num").textContent = valueTotal;
+    document.getElementById("f1Base").textContent = `of ${total} posts`;
+    document.getElementById("f1Text").textContent = `${featNot} of ${total} posts said the features didn't do what was promised. ${tooExp} of ${total} posts said it cost too much for what they used.`;
+
+    document.getElementById("f2Num").dataset.target = trialFric;
+    document.getElementById("f2Num").textContent = trialFric;
+    document.getElementById("f2Base").textContent = `of ${trialPosts.length} free-trial posts`;
+    document.getElementById("f2Text").textContent = `They were charged without warning, refused a refund, or billed after cancelling. Among people already paying, it was ${otherFric} of ${otherPosts.length}.`;
+
+    document.getElementById("dotTrialLbl").textContent = `Trial: ${trialFric} of ${trialPosts.length} had trouble leaving`;
+    document.getElementById("dotPaidLbl").textContent = `Paid: ${otherFric} of ${otherPosts.length} had trouble leaving`;
+    const makeDots = (elId, tot, redCount) => {
+      const arr = [];
+      for (let i = 0; i < tot; i++) arr.push(`<span class="dot ${i < redCount ? 'red' : ''}"></span>`);
+      document.getElementById(elId).innerHTML = arr.join("");
+    };
+    makeDots("dotsTrial", trialPosts.length, trialFric);
+    makeDots("dotsPaid", otherPosts.length, otherFric);
+
+    document.getElementById("f3Num").dataset.target = searchPosts.length;
+    document.getElementById("f3Num").textContent = searchPosts.length;
+    document.getElementById("f3Base").textContent = `of ${total} posts, ${augSearch} in August 2026`;
+
+    const sorted = Object.entries(why).filter(([,v]) => v > 0).sort((a,b) => b[1] - a[1]);
+    const maxV = Math.max(...sorted.map(([,v]) => v), 1);
+    document.getElementById("reasonsChart").innerHTML = sorted.map(([lbl, v]) => `
+      <div class="bar-row">
+        <div class="bar-lbl">${lbl}</div>
+        <div class="bar-track"><div class="bar-fill" data-width="${(v/maxV)*100}%" style="width:${reduced ? (v/maxV)*100 : 0}%"></div></div>
+        <div class="bar-cnt">${v} of ${total} posts</div>
+      </div>
+    `).join("");
+
+    document.getElementById("whoLine").textContent =
+      `Among the ${total - unstated} posts that name a role, ${jobSeekers} came from job seekers (followed by ${roles["Recruiter / Sales / Networking"] || 0} from recruiters or founders, and ${roles["Passive career / learning"] || 0} from learners).`;
+
+    document.getElementById("tagInmail").textContent = `${featDisp["InMail messages"] || 0} of ${total} posts were let down by InMail`;
+    document.getElementById("tagTop").textContent = `${featDisp["Top Applicant / Job Insights"] || 0} of ${total} posts were let down by Top Applicant`;
+    document.getElementById("tagWho").textContent = `${featDisp["Who's Viewed Your Profile"] || 0} of ${total} posts were let down by Who's Viewed Your Profile`;
+    document.getElementById("tagPay").textContent = `${neverMeant} of ${total} posts say they never meant to pay`;
+
+    document.getElementById("nextBody").textContent =
+      `A 60-day job-hunt pass, price to be tested. ${shortTerm} of ${total} posts said they only needed Premium for one job search.`;
+    document.getElementById("prodBody").textContent =
+      `Reminder before the charge, a cancel that works first time, and a clearer refund rule. LinkedIn's policy says refunds apply "within 7 days from the date the subscription is charged without premium usage". ${refused} of ${total} posts report being refused.`;
+    document.getElementById("sourcesLine").textContent =
+      `Sources: Reddit ${srcs["Reddit"] || 0} of ${total}, X ${srcs["X"] || 0} of ${total}, Play Store ${srcs["Play Store"] || 0} of ${total}, Trustpilot ${srcs["Trustpilot"] || 0} of ${total}, YouTube ${srcs["YouTube"] || 0} of ${total}.`;
+    document.getElementById("browseLink").innerHTML = `Browse all ${total} posts &rarr;`;
+
+    // Scroll progress bar
+    const prog = document.getElementById("scrollProgress");
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      prog.style.width = h > 0 ? `${(window.scrollY / h) * 100}%` : "0%";
+    }, { passive: true });
+
+    // Modal popup
+    const modal = document.getElementById("shotModal");
+    document.getElementById("openShot").addEventListener("click", () => modal.classList.add("open"));
+    document.getElementById("closeShot").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+
+    // Method drawer toggle
+    const methodBox = document.getElementById("methodBox");
+    methodBox.addEventListener("toggle", () => {
+      document.getElementById("methodToggle").innerHTML = methodBox.open ? "Close &uarr;" : "Open &darr;";
+    });
+
+    // Motion
+    if (!reduced) {
+      setTimeout(() => {
+        document.getElementById("premPill").classList.add("faded");
+        document.getElementById("cancelTag").classList.add("show");
+      }, 2000);
+
+      const countUp = (el) => {
+        const target = parseInt(el.dataset.target || "0", 10);
+        const start = performance.now();
+        const step = (now) => {
+          const t = Math.min(1, (now - start) / 650);
+          el.textContent = Math.round(target * (1 - Math.pow(1 - t, 3)));
+          if (t < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+
+      document.querySelectorAll(".hero-strip .count-up").forEach(countUp);
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          if (el.classList.contains("finding-row")) {
+            el.classList.add("in");
+            const num = el.querySelector(".count-up");
+            if (num) countUp(num);
+          } else if (el.id === "reasonsChart") {
+            el.querySelectorAll(".bar-fill").forEach(b => { b.style.width = b.dataset.width; });
+          } else if (el.id === "afterPhone") {
+            el.classList.add("in");
+            el.querySelectorAll(".after-li").forEach((li, idx) => {
+              setTimeout(() => li.classList.add("in"), 160 + idx * 140);
+            });
+          }
+          io.unobserve(el);
+        });
+      }, { threshold: 0.15 });
+
+      document.querySelectorAll(".finding-row").forEach(r => io.observe(r));
+      io.observe(document.getElementById("reasonsChart"));
+      io.observe(document.getElementById("afterPhone"));
+    } else {
+      document.getElementById("premPill").classList.add("faded");
+      document.getElementById("cancelTag").classList.add("show");
+      document.querySelectorAll(".finding-row, .phone-frame.after, .after-li").forEach(el => el.classList.add("in"));
+    }
+  </script>
+</body>
+</html>
