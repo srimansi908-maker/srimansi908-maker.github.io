@@ -373,6 +373,10 @@
       gap: 18px;
     }
 
+    .ab-grid.is-laptop-mode {
+      grid-template-columns: 1fr;
+    }
+
     .ab-col {
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -400,12 +404,17 @@
       border-radius: 16px;
       position: relative;
       overflow: hidden;
+      width: 100%;
     }
 
     .screen-shell.is-phone {
-      max-width: 260px;
+      max-width: 225px;
       border-width: 3px;
       border-radius: 22px;
+    }
+
+    .screen-shell.is-laptop {
+      max-width: 660px;
     }
 
     .above-fold {
@@ -413,8 +422,8 @@
       position: relative;
     }
 
-    .above-fold.laptop-h { min-height: 224px; }
-    .above-fold.phone-h { min-height: 244px; }
+    .above-fold.laptop-h { min-height: 360px; padding: 26px 28px; }
+    .above-fold.phone-h { min-height: 390px; }
 
     .fold-divider {
       border-top: 2px dashed var(--red);
@@ -757,7 +766,7 @@
               <button class="dev-btn" data-dev="laptop">Laptop (1280×800)</button>
             </div>
 
-            <div class="ab-grid">
+            <div class="ab-grid" id="fitGrid">
               <div class="ab-col">
                 <span class="ver-badge ver-a">Version A</span>
                 <div class="screen-shell is-phone" id="shellA">
@@ -867,7 +876,7 @@
             I am sending Link A to 5 people and Link B to 5 people who have not seen this tool.
           </div>
           <div style="font-size:14px; color:var(--muted);">
-            Their verbatim answers, which headline I kept, and what surprised me will be published here after the 48-hour cutoff. Runs in your browser with no API key.
+            Their verbatim answers, which headline I kept, and what surprised me will be published here after the 48-hour cutoff.
           </div>
         </div>
       </section>
@@ -875,7 +884,7 @@
 
     <footer>
       <div class="wrap" style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
-        <div>Independent personal project. Not connected to my employer.</div>
+        <div>Independent personal project. Not connected to my employer. Runs in your browser with no API key.</div>
         <div><a href="index.html">Back to portfolio home</a></div>
       </div>
     </footer>
@@ -891,7 +900,9 @@
     const STOP_WORDS = new Set([
       "the", "a", "an", "and", "or", "for", "to", "of", "in", "on", "at",
       "by", "with", "your", "you", "our", "is", "are", "from", "into", "it",
-      "that", "this", "all", "one", "be"
+      "that", "this", "all", "one", "be", "out", "if", "just", "so", "as",
+      "than", "then", "how", "what", "when", "why", "who", "can", "will",
+      "do", "does", "its", "their", "they", "them"
     ]);
 
     const PRESETS = {
@@ -903,11 +914,11 @@
         bSub: "See if your headline fits on a phone and makes sense in 5 seconds.",
         bCta: "Check my headline",
         comp: [
-          "Test first impressions in just 5 seconds.",
-          "Find out if your landing page is losing you money.",
-          "Write Headlines That Drive Traffic, Shares, and Search Results."
+          "Your all-in-one solution for user testing",
+          "AI landing page review for any builder or code",
+          "The #1 Free Headline Analyzer"
         ].join("\n"),
-        sources: "Competitor headlines copied from useberry.com, roastmylanding.com, and coschedule.com."
+        sources: "Exact H1s from useberry.com (home page), pagecrit.com (home page), and coschedule.com/headline-analyzer."
       },
       chailedger: {
         aHead: "The all-in-one platform to streamline your business operations",
@@ -947,12 +958,15 @@
     }
 
     function renderDevice(ver, head, sub, cta) {
+      const fitGrid = document.getElementById("fitGrid");
       const shell = document.getElementById(`shell${ver}`);
       const box = document.getElementById(`foldBox${ver}`);
       const content = document.getElementById(`c1Content${ver}`);
       const isPhone = currentDevice === "phone";
 
+      fitGrid.classList.toggle("is-laptop-mode", !isPhone);
       shell.classList.toggle("is-phone", isPhone);
+      shell.classList.toggle("is-laptop", !isPhone);
       box.classList.toggle("phone-h", isPhone);
       box.classList.toggle("laptop-h", !isPhone);
 
@@ -963,7 +977,7 @@
       `;
 
       // Measure actual rendered position inside the frame vs the fold divider
-      const foldLimit = isPhone ? 244 : 224;
+      const foldLimit = isPhone ? 390 : 360;
       const ctaEl = document.getElementById(`ctaEl${ver}`);
       const boxRect = box.getBoundingClientRect();
       const ctaRect = ctaEl.getBoundingClientRect();
@@ -1117,7 +1131,12 @@
         return;
       }
 
-      const storeKey = `hc_done_${encoded.slice(0, 14)}_${payload.v}`;
+      let hash = 2166136261;
+      for (let i = 0; i < encoded.length; i++) {
+        hash ^= encoded.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      const storeKey = `hc_done_${(hash >>> 0).toString(36)}_${payload.v}`;
       if (localStorage.getItem(storeKey)) {
         document.getElementById("testerRepeat").style.display = "block";
         return;
