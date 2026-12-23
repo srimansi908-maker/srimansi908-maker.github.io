@@ -575,7 +575,7 @@
               <div><span class="gold-tag" id="tagTop">10 of 145 posts were let down by Top Applicant</span></div>
             </li>
             <li class="after-li">
-              See viewers who turn off Private Mode (anonymous visitors stay hidden).
+              See who viewed your profile.
               <div><span class="gold-tag" id="tagWho">12 of 145 posts were let down by Who's Viewed Your Profile</span></div>
             </li>
             <li class="after-li">
@@ -736,7 +736,7 @@
     `).join("");
 
     document.getElementById("whoLine").textContent =
-      `Among the ${total - unstated} posts that name a role, ${jobSeekers} came from job seekers (followed by ${roles["Recruiter / Sales / Networking"] || 0} from recruiters or founders, and ${roles["Passive career / learning"] || 0} from learners).`;
+      `Among the ${total - unstated} posts that name a role, ${jobSeekers} came from job seekers (followed by ${roles["Recruiter / Sales / Networking"] || 0} from recruiters, sales and networking, and ${roles["Passive career / learning"] || 0} from learners).`;
 
     document.getElementById("tagInmail").textContent = `${featDisp["InMail messages"] || 0} of ${total} posts were let down by InMail`;
     document.getElementById("tagTop").textContent = `${featDisp["Top Applicant / Job Insights"] || 0} of ${total} posts were let down by Top Applicant`;
