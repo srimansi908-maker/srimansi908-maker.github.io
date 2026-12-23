@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5-Second Headline Check | Mansi Srivastava</title>
+  <meta name="description" content="Check if your headline fits on a phone, sounds different from competitors, and makes sense in 5 seconds." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FBFAF7;
+      --ink: #15151C;
+      --muted: #5A5A6B;
+      --card: #FFFFFF;
+      --border: #E7E4DC;
+      --green: #12A150;
+      --green-bg: #ECF8F1;
+      --red: #FF3D57;
+      --red-bg: #FFF0F2;
+      --purple: #7B4DFF;
+      --purple-bg: #F3EEFF;
+      --amber: #B27600;
+      --amber-bg: #FFF8E6;
+      --shadow: 0 10px 30px rgba(21, 21, 28, 0.05);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .display {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header matching Projects 1 & 2 */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(251, 250, 247, 0.94);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .brand-role {
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 14px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 999px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-pill:hover {
+      background: #EFECE4;
+      color: var(--ink);
+    }
+
+    .btn-black {
+      background: var(--ink);
+      color: #fff;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+    }
+
+    .btn-outline:hover { border-color: var(--ink); }
+    .btn-black:hover { opacity: 0.9; }
+
+    /* Hero */
+    .hero {
+      padding: 32px 0 22px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--purple-bg);
+      color: var(--purple);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 4.5vw, 44px);
+      font-weight: 800;
+      line-height: 1.08;
+      margin-bottom: 8px;
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 660px;
+      margin: 0;
+    }
+
+    .preset-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .preset-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .preset-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    /* Main Clean Workspace: Left Inputs, Right 3-Tab Output */
+    .workspace {
+      display: grid;
+      grid-template-columns: 380px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+      padding-bottom: 36px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .ver-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #F4F1EA;
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .ver-tab {
+      border: 0;
+      background: transparent;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .ver-tab.active {
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    label.field-lbl {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 12px 0 5px;
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input[type="text"]:focus, textarea:focus {
+      border-color: var(--ink);
+    }
+
+    textarea { resize: vertical; }
+
+    .comp-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 6px 0 0;
+    }
+
+    /* Right Output Tabs */
+    .check-tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .check-tab {
+      border: 1px solid var(--border);
+      background: #FCFBF9;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .check-tab.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .panel-head {
+      margin-bottom: 16px;
+    }
+
+    .panel-head h2 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .panel-head p {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Check 1: Clean Laptop vs Phone Switcher + Side-by-side A/B */
+    .device-toggle {
+      display: inline-flex;
+      gap: 6px;
+      background: #F4F1EA;
+      padding: 4px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .dev-btn {
+      border: 0;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .dev-btn.active {
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .ab-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .ab-col {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      background: #FCFBF9;
+    }
+
+    .ver-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .ver-a { background: #ECEBFF; color: #4A3AFF; }
+    .ver-b { background: var(--green-bg); color: var(--green); }
+
+    /* Real Scaled Device Frame with explicit below-fold zone */
+    .screen-shell {
+      background: #FFFFFF;
+      border: 2px solid #D7D3C8;
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .screen-shell.is-phone {
+      max-width: 260px;
+      border-width: 3px;
+      border-radius: 22px;
+    }
+
+    .above-fold {
+      padding: 16px;
+      position: relative;
+    }
+
+    .above-fold.laptop-h { min-height: 224px; }
+    .above-fold.phone-h { min-height: 244px; }
+
+    .fold-divider {
+      border-top: 2px dashed var(--red);
+      background: #F4F2EC;
+      padding: 7px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .fold-divider strong { color: var(--red); }
+
+    .mock-nav {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: #8C8C9B;
+      margin-bottom: 14px;
+    }
+
+    .mock-h {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 8px;
+      word-wrap: break-word;
+    }
+
+    .mock-h.laptop-sz { font-size: 20px; }
+    .mock-h.phone-sz { font-size: 18px; }
+
+    .mock-sub {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-bottom: 14px;
+    }
+
+    .mock-cta {
+      display: inline-block;
+      background: var(--ink);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    .flag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .chip-ok { background: var(--green-bg); color: var(--green); }
+    .chip-bad { background: var(--red-bg); color: var(--red); }
+    .chip-warn { background: var(--amber-bg); color: var(--amber); }
+
+    /* Check 2: Overlap */
+    .overlap-quote {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 8px 0 12px;
+    }
+
+    mark.hl-shared {
+      background: #FFE0E5;
+      color: #B80D27;
+      padding: 1px 5px;
+      border-radius: 6px;
+    }
+
+    mark.hl-unique {
+      background: transparent;
+      color: inherit;
+    }
+
+    /* Check 3: Share links */
+    .link-box {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      background: #FCFBF9;
+    }
+
+    .link-url {
+      font-size: 12px;
+      color: var(--muted);
+      word-break: break-all;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin: 8px 0 12px;
+      max-height: 64px;
+      overflow: hidden;
+    }
+
+    .local-warn {
+      background: var(--amber-bg);
+      color: var(--amber);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    /* Case Study Status Bar (no 10 empty cards) */
+    .status-strip {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Tester Mode */
+    #testerMode {
+      display: none;
+      min-height: 100vh;
+      padding: 36px 20px;
+    }
+
+    .tester-card {
+      max-width: 620px;
+      margin: 24px auto;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 32px 28px;
+    }
+
+    .timer-track {
+      width: 100%;
+      height: 6px;
+      background: #EFECE4;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .timer-fill {
+      width: 100%;
+      height: 100%;
+      background: var(--purple);
+      transform-origin: left;
+      transform: scaleX(1);
+    }
+
+    .hero-flash-h {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(28px, 6vw, 40px);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .hero-flash-sub {
+      font-size: 17px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 42px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 920px) {
+      .workspace { grid-template-columns: 1fr; }
+      .ab-grid { grid-template-columns: 1fr; }
+      .screen-shell.is-phone { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- TESTER MODE (when ?t= is in URL) -->
+  <main id="testerMode">
+    <div class="tester-card" id="testerIntro" style="display:none;">
+      <div class="eyebrow">5-Second Headline Test</div>
+      <h1 style="font-size:30px; margin-bottom:10px;">Look at this screen for 5 seconds.</h1>
+      <p style="color:var(--muted); margin:0 0 14px;">
+        After 5 seconds, the screen will disappear and two quick questions will pop up.
+      </p>
+      <p id="testerPrivacy" style="font-size:13px; background:#FCFBF9; border:1px solid var(--border); padding:10px 12px; border-radius:12px; color:var(--muted); margin:0 0 20px;">
+        Your answers go only to the sender for this test. Please don't include personal details.
+      </p>
+      <button class="btn-black" id="startTestBtn" style="font-size:16px; padding:12px 22px;">Start 5-second test</button>
+    </div>
+
+    <div class="tester-card" id="testerFlash" style="display:none;">
+      <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
+      <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:18px;">5-SECOND PREVIEW</div>
+      <div class="hero-flash-h" id="flashH"></div>
+      <div class="hero-flash-sub" id="flashSub"></div>
+      <span class="btn-black" id="flashCta"></span>
+    </div>
+
+    <div class="tester-card" id="testerForm" style="display:none;">
+      <div class="eyebrow">Time's up · 2 quick questions</div>
+      <h2 style="font-size:26px; margin-bottom:14px;">What stood out?</h2>
+      <label class="field-lbl" for="q1Input">1. What does this product do?</label>
+      <textarea id="q1Input" rows="3" placeholder="Write in your own words..."></textarea>
+      <label class="field-lbl" for="q2Input">2. Who is it for?</label>
+      <input type="text" id="q2Input" placeholder="e.g., marketers, founders, shopkeepers..." />
+      <div style="margin-top:18px;">
+        <button class="btn-black" id="submitAnsBtn">Finish &amp; prepare reply</button>
+      </div>
+    </div>
+
+    <div class="tester-card" id="testerDone" style="display:none;">
+      <div class="eyebrow" style="background:var(--green-bg); color:var(--green);">Completed</div>
+      <h2 style="font-size:26px; margin-bottom:8px;">Thanks for taking the 5-second test!</h2>
+      <p style="color:var(--muted); margin:0 0 14px;">Send your 2-line answer back:</p>
+      <div id="answerSummaryBox" style="background:#FCFBF9; border:1px solid var(--border); border-radius:12px; padding:12px; font-size:14px; white-space:pre-wrap; margin-bottom:16px;"></div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn-black" id="waSendBtn" target="_blank" rel="noopener">Send on WhatsApp</a>
+        <button class="btn-outline" id="copyAnsBtn">Copy answer</button>
+      </div>
+    </div>
+
+    <div class="tester-card" id="testerRepeat" style="display:none;">
+      <div class="eyebrow">Already completed</div>
+      <h2 style="font-size:26px; margin-bottom:8px;">You've already completed this 5-second test.</h2>
+      <p style="color:var(--muted); margin:0;">Thanks for helping! Each person only takes the test once.</p>
+    </div>
+  </main>
+
+  <!-- MARKETER / PORTFOLIO MODE -->
+  <div id="mainMode">
+    <header>
+      <div class="wrap nav-inner">
+        <a href="index.html" class="brand">
+          <span>Mansi Srivastava</span>
+          <span class="brand-role">PMM Portfolio</span>
+        </a>
+        <nav class="nav-links">
+          <a class="nav-pill" href="index.html">Home</a>
+          <a class="nav-pill" href="geo-radar.html">Project 1</a>
+          <a class="nav-pill" href="linkedin-premium.html">Project 2</a>
+          <a class="btn-outline" href="https://www.linkedin.com/in/mansi-srivastava-586a83235" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn-black" href="mailto:srimansi908@gmail.com">Email me</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow">Project 3 · Working PMM Tool · Dec 2026</span>
+        <div class="hero-top">
+          <div>
+            <h1>5-Second Headline Check</h1>
+            <p class="hero-sub">
+              Check if your headline fits on a phone, sounds different from competitors, and makes sense in 5 seconds.
+            </p>
+          </div>
+          <div class="preset-bar">
+            <button class="preset-btn active" data-preset="mansi">Mansi's live test</button>
+            <button class="preset-btn" data-preset="chailedger">ChaiLedger (invented example)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="workspace">
+        <!-- LEFT PANEL: CLEAN INPUTS -->
+        <aside class="card">
+          <div class="ver-tabs">
+            <button class="ver-tab active" data-ver="A">Edit Version A</button>
+            <button class="ver-tab" data-ver="B">Edit Version B</button>
+          </div>
+
+          <div id="editA">
+            <label class="field-lbl" for="aHead">Version A headline</label>
+            <input type="text" id="aHead" />
+            <label class="field-lbl" for="aSub">Line under it</label>
+            <input type="text" id="aSub" />
+            <label class="field-lbl" for="aCta">Button text</label>
+            <input type="text" id="aCta" />
+          </div>
+
+          <div id="editB" style="display:none;">
+            <label class="field-lbl" for="bHead">Version B headline</label>
+            <input type="text" id="bHead" />
+            <label class="field-lbl" for="bSub">Line under it</label>
+            <input type="text" id="bSub" />
+            <label class="field-lbl" for="bCta">Button text</label>
+            <input type="text" id="bCta" />
+          </div>
+
+          <label class="field-lbl" for="compInput" style="margin-top:18px;">2–3 competitor headlines (one per line)</label>
+          <textarea id="compInput" rows="4"></textarea>
+          <p class="comp-note" id="compSources"></p>
+        </aside>
+
+        <!-- RIGHT PANEL: 3 CLEAN TABS -->
+        <main class="card">
+          <div class="check-tabs">
+            <button class="check-tab active" data-tab="fit">1. Does it fit?</button>
+            <button class="check-tab" data-tab="overlap">2. Sounds like others?</button>
+            <button class="check-tab" data-tab="share">3. 5-second test links</button>
+          </div>
+
+          <!-- TAB 1: DOES IT FIT? -->
+          <div class="tab-panel active" id="tab-fit">
+            <div class="panel-head">
+              <h2>Does it fit above the fold?</h2>
+              <p>Switch between Phone and Laptop. Each sentence is checked on its own for length (&gt;18 words) and jargon.</p>
+            </div>
+
+            <div class="device-toggle">
+              <button class="dev-btn active" data-dev="phone">Phone (390×844)</button>
+              <button class="dev-btn" data-dev="laptop">Laptop (1280×800)</button>
+            </div>
+
+            <div class="ab-grid">
+              <div class="ab-col">
+                <span class="ver-badge ver-a">Version A</span>
+                <div class="screen-shell is-phone" id="shellA">
+                  <div class="above-fold phone-h" id="foldBoxA">
+                    <div class="mock-nav"><span>Product</span><span>Menu</span></div>
+                    <div id="c1ContentA"></div>
+                  </div>
+                  <div class="fold-divider" id="foldDivA">
+                    <strong>Approximate fold</strong>
+                    <span>Below requires scroll</span>
+                  </div>
+                </div>
+                <div class="flag-row" id="c1FlagsA"></div>
+              </div>
+
+              <div class="ab-col">
+                <span class="ver-badge ver-b">Version B</span>
+                <div class="screen-shell is-phone" id="shellB">
+                  <div class="above-fold phone-h" id="foldBoxB">
+                    <div class="mock-nav"><span>Product</span><span>Menu</span></div>
+                    <div id="c1ContentB"></div>
+                  </div>
+                  <div class="fold-divider" id="foldDivB">
+                    <strong>Approximate fold</strong>
+                    <span>Below requires scroll</span>
+                  </div>
+                </div>
+                <div class="flag-row" id="c1FlagsB"></div>
+              </div>
+            </div>
+
+            <p class="comp-note" style="margin-top:14px;">
+              Approximate fold line only; real pages vary by font, OS, and browser. Jargon list: all-in-one, platform, streamline, leverage, empower, unlock, seamless, next-gen, solution, revolutionize, ai-powered.
+            </p>
+          </div>
+
+          <!-- TAB 2: SOUNDS LIKE OTHERS? -->
+          <div class="tab-panel" id="tab-overlap">
+            <div class="panel-head">
+              <h2>Does it sound like everyone else?</h2>
+              <p>Words shared with the competitor headlines are highlighted in red. Simple plurals (like headline and headlines) are matched together.</p>
+            </div>
+
+            <div class="ab-grid">
+              <div class="ab-col">
+                <span class="ver-badge ver-a">Version A</span>
+                <div class="overlap-quote" id="c2TextA"></div>
+                <div class="flag-row" id="c2StatA"></div>
+              </div>
+              <div class="ab-col">
+                <span class="ver-badge ver-b">Version B</span>
+                <div class="overlap-quote" id="c2TextB"></div>
+                <div class="flag-row" id="c2StatB"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: 5-SECOND TEST LINKS -->
+          <div class="tab-panel" id="tab-share">
+            <div class="panel-head">
+              <h2>Send two separate 5-second test links</h2>
+              <p>Send Link A to 5 people and Link B to 5 people. Each tester sees the headline for 5 seconds once and sends two lines back to you.</p>
+            </div>
+
+            <div class="local-warn" id="localWarn">
+              You are viewing this locally. Open the public GitHub Pages link before copying links for WhatsApp.
+            </div>
+
+            <div class="ab-grid" style="margin-bottom:16px;">
+              <div>
+                <label class="field-lbl" for="senderName">Your name (shown in notice)</label>
+                <input type="text" id="senderName" value="Mansi" />
+              </div>
+              <div>
+                <label class="field-lbl" for="senderWa">WhatsApp number (optional, e.g. 9198...)</label>
+                <input type="text" id="senderWa" placeholder="Leave blank to let tester pick chat" />
+              </div>
+            </div>
+
+            <div class="ab-grid">
+              <div class="link-box">
+                <span class="ver-badge ver-a">Link A · Send to 5 testers</span>
+                <div class="link-url" id="linkUrlA"></div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button class="btn-black" id="copyLinkA">Copy Link A</button>
+                  <a class="btn-outline" id="openLinkA" target="_blank" rel="noopener">Preview test A</a>
+                </div>
+              </div>
+              <div class="link-box">
+                <span class="ver-badge ver-b">Link B · Send to 5 testers</span>
+                <div class="link-url" id="linkUrlB"></div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button class="btn-black" id="copyLinkB">Copy Link B</button>
+                  <a class="btn-outline" id="openLinkB" target="_blank" rel="noopener">Preview test B</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+
+      <!-- CLEAN 2-LINE LIVE STUDY NOTE (NO 10 EMPTY PLACEHOLDERS) -->
+      <section class="status-strip">
+        <div>
+          <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--green); margin-bottom:4px;">Live test in progress</div>
+          <div style="font-size:15px; color:var(--ink); font-weight:600;">
+            I am sending Link A to 5 people and Link B to 5 people who have not seen this tool.
+          </div>
+          <div style="font-size:14px; color:var(--muted);">
+            Their verbatim answers, which headline I kept, and what surprised me will be published here after the 48-hour cutoff. Runs in your browser with no API key.
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <div class="wrap" style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+        <div>Independent personal project. Not connected to my employer.</div>
+        <div><a href="index.html">Back to portfolio home</a></div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const JARGON = new Set([
+      "all-in-one", "platform", "streamline", "leverage", "empower",
+      "unlock", "seamless", "next-gen", "solution", "solutions",
+      "revolutionize", "ai-powered"
+    ]);
+
+    const STOP_WORDS = new Set([
+      "the", "a", "an", "and", "or", "for", "to", "of", "in", "on", "at",
+      "by", "with", "your", "you", "our", "is", "are", "from", "into", "it",
+      "that", "this", "all", "one", "be"
+    ]);
+
+    const PRESETS = {
+      mansi: {
+        aHead: "Test your headline on laptop, phone and real people.",
+        aSub: "See if your headline fits on a phone and makes sense in 5 seconds.",
+        aCta: "Check my headline",
+        bHead: "Find out if people understand your headline in 5 seconds.",
+        bSub: "See if your headline fits on a phone and makes sense in 5 seconds.",
+        bCta: "Check my headline",
+        comp: [
+          "Test first impressions in just 5 seconds.",
+          "Find out if your landing page is losing you money.",
+          "Write Headlines That Drive Traffic, Shares, and Search Results."
+        ].join("\n"),
+        sources: "Competitor headlines copied from useberry.com, roastmylanding.com, and coschedule.com."
+      },
+      chailedger: {
+        aHead: "The all-in-one platform to streamline your business operations",
+        aSub: "Leverage next-gen workflows built for modern growing teams.",
+        aCta: "Get started",
+        bHead: "Send GST bills from your phone in 30 seconds",
+        bSub: "Made for shopkeepers. Share invoices on WhatsApp with one tap.",
+        bCta: "Try it free for 14 days",
+        comp: [
+          "The all-in-one business platform for billing and accounting",
+          "Streamline invoicing and GST compliance for your business",
+          "Simple cloud billing software for Indian businesses"
+        ].join("\n"),
+        sources: "Invented example (ChaiLedger) to demonstrate jargon and competitor overlap."
+      }
+    };
+
+    let currentDevice = "phone";
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+      }[s]));
+    }
+
+    function normalizeToken(raw) {
+      let w = raw.toLowerCase().replace(/^[^a-z0-9-]+|[^a-z0-9-]+$/g, "");
+      if (!w) return "";
+      if (w.length > 4 && w.endsWith("ies")) return w.slice(0, -3) + "y";
+      if (w.length > 4 && /(ches|shes|xes|zes|sses)$/.test(w)) return w.slice(0, -2);
+      if (w.length > 3 && w.endsWith("s") && !w.endsWith("ss")) return w.slice(0, -1);
+      return w;
+    }
+
+    function splitSentences(text) {
+      return text.split(/[.!?]+/).map(s => s.trim()).filter(Boolean);
+    }
+
+    function renderDevice(ver, head, sub, cta) {
+      const shell = document.getElementById(`shell${ver}`);
+      const box = document.getElementById(`foldBox${ver}`);
+      const content = document.getElementById(`c1Content${ver}`);
+      const isPhone = currentDevice === "phone";
+
+      shell.classList.toggle("is-phone", isPhone);
+      box.classList.toggle("phone-h", isPhone);
+      box.classList.toggle("laptop-h", !isPhone);
+
+      content.innerHTML = `
+        <div class="mock-h ${isPhone ? "phone-sz" : "laptop-sz"}">${escapeHtml(head || "Your headline")}</div>
+        ${sub ? `<div class="mock-sub">${escapeHtml(sub)}</div>` : ""}
+        <span class="mock-cta" id="ctaEl${ver}">${escapeHtml(cta || "Button")}</span>
+      `;
+
+      // Measure actual rendered position inside the frame vs the fold divider
+      const foldLimit = isPhone ? 244 : 224;
+      const ctaEl = document.getElementById(`ctaEl${ver}`);
+      const boxRect = box.getBoundingClientRect();
+      const ctaRect = ctaEl.getBoundingClientRect();
+      const ctaBottomInBox = ctaRect.bottom - boxRect.top;
+      const fitsAboveFold = ctaBottomInBox <= (foldLimit - 10);
+
+      // Check jargon & per-sentence word count independently
+      const sentences = [...splitSentences(head), ...splitSentences(sub)];
+      const longSentences = sentences
+        .map(s => s.split(/\s+/).filter(Boolean).length)
+        .filter(n => n > 18);
+
+      const allWords = [head, sub].join(" ").trim().split(/\s+/).filter(Boolean);
+      const foundJargon = [];
+      allWords.forEach(w => {
+        const clean = w.toLowerCase().replace(/^[^a-z0-9-]+|[^a-z0-9-]+$/g, "");
+        if (JARGON.has(clean) && !foundJargon.includes(clean)) foundJargon.push(clean);
+      });
+
+      const flags = [];
+      flags.push(fitsAboveFold
+        ? `<span class="chip chip-ok">${isPhone ? "Phone" : "Laptop"}: fits above fold</span>`
+        : `<span class="chip chip-bad">${isPhone ? "Phone" : "Laptop"}: CTA below fold</span>`);
+      flags.push(foundJargon.length
+        ? `<span class="chip chip-bad">Jargon: ${escapeHtml(foundJargon.join(", "))}</span>`
+        : `<span class="chip chip-ok">No jargon flagged</span>`);
+      if (longSentences.length) {
+        flags.push(`<span class="chip chip-warn">Long sentence (${Math.max(...longSentences)} words &gt; 18)</span>`);
+      }
+      document.getElementById(`c1Flags${ver}`).innerHTML = flags.join("");
+    }
+
+    function check2Analyze(head, compText) {
+      const compNorms = new Set();
+      compText.split(/\n+/).forEach(line => {
+        line.split(/\s+/).forEach(tok => {
+          const n = normalizeToken(tok);
+          if (n && !STOP_WORDS.has(n)) compNorms.add(n);
+        });
+      });
+
+      const tokens = head.trim().split(/\s+/).filter(Boolean);
+      let meaningful = 0;
+      let shared = 0;
+      const html = tokens.map(tok => {
+        const n = normalizeToken(tok);
+        const isMeaningful = n && !STOP_WORDS.has(n);
+        if (isMeaningful) meaningful++;
+        if (isMeaningful && compNorms.has(n)) {
+          shared++;
+          return `<mark class="hl-shared">${escapeHtml(tok)}</mark>`;
+        }
+        return `<mark class="hl-unique">${escapeHtml(tok)}</mark>`;
+      }).join(" ");
+
+      const statHtml = meaningful === 0
+        ? `<span class="chip chip-warn">Enter a headline</span>`
+        : shared === 0
+          ? `<span class="chip chip-ok">0 of ${meaningful} meaningful words shared</span>`
+          : `<span class="chip ${shared >= 2 ? "chip-bad" : "chip-warn"}">${shared} of ${meaningful} meaningful words shared</span>`;
+
+      return { html, statHtml };
+    }
+
+    function encodePayload(obj) {
+      const bytes = new TextEncoder().encode(JSON.stringify(obj));
+      let bin = "";
+      bytes.forEach(b => { bin += String.fromCharCode(b); });
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function decodePayload(str) {
+      let b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    function updateAll() {
+      const aH = document.getElementById("aHead").value;
+      const aS = document.getElementById("aSub").value;
+      const aC = document.getElementById("aCta").value;
+      const bH = document.getElementById("bHead").value;
+      const bS = document.getElementById("bSub").value;
+      const bC = document.getElementById("bCta").value;
+      const comp = document.getElementById("compInput").value;
+
+      renderDevice("A", aH, aS, aC);
+      renderDevice("B", bH, bS, bC);
+
+      const c2A = check2Analyze(aH, comp);
+      const c2B = check2Analyze(bH, comp);
+      document.getElementById("c2TextA").innerHTML = c2A.html;
+      document.getElementById("c2StatA").innerHTML = c2A.statHtml;
+      document.getElementById("c2TextB").innerHTML = c2B.html;
+      document.getElementById("c2StatB").innerHTML = c2B.statHtml;
+
+      const sender = document.getElementById("senderName").value.trim();
+      const wa = document.getElementById("senderWa").value.replace(/[^0-9]/g, "");
+      const base = location.href.split("?")[0].split("#")[0];
+      const isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+      document.getElementById("localWarn").style.display = isLocal ? "block" : "none";
+
+      const pA = { v: "A", h: aH, c: aC };
+      if (aS) pA.s = aS;
+      if (sender) pA.n = sender;
+      if (wa) pA.w = wa;
+
+      const pB = { v: "B", h: bH, c: bC };
+      if (bS) pB.s = bS;
+      if (sender) pB.n = sender;
+      if (wa) pB.w = wa;
+
+      const linkA = `${base}?t=${encodePayload(pA)}`;
+      const linkB = `${base}?t=${encodePayload(pB)}`;
+
+      document.getElementById("linkUrlA").textContent = linkA;
+      document.getElementById("openLinkA").href = linkA;
+      document.getElementById("linkUrlB").textContent = linkB;
+      document.getElementById("openLinkB").href = linkB;
+    }
+
+    function loadPreset(key) {
+      const p = PRESETS[key];
+      document.getElementById("aHead").value = p.aHead;
+      document.getElementById("aSub").value = p.aSub;
+      document.getElementById("aCta").value = p.aCta;
+      document.getElementById("bHead").value = p.bHead;
+      document.getElementById("bSub").value = p.bSub;
+      document.getElementById("bCta").value = p.bCta;
+      document.getElementById("compInput").value = p.comp;
+      document.getElementById("compSources").textContent = p.sources;
+      document.querySelectorAll(".preset-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.preset === key);
+      });
+      updateAll();
+    }
+
+    function runTesterMode(encoded) {
+      document.getElementById("mainMode").style.display = "none";
+      document.getElementById("testerMode").style.display = "block";
+
+      let payload;
+      try {
+        payload = decodePayload(encoded);
+      } catch (e) {
+        document.getElementById("testerRepeat").style.display = "block";
+        document.getElementById("testerRepeat").querySelector("h2").textContent = "This test link looks incomplete.";
+        return;
+      }
+
+      const storeKey = `hc_done_${encoded.slice(0, 14)}_${payload.v}`;
+      if (localStorage.getItem(storeKey)) {
+        document.getElementById("testerRepeat").style.display = "block";
+        return;
+      }
+
+      document.getElementById("testerPrivacy").textContent =
+        `Your answers go only to ${payload.n || "the sender"} for this test. Please don't include personal details.`;
+      document.getElementById("testerIntro").style.display = "block";
+
+      document.getElementById("startTestBtn").addEventListener("click", () => {
+        localStorage.setItem(storeKey, "started");
+        document.getElementById("testerIntro").style.display = "none";
+        document.getElementById("flashH").textContent = payload.h || "";
+        document.getElementById("flashSub").textContent = payload.s || "";
+        document.getElementById("flashCta").textContent = payload.c || "Get started";
+        document.getElementById("testerFlash").style.display = "block";
+
+        const startTimer = () => {
+          requestAnimationFrame(() => {
+            const fill = document.getElementById("timerFill");
+            fill.style.transition = "transform 5s linear";
+            fill.style.transform = "scaleX(0)";
+            setTimeout(() => {
+              document.getElementById("testerFlash").style.display = "none";
+              document.getElementById("testerForm").style.display = "block";
+            }, 5000);
+          });
+        };
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(startTimer);
+        } else {
+          startTimer();
+        }
+      });
+
+      document.getElementById("submitAnsBtn").addEventListener("click", () => {
+        const q1 = document.getElementById("q1Input").value.trim() || "(no answer)";
+        const q2 = document.getElementById("q2Input").value.trim() || "(no answer)";
+        localStorage.setItem(storeKey, "done");
+        const msg = `5-Second Test (Version ${payload.v})\n1. What it does: ${q1}\n2. Who it's for: ${q2}`;
+        document.getElementById("answerSummaryBox").textContent = msg;
+        const waBase = payload.w ? `https://wa.me/${payload.w}?text=` : `https://wa.me/?text=`;
+        document.getElementById("waSendBtn").href = waBase + encodeURIComponent(msg);
+        document.getElementById("testerForm").style.display = "none";
+        document.getElementById("testerDone").style.display = "block";
+
+        document.getElementById("copyAnsBtn").addEventListener("click", () => {
+          navigator.clipboard.writeText(msg);
+          document.getElementById("copyAnsBtn").textContent = "Copied!";
+        });
+      });
+    }
+
+    const params = new URLSearchParams(location.search);
+    if (params.has("t") || params.has("test")) {
+      runTesterMode(params.get("t") || params.get("test"));
+    } else {
+      loadPreset("mansi");
+      ["aHead", "aSub", "aCta", "bHead", "bSub", "bCta", "compInput", "senderName", "senderWa"].forEach(id => {
+        document.getElementById(id).addEventListener("input", updateAll);
+      });
+      document.querySelectorAll(".preset-btn").forEach(btn => {
+        btn.addEventListener("click", () => loadPreset(btn.dataset.preset));
+      });
+      document.querySelectorAll(".ver-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const isA = btn.dataset.ver === "A";
+          document.querySelectorAll(".ver-tab").forEach(b => b.classList.toggle("active", b === btn));
+          document.getElementById("editA").style.display = isA ? "block" : "none";
+          document.getElementById("editB").style.display = isA ? "none" : "block";
+        });
+      });
+      document.querySelectorAll(".check-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".check-tab").forEach(b => b.classList.toggle("active", b === btn));
+          document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `tab-${btn.dataset.tab}`));
+          updateAll();
+        });
+      });
+      document.querySelectorAll(".dev-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentDevice = btn.dataset.dev;
+          document.querySelectorAll(".dev-btn").forEach(b => b.classList.toggle("active", b === btn));
+          updateAll();
+        });
+      });
+      document.getElementById("copyLinkA").addEventListener("click", () => {
+        navigator.clipboard.writeText(document.getElementById("linkUrlA").textContent);
+        document.getElementById("copyLinkA").textContent = "Copied Link A";
+      });
+      document.getElementById("copyLinkB").addEventListener("click", () => {
+        navigator.clipboard.writeText(document.getElementById("linkUrlB").textContent);
+        document.getElementById("copyLinkB").textContent = "Copied Link B";
+      });
+    }
+  </script>
+</body>
+</html>
