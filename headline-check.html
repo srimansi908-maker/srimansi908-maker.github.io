@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Which headline do people understand in 5 seconds? | Mansi Srivastava</title>
-  <meta name="description" content="PhraseBee 5-second headline test by Mansi Srivastava: 18 people tested two headlines, plus an interactive tool to test your own." />
+  <meta name="description" content="PhraseBee 5-second headline test by Mansi Srivastava: 19 people tested two headlines, plus an interactive tool to test your own." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -18,6 +18,7 @@
       --green: #12A150;
       --red: #FF3D57;
       --purple: #7B4DFF;
+      --purple-soft: #F3EEFF;
       --radius: 20px;
     }
 
@@ -49,7 +50,7 @@
       padding: 0 24px;
     }
 
-    /* Header matching Projects 1 & 2 */
+    /* Header */
     header {
       border-bottom: 1px solid var(--border);
       background: rgba(251, 250, 247, 0.94);
@@ -114,6 +115,22 @@
       font-family: inherit;
     }
 
+    .btn-purple {
+      background: var(--purple);
+      color: #fff;
+      border: 1px solid var(--purple);
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+    }
+
     .btn-outline {
       background: #fff;
       color: var(--ink);
@@ -131,22 +148,24 @@
     }
 
     .btn-outline:hover { border-color: var(--ink); }
-    .btn-black:hover { opacity: 0.9; }
+    .btn-black:hover, .btn-purple:hover { opacity: 0.92; }
 
-    /* TOP RESULT: PLAIN BACKGROUND, NO OUTER BOXES, NO PILLS */
+    /* TOP RESULT HERO */
     .result-hero {
-      padding: 46px 0 64px;
+      padding: 42px 0 60px;
     }
 
     .small-kicker {
       font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
+      font-weight: 700;
+      color: var(--purple);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
       margin-bottom: 10px;
     }
 
     .result-hero h1 {
-      font-size: clamp(34px, 4.8vw, 52px);
+      font-size: clamp(34px, 4.8vw, 50px);
       font-weight: 800;
       line-height: 1.05;
       max-width: 780px;
@@ -155,15 +174,17 @@
 
     .result-sub {
       font-size: 18px;
-      color: var(--muted);
-      margin: 0 0 38px;
+      color: var(--ink);
+      font-weight: 500;
+      max-width: 68ch;
+      margin: 0 0 36px;
     }
 
     .hero-phones {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 44px;
-      margin-bottom: 36px;
+      margin-bottom: 34px;
     }
 
     .hero-phone-col {
@@ -180,11 +201,46 @@
       letter-spacing: 0.05em;
     }
 
+    .hero-stage {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
     .mini-phone {
       background: #FFFFFF;
       border: 2.5px solid #D4D0C5;
-      border-radius: 26px;
-      padding: 24px 22px 26px;
+      border-radius: 24px;
+      padding: 18px 18px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-timer-track {
+      width: 100%;
+      height: 5px;
+      background: #ECE8F8;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .hero-timer-fill {
+      width: 100%;
+      height: 100%;
+      background: var(--purple);
+      transform-origin: left;
+      transform: scaleX(1);
+    }
+
+    .mini-phone-body {
+      transition: filter 0.45s ease, opacity 0.45s ease;
+    }
+
+    .mini-phone.is-blurred .mini-phone-body {
+      filter: blur(4px);
+      opacity: 0.35;
     }
 
     .mini-phone-top {
@@ -193,17 +249,17 @@
       font-size: 11px;
       font-weight: 700;
       color: #8A8A9A;
-      margin-bottom: 18px;
+      margin-bottom: 12px;
     }
 
     .mini-phone h2 {
-      font-size: 24px;
+      font-size: 20px;
       font-weight: 800;
       line-height: 1.18;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
-    /* Red used ONLY on jargon words inside Version A's headline */
+    /* Red ONLY on jargon words inside Version A's headline */
     .jargon-hl {
       color: var(--red);
       text-decoration: underline;
@@ -212,19 +268,50 @@
     }
 
     .mini-phone p {
-      font-size: 14.5px;
+      font-size: 13.5px;
       color: var(--muted);
-      margin: 0 0 18px;
+      margin: 0 0 14px;
     }
 
     .mini-cta {
       display: inline-block;
       background: var(--ink);
       color: #fff;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
-      padding: 8px 16px;
+      padding: 7px 14px;
       border-radius: 999px;
+    }
+
+    .hero-pop-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .pop-bubble {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--purple);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      line-height: 1.35;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .pop-bubble.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .pop-who {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
     }
 
     .check-meta {
@@ -232,9 +319,7 @@
       color: var(--muted);
     }
 
-    .big-stat {
-      padding-top: 6px;
-    }
+    .big-stat { padding-top: 4px; }
 
     .big-num {
       font-family: 'Bricolage Grotesque', sans-serif;
@@ -245,11 +330,11 @@
       color: var(--ink);
     }
 
-    /* Green used ONLY on 7 of 7 */
+    /* Green ONLY on 8 of 8 */
     .big-num.num-green { color: var(--green); }
 
     .big-desc {
-      font-size: 16px;
+      font-size: 15.5px;
       color: var(--ink);
       max-width: 44ch;
     }
@@ -261,7 +346,7 @@
       flex-wrap: wrap;
     }
 
-    /* MIDDLE: PLAIN CHAT BUBBLES + STRIKETHROUGH DECISION (NO BOXES) */
+    /* MIDDLE: PLAIN CHAT BUBBLES + BEFORE -> AFTER */
     .band-white {
       background: #FFFFFF;
       border-top: 1px solid var(--border);
@@ -296,8 +381,8 @@
     .bubble {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      border-bottom-left-radius: 4px;
+      border-left: 3px solid var(--purple);
+      border-radius: 16px;
       padding: 14px 16px;
       font-size: 15px;
       line-height: 1.48;
@@ -319,45 +404,49 @@
     .bubble-hidden { display: none; }
     .show-all .bubble-hidden { display: block; }
 
-    .toggle-all-wrap {
-      margin-top: 28px;
-    }
+    .toggle-all-wrap { margin-top: 28px; }
 
     .decision-open {
       margin-top: 56px;
       padding-top: 40px;
       border-top: 1px solid var(--border);
-      max-width: 760px;
     }
 
-    .old-line {
+    .ba-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: 24px;
+      align-items: center;
+      margin-top: 16px;
+    }
+
+    .ba-arrow {
       font-family: 'Bricolage Grotesque', sans-serif;
-      font-size: clamp(20px, 2.6vw, 26px);
-      font-weight: 700;
-      color: #8A8A9A;
-      text-decoration: line-through;
-      margin: 12px 0 4px;
-    }
-
-    .old-note {
-      font-size: 14px;
-      color: var(--muted);
-      margin: 0 0 18px;
-    }
-
-    .new-line {
-      font-family: 'Bricolage Grotesque', sans-serif;
-      font-size: clamp(28px, 3.8vw, 38px);
+      font-size: 30px;
       font-weight: 800;
-      line-height: 1.12;
-      color: var(--ink);
-      margin: 0 0 8px;
+      color: var(--purple);
     }
 
-    /* BOTTOM: THE TOOL IN ONE CLEAN CONTAINER */
-    .tool-section {
-      padding: 64px 0 56px;
+    .ba-quote-old {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(22px, 2.8vw, 28px);
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--muted);
+      margin: 8px 0 6px;
     }
+
+    .ba-quote-new {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--ink);
+      margin: 8px 0 6px;
+    }
+
+    /* BOTTOM: TOOL */
+    .tool-section { padding: 64px 0 56px; }
 
     .tool-change-note {
       font-size: 14.5px;
@@ -394,7 +483,7 @@
       border-radius: var(--radius);
       padding: 26px;
       display: grid;
-      grid-template-columns: 350px minmax(0, 1fr);
+      grid-template-columns: 370px minmax(0, 1fr);
       gap: 28px;
       align-items: start;
     }
@@ -446,10 +535,30 @@
       border-radius: 10px;
       padding: 10px 12px;
       outline: none;
+      line-height: 1.4;
     }
 
-    input[type="text"]:focus, textarea:focus { border-color: var(--ink); background: #fff; }
+    input[type="text"]:focus, textarea:focus { border-color: var(--purple); background: #fff; }
     textarea { resize: vertical; }
+
+    .comp-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .comp-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .comp-site {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
 
     .comp-note { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
 
@@ -546,14 +655,10 @@
     .mock-sub { font-size: 12px; color: var(--muted); line-height: 1.4; margin-bottom: 14px; }
     .mock-cta { display: inline-block; background: var(--ink); color: #fff; font-size: 12px; font-weight: 600; padding: 7px 14px; border-radius: 999px; }
 
-    .flag-line {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 10px;
-    }
+    .flag-line { font-size: 13px; color: var(--muted); margin-top: 10px; }
 
     .overlap-quote { font-family: 'Bricolage Grotesque', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.35; margin: 8px 0 8px; }
-    mark.hl-shared { background: #EFECE4; color: var(--ink); padding: 1px 5px; border-radius: 6px; text-decoration: underline; }
+    mark.hl-shared { background: var(--purple-soft); color: var(--purple); padding: 1px 5px; border-radius: 6px; }
     mark.hl-unique { background: transparent; color: inherit; }
 
     .link-url { font-size: 12px; color: var(--muted); word-break: break-all; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; margin: 8px 0 12px; max-height: 64px; overflow: hidden; }
@@ -562,15 +667,16 @@
     /* Tester Mode */
     #testerMode { display: none; min-height: 100vh; padding: 36px 20px; }
     .tester-card { max-width: 620px; margin: 24px auto; background: #fff; border: 1px solid var(--border); border-radius: 24px; padding: 32px 28px; }
-    .timer-track { width: 100%; height: 6px; background: #EFECE4; border-radius: 999px; overflow: hidden; margin-bottom: 24px; }
-    .timer-fill { width: 100%; height: 100%; background: var(--ink); transform-origin: left; transform: scaleX(1); }
+    .timer-track { width: 100%; height: 6px; background: #ECE8F8; border-radius: 999px; overflow: hidden; margin-bottom: 24px; }
+    .timer-fill { width: 100%; height: 100%; background: var(--purple); transform-origin: left; transform: scaleX(1); }
     .hero-flash-h { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(28px, 6vw, 40px); font-weight: 800; line-height: 1.1; margin-bottom: 12px; }
     .hero-flash-sub { font-size: 17px; color: var(--muted); margin-bottom: 22px; }
 
     footer { border-top: 1px solid var(--border); padding: 28px 0 44px; color: var(--muted); font-size: 14px; }
 
     @media (max-width: 920px) {
-      .hero-phones, .chat-cols, .tool-shell, .ab-grid { grid-template-columns: 1fr; }
+      .hero-phones, .hero-stage, .chat-cols, .ba-row, .tool-shell, .ab-grid { grid-template-columns: 1fr; }
+      .ba-arrow { transform: rotate(90deg); width: fit-content; }
       .tool-inputs { border-right: 0; border-bottom: 1px solid var(--border); padding-right: 0; padding-bottom: 22px; }
       .screen-shell.is-phone { max-width: 100%; }
     }
@@ -588,7 +694,7 @@
       <p style="color:var(--muted); margin:0 0 20px;">
         Read what the product does and who it is for. Right after it disappears, you will answer 2 quick questions.
       </p>
-      <button class="btn-black" id="startTestBtn" style="font-size:16px; padding:12px 22px;">Start 5-second test</button>
+      <button class="btn-purple" id="startTestBtn" style="font-size:16px; padding:12px 22px;">Start 5-second test</button>
     </div>
 
     <div class="tester-card" id="testerReady" style="display:none; text-align:center; padding:48px 28px;">
@@ -613,7 +719,7 @@
       <label class="field-lbl" for="q2Input">2. Who is it for?</label>
       <input type="text" id="q2Input" placeholder="Write in your own words..." />
       <div style="margin-top:18px;">
-        <button class="btn-black" id="submitAnsBtn">Finish &amp; prepare reply</button>
+        <button class="btn-purple" id="submitAnsBtn">Finish &amp; prepare reply</button>
       </div>
     </div>
 
@@ -623,7 +729,7 @@
       <p style="color:var(--muted); margin:0 0 14px;">Send your 2-line answer back:</p>
       <div id="answerSummaryBox" style="background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:12px; font-size:14px; white-space:pre-wrap; margin-bottom:16px;"></div>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <a class="btn-black" id="waSendBtn" target="_blank" rel="noopener">Send on WhatsApp</a>
+        <a class="btn-purple" id="waSendBtn" target="_blank" rel="noopener">Send on WhatsApp</a>
         <button class="btn-outline" id="copyAnsBtn">Copy answer</button>
       </div>
     </div>
@@ -653,57 +759,89 @@
       </div>
     </header>
 
-    <!-- TOP: RESULT ON PLAIN BACKGROUND -->
+    <!-- TOP: ANIMATED 5-SECOND TEST RESULT -->
     <section class="result-hero">
       <div class="wrap">
-        <div class="small-kicker">Project 3 · 5-second headline test · Dec 2026</div>
+        <div class="small-kicker">Project 3 · Message testing · Dec 2026</div>
         <h1>Which headline do people understand in 5 seconds?</h1>
-        <p class="result-sub">PhraseBee is an invented language app. 18 people, 5 seconds each (11 saw A, 7 saw B).</p>
+        <p class="result-sub">Picking the words on a product page is a PMM's job. I tested two options for PhraseBee (an invented language app) with 19 people and picked one.</p>
 
         <div class="hero-phones">
+          <!-- VERSION A STAGE -->
           <div class="hero-phone-col">
-            <div class="plain-label">Version A</div>
-            <div class="mini-phone">
-              <div class="mini-phone-top"><span>PhraseBee</span><span>Menu</span></div>
-              <h2>The <span class="jargon-hl">all-in-one</span> <span class="jargon-hl">platform</span> to <span class="jargon-hl">unlock</span> fluent language conversations</h2>
-              <p><span class="jargon-hl">AI-powered</span> lessons built for modern global learners.</p>
-              <span class="mini-cta">Get started</span>
+            <div class="plain-label">Version A · 11 testers</div>
+            <div class="hero-stage">
+              <div class="mini-phone" id="heroPhoneA">
+                <div class="hero-timer-track"><div class="hero-timer-fill" id="heroBarA"></div></div>
+                <div class="mini-phone-body">
+                  <div class="mini-phone-top"><span>PhraseBee</span><span>5s</span></div>
+                  <h2>The <span class="jargon-hl">all-in-one</span> <span class="jargon-hl">platform</span> to <span class="jargon-hl">unlock</span> fluent language conversations</h2>
+                  <p><span class="jargon-hl">AI-powered</span> lessons built for modern global learners.</p>
+                  <span class="mini-cta">Get started</span>
+                </div>
+              </div>
+              <div class="hero-pop-col">
+                <div class="pop-bubble" id="popA1">
+                  <div>"All in one platform for language skills"</div>
+                  <div class="pop-who">Tester A4 · For: Marketers</div>
+                </div>
+                <div class="pop-bubble" id="popA2">
+                  <div>"Timepass"</div>
+                  <div class="pop-who">Tester A11 · For: N/A</div>
+                </div>
+              </div>
             </div>
             <div class="check-meta">4 jargon words · 2 of 6 words shared with competitors</div>
             <div class="big-stat">
-              <div class="big-num"><span class="countup" data-target="2">2</span> of 11</div>
+              <div class="big-num"><span id="heroNumA">2</span> of 11</div>
               <div class="big-desc">said in their own words that it teaches a language. 8 repeated words from the headline; 1 said "Timepass".</div>
             </div>
           </div>
 
+          <!-- VERSION B STAGE -->
           <div class="hero-phone-col">
-            <div class="plain-label">Version B</div>
-            <div class="mini-phone">
-              <div class="mini-phone-top"><span>PhraseBee</span><span>Menu</span></div>
-              <h2>Speak a new language in 10 minutes a day</h2>
-              <p>Short voice lessons you can practice on your commute.</p>
-              <span class="mini-cta">Try 1 free lesson</span>
+            <div class="plain-label">Version B · 8 testers</div>
+            <div class="hero-stage">
+              <div class="mini-phone" id="heroPhoneB">
+                <div class="hero-timer-track"><div class="hero-timer-fill" id="heroBarB"></div></div>
+                <div class="mini-phone-body">
+                  <div class="mini-phone-top"><span>PhraseBee</span><span>5s</span></div>
+                  <h2>Speak a new language in 10 minutes a day</h2>
+                  <p>Short voice lessons you can practice on your commute.</p>
+                  <span class="mini-cta">Try 1 free lesson</span>
+                </div>
+              </div>
+              <div class="hero-pop-col">
+                <div class="pop-bubble" id="popB1">
+                  <div>"Teaches language"</div>
+                  <div class="pop-who">Tester B8 · For: Anyone</div>
+                </div>
+                <div class="pop-bubble" id="popB2">
+                  <div>"Help people speak a new language in 10 days"</div>
+                  <div class="pop-who">Tester B3 · For: Students, travellers</div>
+                </div>
+              </div>
             </div>
             <div class="check-meta">No jargon · 1 of 6 words shared with competitors</div>
             <div class="big-stat">
-              <div class="big-num num-green"><span class="countup" data-target="7">7</span> of 7</div>
-              <div class="big-desc">said it teaches a language. 2 of 7 remembered "10 minutes a day" as "10 days".</div>
+              <div class="big-num num-green"><span id="heroNumB">8</span> of 8</div>
+              <div class="big-desc">said it teaches a language. 2 of 8 remembered "10 minutes a day" as "10 days".</div>
             </div>
           </div>
         </div>
 
         <div class="hero-cta-row">
-          <a class="btn-black" id="takeTestSelfBtn" target="_blank" rel="noopener">Take the 5-second test yourself &rarr;</a>
+          <a class="btn-purple" id="takeTestSelfBtn" target="_blank" rel="noopener">Take the 5-second test yourself &rarr;</a>
           <a class="btn-outline" href="#try-tool">Try it on your own headline</a>
         </div>
       </div>
     </section>
 
-    <!-- MIDDLE: PLAIN CHAT BUBBLES + STRIKETHROUGH DECISION -->
+    <!-- MIDDLE: CHAT BUBBLES + BEFORE -> AFTER -->
     <section class="band-white">
       <div class="wrap">
         <h2 class="sec-title">What people said after 5 seconds</h2>
-        <p class="sec-sub">Verbatim answers from the 18 testers.</p>
+        <p class="sec-sub">Verbatim answers from the 19 testers.</p>
 
         <div class="chat-cols" id="chatCols">
           <!-- VERSION A BUBBLES -->
@@ -763,7 +901,7 @@
 
           <!-- VERSION B BUBBLES -->
           <div class="chat-col">
-            <div class="plain-label">Version B · 7 answers</div>
+            <div class="plain-label">Version B · 8 answers</div>
 
             <div class="bubble">
               <div>"Learn new language"</div>
@@ -776,16 +914,16 @@
             </div>
 
             <div class="bubble">
-              <div>"The product helps an individual to learn a new language by providing short lessons everyday"</div>
-              <div class="bubble-who">Tester B5 · For: Students who want to learn new language, people with international business clients and partners etc</div>
-            </div>
-
-            <div class="bubble">
               <div>"Helps to learn a new language in 10 days"</div>
               <div class="bubble-who">Tester B6 · For: For someone who wants to improve their language skills</div>
             </div>
 
-            <!-- Remaining 3 Version B bubbles -->
+            <div class="bubble">
+              <div>"Teaches language"</div>
+              <div class="bubble-who">Tester B8 · For: Anyone</div>
+            </div>
+
+            <!-- Remaining 4 Version B bubbles -->
             <div class="bubble bubble-hidden">
               <div>"teaches a new language"</div>
               <div class="bubble-who">Tester B2 · For: students or someone who wants to learn a new language</div>
@@ -795,6 +933,10 @@
               <div class="bubble-who">Tester B4 · For: Anyone</div>
             </div>
             <div class="bubble bubble-hidden">
+              <div>"The product helps an individual to learn a new language by providing short lessons everyday"</div>
+              <div class="bubble-who">Tester B5 · For: Students who want to learn new language, people with international business clients and partners etc</div>
+            </div>
+            <div class="bubble bubble-hidden">
               <div>"Helps people who want to learn new languages and are interested in expanding their knowledge"</div>
               <div class="bubble-who">Tester B7 · For: Students or individuals interested in different languages</div>
             </div>
@@ -802,16 +944,25 @@
         </div>
 
         <div class="toggle-all-wrap">
-          <button class="btn-outline" id="toggleAllBtn">See all 18 answers</button>
+          <button class="btn-outline" id="toggleAllBtn">See all 19 answers</button>
         </div>
 
-        <!-- OPEN DECISION (NO BOX) -->
+        <!-- BEFORE -> AFTER DECISION (NO STRIKE-THROUGH) -->
         <div class="decision-open">
-          <div class="plain-label">What I would do</div>
-          <div class="old-line">"Speak a new language in 10 minutes a day"</div>
-          <p class="old-note">2 of 7 testers read this as "10 days" in a 5-second glance.</p>
-          <div class="new-line">"Speak a new language with 10-minute daily lessons"</div>
-          <p style="font-size:15.5px; color:var(--muted); margin:0;">Keep Version B and tie "10-minute" directly to "daily lessons" so it cannot be read as 10 days.</p>
+          <div class="plain-label">Version B won, with one small fix</div>
+          <div class="ba-row">
+            <div>
+              <div class="plain-label">Tested</div>
+              <div class="ba-quote-old">"Speak a new language in 10 minutes a day"</div>
+              <p style="font-size:14px; color:var(--muted); margin:0;">2 of 8 testers read this as "10 days" in a 5-second glance.</p>
+            </div>
+            <div class="ba-arrow" aria-hidden="true">&rarr;</div>
+            <div>
+              <div class="plain-label" style="color:var(--green);">My fix</div>
+              <div class="ba-quote-new">"Speak a new language with 10-minute daily lessons"</div>
+              <p style="font-size:14px; color:var(--muted); margin:0;">Ties "10-minute" directly to "daily lessons" so it cannot be read as 10 days.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -839,24 +990,37 @@
 
             <div id="editA">
               <label class="field-lbl" for="aHead">Version A headline</label>
-              <input type="text" id="aHead" />
+              <textarea id="aHead" rows="3"></textarea>
               <label class="field-lbl" for="aSub">Line under it</label>
-              <input type="text" id="aSub" />
+              <textarea id="aSub" rows="2"></textarea>
               <label class="field-lbl" for="aCta">Button text</label>
               <input type="text" id="aCta" />
             </div>
 
             <div id="editB" style="display:none;">
               <label class="field-lbl" for="bHead">Version B headline</label>
-              <input type="text" id="bHead" />
+              <textarea id="bHead" rows="3"></textarea>
               <label class="field-lbl" for="bSub">Line under it</label>
-              <input type="text" id="bSub" />
+              <textarea id="bSub" rows="2"></textarea>
               <label class="field-lbl" for="bCta">Button text</label>
               <input type="text" id="bCta" />
             </div>
 
-            <label class="field-lbl" for="compInput" style="margin-top:18px;">2–3 competitor headlines (one per line)</label>
-            <textarea id="compInput" rows="4"></textarea>
+            <label class="field-lbl" style="margin-top:18px;">3 competitor headlines</label>
+            <div class="comp-rows">
+              <div class="comp-row">
+                <span class="comp-site" id="compSite1">duolingo.com</span>
+                <textarea id="comp1" rows="2"></textarea>
+              </div>
+              <div class="comp-row">
+                <span class="comp-site" id="compSite2">busuu.com</span>
+                <textarea id="comp2" rows="2"></textarea>
+              </div>
+              <div class="comp-row">
+                <span class="comp-site" id="compSite3">memrise.com</span>
+                <textarea id="comp3" rows="2"></textarea>
+              </div>
+            </div>
             <p class="comp-note" id="compSources"></p>
           </aside>
 
@@ -921,7 +1085,7 @@
             <div class="tab-panel" id="tab-overlap">
               <div class="panel-head">
                 <h3>Does it sound like everyone else?</h3>
-                <p>Words shared with the competitor headlines are underlined. Simple plurals (like headline and headlines) are matched together.</p>
+                <p>Words shared with the competitor headlines are highlighted. Simple plurals (like headline and headlines) are matched together.</p>
               </div>
 
               <div class="ab-grid">
@@ -1019,8 +1183,9 @@
           "The most fun way to learn languages, chess, and more!",
           "Language skills for the conversations that count",
           "Understand native speakers. Sound more like them."
-        ].join("\n"),
-        sources: "Exact H1 headlines copied on Dec 28, 2026 from duolingo.com, busuu.com, and memrise.com. PhraseBee is an invented language-learning app."
+        ],
+        sites: ["duolingo.com", "busuu.com", "memrise.com"],
+        sources: "Exact H1 headlines copied on Dec 28, 2026. PhraseBee is an invented language-learning app."
       },
       chailedger: {
         aHead: "The all-in-one platform to streamline your business operations",
@@ -1033,7 +1198,8 @@
           "The all-in-one business platform for billing and accounting",
           "Streamline invoicing and GST compliance for your business",
           "Simple cloud billing software for Indian businesses"
-        ].join("\n"),
+        ],
+        sites: ["Competitor 1 (invented)", "Competitor 2 (invented)", "Competitor 3 (invented)"],
         sources: "Invented app (ChaiLedger) and invented competitor lines to demonstrate jargon and competitor overlap."
       }
     };
@@ -1110,9 +1276,9 @@
       document.getElementById(`c1Flags${ver}`).textContent = parts.join(" · ");
     }
 
-    function check2Analyze(head, compText) {
+    function check2Analyze(head, compLines) {
       const compNorms = new Set();
-      compText.split(/\n+/).forEach(line => {
+      compLines.forEach(line => {
         line.split(/\s+/).forEach(tok => {
           const n = normalizeToken(tok);
           if (n && !STOP_WORDS.has(n)) compNorms.add(n);
@@ -1163,13 +1329,17 @@
       const bH = document.getElementById("bHead").value;
       const bS = document.getElementById("bSub").value;
       const bC = document.getElementById("bCta").value;
-      const comp = document.getElementById("compInput").value;
+      const compLines = [
+        document.getElementById("comp1").value,
+        document.getElementById("comp2").value,
+        document.getElementById("comp3").value
+      ];
 
       renderDevice("A", aH, aS, aC);
       renderDevice("B", bH, bS, bC);
 
-      const c2A = check2Analyze(aH, comp);
-      const c2B = check2Analyze(bH, comp);
+      const c2A = check2Analyze(aH, compLines);
+      const c2B = check2Analyze(bH, compLines);
       document.getElementById("c2TextA").innerHTML = c2A.html;
       document.getElementById("c2StatA").textContent = c2A.statText;
       document.getElementById("c2TextB").innerHTML = c2B.html;
@@ -1210,7 +1380,12 @@
       document.getElementById("bHead").value = p.bHead;
       document.getElementById("bSub").value = p.bSub;
       document.getElementById("bCta").value = p.bCta;
-      document.getElementById("compInput").value = p.comp;
+      document.getElementById("comp1").value = p.comp[0];
+      document.getElementById("comp2").value = p.comp[1];
+      document.getElementById("comp3").value = p.comp[2];
+      document.getElementById("compSite1").textContent = p.sites[0];
+      document.getElementById("compSite2").textContent = p.sites[1];
+      document.getElementById("compSite3").textContent = p.sites[2];
       document.getElementById("compSources").textContent = p.sources;
       document.querySelectorAll(".preset-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.preset === key);
@@ -1218,20 +1393,65 @@
       updateAll();
     }
 
-    function runCountups() {
-      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      document.querySelectorAll(".countup").forEach(el => {
-        const target = parseInt(el.dataset.target, 10);
-        if (!target || target <= 0) return;
-        const start = performance.now();
-        const dur = 650;
-        const tick = (now) => {
-          const p = Math.min(1, (now - start) / dur);
-          el.textContent = Math.round(target * p);
-          if (p < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
+    function countUp(el, target) {
+      const start = performance.now();
+      const dur = 600;
+      const tick = (now) => {
+        const p = Math.min(1, (now - start) / dur);
+        el.textContent = Math.round(target * p);
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+
+    function runHeroAnimation() {
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const phoneA = document.getElementById("heroPhoneA");
+      const phoneB = document.getElementById("heroPhoneB");
+      const barA = document.getElementById("heroBarA");
+      const barB = document.getElementById("heroBarB");
+      const popsA = [document.getElementById("popA1"), document.getElementById("popA2")];
+      const popsB = [document.getElementById("popB1"), document.getElementById("popB2")];
+      const numA = document.getElementById("heroNumA");
+      const numB = document.getElementById("heroNumB");
+
+      if (reduced) {
+        phoneA.classList.add("is-blurred");
+        phoneB.classList.add("is-blurred");
+        barA.style.transform = "scaleX(0)";
+        barB.style.transform = "scaleX(0)";
+        popsA.concat(popsB).forEach(el => el.classList.add("is-visible"));
+        return;
+      }
+
+      numA.textContent = "0";
+      numB.textContent = "0";
+
+      // Step 1: Run Version A bar (2.2s), blur A, pop A bubbles, count up A
+      requestAnimationFrame(() => {
+        barA.style.transition = "transform 2.2s linear";
+        barA.style.transform = "scaleX(0)";
       });
+
+      setTimeout(() => {
+        phoneA.classList.add("is-blurred");
+        popsA[0].classList.add("is-visible");
+        setTimeout(() => popsA[1].classList.add("is-visible"), 220);
+        countUp(numA, 2);
+
+        // Step 2: Run Version B bar (2.2s), blur B, pop B bubbles, count up B
+        requestAnimationFrame(() => {
+          barB.style.transition = "transform 2.2s linear";
+          barB.style.transform = "scaleX(0)";
+        });
+
+        setTimeout(() => {
+          phoneB.classList.add("is-blurred");
+          popsB[0].classList.add("is-visible");
+          setTimeout(() => popsB[1].classList.add("is-visible"), 220);
+          countUp(numB, 8);
+        }, 2200);
+      }, 2200);
     }
 
     function runTesterMode(encoded) {
@@ -1313,13 +1533,13 @@
       runTesterMode(params.get("t") || params.get("test"));
     } else {
       loadPreset("mansi");
-      runCountups();
+      runHeroAnimation();
       document.getElementById("toggleAllBtn").addEventListener("click", () => {
         const cols = document.getElementById("chatCols");
         const expanded = cols.classList.toggle("show-all");
-        document.getElementById("toggleAllBtn").textContent = expanded ? "Show top 4 per version" : "See all 18 answers";
+        document.getElementById("toggleAllBtn").textContent = expanded ? "Show top 4 per version" : "See all 19 answers";
       });
-      ["aHead", "aSub", "aCta", "bHead", "bSub", "bCta", "compInput", "senderName", "senderWa"].forEach(id => {
+      ["aHead", "aSub", "aCta", "bHead", "bSub", "bCta", "comp1", "comp2", "comp3", "senderName", "senderWa"].forEach(id => {
         document.getElementById(id).addEventListener("input", updateAll);
       });
       document.querySelectorAll(".preset-btn").forEach(btn => {
