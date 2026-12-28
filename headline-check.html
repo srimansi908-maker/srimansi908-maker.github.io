@@ -549,18 +549,70 @@
       display: none;
     }
 
-    /* Case Study Status Bar (no 10 empty cards) */
-    .status-strip {
+    .case-section {
       background: #fff;
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      padding: 28px;
       margin-bottom: 36px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
+    }
+
+    .case-part {
+      margin-bottom: 22px;
+    }
+
+    .case-part h3 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .findings-list {
+      margin: 0 0 18px;
+      padding-left: 20px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .findings-list li {
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .ans-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      background: #FCFBF9;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .ans-table th, .ans-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .ans-table th {
+      background: #F4F1EA;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .ans-table tr:last-child td { border-bottom: 0; }
+
+    .trans-note {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
     }
 
     /* Tester Mode */
@@ -660,7 +712,7 @@
       <label class="field-lbl" for="q1Input">1. What does this product do?</label>
       <textarea id="q1Input" rows="3" placeholder="Write in your own words..."></textarea>
       <label class="field-lbl" for="q2Input">2. Who is it for?</label>
-      <input type="text" id="q2Input" placeholder="e.g., marketers, founders, shopkeepers..." />
+      <input type="text" id="q2Input" placeholder="Write in your own words..." />
       <div style="margin-top:18px;">
         <button class="btn-black" id="submitAnsBtn">Finish &amp; prepare reply</button>
       </div>
@@ -874,16 +926,83 @@
         </main>
       </div>
 
-      <!-- CLEAN 2-LINE LIVE STUDY NOTE (NO 10 EMPTY PLACEHOLDERS) -->
-      <section class="status-strip">
-        <div>
-          <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--green); margin-bottom:4px;">Live test in progress · Invented app: PhraseBee</div>
-          <div style="font-size:15px; color:var(--ink); font-weight:600;">
-            I am testing two headlines for PhraseBee (an invented language-learning app) by sending Link A and Link B to everyday friends.
+      <!-- CASE STUDY RESULT (17 REAL ANSWERS) -->
+      <section class="case-section" id="case-study">
+        <div class="eyebrow" style="background:var(--green-bg); color:var(--green); margin-bottom:10px;">Case Study · 17 Real Responses</div>
+        <h2 style="font-size:28px; font-weight:800; margin-bottom:18px;">Testing two headlines for PhraseBee (an invented language app)</h2>
+
+        <div class="case-part">
+          <h3>1. What I tested</h3>
+          <p style="margin:0; color:var(--muted);">
+            Two headlines for PhraseBee, an invented language app, each shown to a different set of people for 5 seconds. 17 people answered: 11 saw Version A and 6 saw Version B.
+          </p>
+        </div>
+
+        <div class="case-part">
+          <h3>2. What the checks said before anyone saw it</h3>
+          <p style="margin:0; color:var(--muted);">
+            Version A was flagged for jargon (all-in-one, platform, unlock, AI-powered) and shared 2 of 6 meaningful words with the three competitor lines (duolingo.com, busuu.com, memrise.com). Version B had no jargon flagged and shared 1 of 6.
+          </p>
+        </div>
+
+        <div class="case-part">
+          <h3>3. What people said</h3>
+          <ul class="findings-list">
+            <li><strong>Version A:</strong> 7 of 11 gave back the headline's own words ("all in one platform", "AI powered", "fluency", "fluent language") without saying it teaches a language.</li>
+            <li><strong>Version A:</strong> 1 of 11 could not say what the product does at all ("Timepass").</li>
+            <li><strong>Version B:</strong> 6 of 6 said it teaches or helps you learn a new language. But 2 of those 6 remembered "10 minutes a day" as "10 days".</li>
+          </ul>
+
+          <div class="ab-grid">
+            <div>
+              <span class="ver-badge ver-a">Version A · 11 answers</span>
+              <table class="ans-table">
+                <thead>
+                  <tr><th>Tester</th><th>What does this product do?</th><th>Who is it for?</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>A1</td><td>Its an all in one platform that helps one to unlock their fluent language conversation</td><td>Everyone who wants to get fluent in language conversation</td></tr>
+                  <tr><td>A2</td><td>Probably not just to learn a language, but can also be used as a way to easily communicate with people of different countries removing a persistant language barrier.</td><td>Tourists, People Trying to Expand their Business out of Country, Artists and Freelancers.</td></tr>
+                  <tr><td>A3</td><td>Teach a new language to users</td><td>People wanting to learn a new language</td></tr>
+                  <tr><td>A4</td><td>All in one platform for language skills</td><td>Marketers</td></tr>
+                  <tr><td>A5</td><td>Ai powered learning</td><td>Students</td></tr>
+                  <tr><td>A6</td><td>Language</td><td>Students</td></tr>
+                  <tr><td>A7</td><td>Fluency increase</td><td>Founders</td></tr>
+                  <tr><td>A8</td><td>Fluent language conversation tha kuch to<span class="trans-note">[Something about fluent language conversation — my translation]</span></td><td>For new language learner's</td></tr>
+                  <tr><td>A9</td><td>Help with fluent language</td><td>Students, professionals</td></tr>
+                  <tr><td>A10</td><td>Increases language fluency</td><td>Students</td></tr>
+                  <tr><td>A11</td><td>Timepass</td><td>N/A</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div>
+              <span class="ver-badge ver-b">Version B · 6 answers</span>
+              <table class="ans-table">
+                <thead>
+                  <tr><th>Tester</th><th>What does this product do?</th><th>Who is it for?</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>B1</td><td>Learn new language</td><td>Everyone</td></tr>
+                  <tr><td>B2</td><td>teaches a new language</td><td>students or someone who wants to learn a new language</td></tr>
+                  <tr><td>B3</td><td>Help people speak a new language in 10 days</td><td>Students, travellers, professional translators</td></tr>
+                  <tr><td>B4</td><td>Learning new languages</td><td>Anyone</td></tr>
+                  <tr><td>B5</td><td>The product helps an individual to learn a new language by providing short lessons everyday</td><td>Students who want to learn new language, people with international business clients and partners etc</td></tr>
+                  <tr><td>B6</td><td>Helps to learn a new language in 10 days</td><td>For someone who wants to improve their language skills</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
-          <div style="font-size:14px; color:var(--muted);">
-            Their verbatim answers, which headline I kept, and what surprised me will be published here once replies are in.
-          </div>
+        </div>
+
+        <div class="case-part" style="margin-bottom:0;">
+          <h3>4. What I would do</h3>
+          <p style="margin:0 0 12px; color:var(--ink); font-weight:500;">
+            Keep Version B and rewrite how the time is shown, so "10 minutes a day" cannot be read as "10 days".
+          </p>
+          <p style="margin:0; font-size:14px; color:var(--muted);">
+            <strong>What the test changed in the tool:</strong> The "Who is it for?" box previously had a grey hint ("e.g., marketers, founders, shopkeepers..."), and two testers answered "Marketers" and "Founders" for a language app. I removed the hint so it cannot bias answers.
+          </p>
         </div>
       </section>
     </div>
