@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mansi Srivastava | Product Marketing Portfolio (Preview)</title>
+  <meta name="description" content="Product marketing portfolio of Mansi Srivastava: three projects on AI search positioning, customer cancellation research, and a 5-second headline test." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FBFAF7;
+      --white: #FFFFFF;
+      --ink: #15151C;
+      --muted: #5E5E6C;
+      --line: #E6E3DA;
+      --green: #12A150;
+      --gold: #C9A227;
+      --display: 'Bricolage Grotesque', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16.5px;
+      line-height: 1.58;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top bar */
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(251, 250, 247, 0.94);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 0;
+    }
+
+    .brand {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 18px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-outline { background: var(--white); border: 1px solid var(--line); color: var(--ink); }
+    .btn-outline:hover { border-color: var(--ink); }
+    .btn-black { background: var(--ink); border: 1px solid var(--ink); color: #fff; }
+    .btn-black:hover { opacity: 0.9; }
+
+    /* Opening */
+    .opening {
+      padding: 28px 0 26px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .opening-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .avatar-slot {
+      width: 64px;
+      height: 64px;
+      border-radius: 999px;
+      background: #EFECE4;
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .opening-title {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.15;
+      margin: 0 0 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .opening-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16.5px;
+      max-width: 62ch;
+    }
+
+    /* Full-width clickable project bands */
+    .band {
+      display: block;
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+      padding: 40px 0;
+      transition: background 0.16s ease;
+    }
+
+    .band:hover { background: #F5F2EA; }
+
+    .band-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .band-flip .band-text { order: 2; }
+    .band-flip .band-visual { order: 1; }
+
+    .band-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .band-h {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(22px, 2.6vw, 30px);
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      margin: 0 0 14px;
+    }
+
+    .band-num {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(38px, 4.5vw, 52px);
+      line-height: 1;
+      color: var(--ink);
+      margin: 0 0 10px;
+    }
+
+    .band-num .acc { color: var(--green); }
+
+    .band-line {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 48ch;
+    }
+
+    .band-cta {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .band:hover .band-cta { text-decoration: underline; }
+
+    /* Visual 1: 90-dot grids */
+    .dot-panel {
+      display: grid;
+      gap: 16px;
+    }
+
+    .dot-group-lbl {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .dot-grid {
+      display: grid;
+      grid-template-columns: repeat(18, 1fr);
+      gap: 5px;
+    }
+
+    .dot {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 999px;
+      background: #E2DFD5;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .dot.lit {
+      background: var(--green);
+      transform: scale(1.06);
+    }
+
+    /* Visual 2: Gold Premium badge -> Cancelled */
+    .prem-stage {
+      padding: 36px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      min-height: 190px;
+    }
+
+    .prem-badge-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .prem-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: #0E1320;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 12px 28px;
+      border-radius: 999px;
+      transition: opacity 0.45s ease;
+    }
+
+    .prem-strike {
+      position: absolute;
+      left: -6px;
+      right: -6px;
+      top: 50%;
+      height: 3.5px;
+      background: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.45s ease;
+    }
+
+    .prem-stage.is-done .prem-badge { opacity: 0.42; }
+    .prem-stage.is-done .prem-strike { transform: scaleX(1); }
+
+    .cancelled-word {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 24px;
+      color: var(--ink);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.4s ease 0.25s, transform 0.4s ease 0.25s;
+    }
+
+    .prem-stage.is-done .cancelled-word {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Visual 3: Small Phone 5-sec blur + Timepass bubble */
+    .phone-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 230px;
+      position: relative;
+    }
+
+    .mini-phone {
+      width: 240px;
+      background: var(--white);
+      border: 2.5px solid #D3CFC4;
+      border-radius: 22px;
+      padding: 14px 14px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .timer-bar {
+      width: 100%;
+      height: 4px;
+      background: #ECE9E0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .timer-bar-fill {
+      width: 100%;
+      height: 100%;
+      background: var(--ink);
+      transform-origin: left;
+      transform: scaleX(1);
+      transition: transform 1.6s linear;
+    }
+
+    .phone-content {
+      transition: filter 0.45s ease, opacity 0.45s ease;
+    }
+
+    .phone-content h4 {
+      font-family: var(--display);
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 0 0 8px;
+    }
+
+    .phone-content p {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .phone-btn {
+      display: inline-block;
+      background: var(--ink);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .timepass-pop {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      pointer-events: none;
+    }
+
+    .bubble-reply {
+      background: var(--white);
+      border: 1.5px solid var(--ink);
+      border-radius: 16px;
+      border-bottom-left-radius: 4px;
+      padding: 10px 14px;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--ink);
+    }
+
+    .bubble-cap {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .phone-stage.is-done .timer-bar-fill { transform: scaleX(0); }
+    .phone-stage.is-done .phone-content { filter: blur(4px); opacity: 0.25; }
+    .phone-stage.is-done .timepass-pop { opacity: 1; transform: translateY(0); }
+
+    /* About strip */
+    .about-strip {
+      padding: 40px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .about-lines {
+      display: grid;
+      gap: 8px;
+      font-size: 15.5px;
+      color: var(--muted);
+      max-width: 72ch;
+      margin: 0 0 20px;
+    }
+
+    .about-lines strong { color: var(--ink); }
+
+    footer {
+      padding: 28px 0 44px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 820px) {
+      .band-grid { grid-template-columns: 1fr; gap: 22px; }
+      .band-flip .band-text { order: 1; }
+      .band-flip .band-visual { order: 2; }
+      .dot-grid { grid-template-columns: repeat(15, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav-inner">
+      <a class="brand" href="preview-home.html">Mansi Srivastava</a>
+      <div class="top-actions">
+        <a class="btn btn-outline" href="https://www.linkedin.com/in/mansi-srivastava-586a83235" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-black" href="mailto:srimansi908@gmail.com">Email me</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="opening">
+    <div class="wrap">
+      <div class="opening-row">
+        <div class="avatar-slot" aria-label="Mansi Srivastava">MS</div>
+        <div>
+          <h1 class="opening-title">Product marketer at Google, ex-ZS Associates.</h1>
+          <p class="opening-sub">Three projects: one on AI search, one on why customers leave, one tool I built and tested.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 1: GEO RADAR (Visual Right) -->
+  <a class="band" href="geo-radar.html" id="band1">
+    <div class="wrap band-grid">
+      <div class="band-text">
+        <div class="band-label">01 · AI search positioning</div>
+        <h2 class="band-h">When a marketer asks AI which design tool to buy, what does it recommend?</h2>
+        <div class="band-num"><span class="acc countup" data-target="19">19</span> vs 0</div>
+        <p class="band-line">Canva is recommended 19 of 90 times; Adobe Express is mentioned in 45 and chosen in none.</p>
+        <span class="band-cta">Open study &rarr;</span>
+      </div>
+      <div class="band-visual">
+        <div class="dot-panel">
+          <div>
+            <div class="dot-group-lbl"><span>Canva</span><span style="color:var(--green);">19 of 90</span></div>
+            <div class="dot-grid" id="gridCanva"></div>
+          </div>
+          <div>
+            <div class="dot-group-lbl"><span>Adobe Express</span><span style="color:var(--muted);">0 of 90</span></div>
+            <div class="dot-grid" id="gridExpress"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </a>
+
+  <!-- BAND 2: LINKEDIN PREMIUM (Visual Left) -->
+  <a class="band band-flip" href="linkedin-premium.html" id="band2">
+    <div class="wrap band-grid">
+      <div class="band-text">
+        <div class="band-label">02 · Customer research</div>
+        <h2 class="band-h">Why people cancel LinkedIn Premium</h2>
+        <div class="band-num"><span class="countup" data-target="67">67</span> of 145</div>
+        <p class="band-line">67 of 145 public posts said it wasn't worth the money; 18 of 30 free-trial posts had trouble leaving.</p>
+        <span class="band-cta">Open study &rarr;</span>
+      </div>
+      <div class="band-visual">
+        <div class="prem-stage" id="premStage">
+          <div class="prem-badge-wrap">
+            <span class="prem-badge">Premium</span>
+            <span class="prem-strike"></span>
+          </div>
+          <div class="cancelled-word">Cancelled</div>
+        </div>
+      </div>
+    </div>
+  </a>
+
+  <!-- BAND 3: 5-SECOND HEADLINE CHECK (Visual Right) -->
+  <a class="band" href="headline-check.html" id="band3">
+    <div class="wrap band-grid">
+      <div class="band-text">
+        <div class="band-label">03 · Working tool &amp; live test</div>
+        <h2 class="band-h">Which headline do people understand in 5 seconds?</h2>
+        <div class="band-num"><span class="acc countup" data-target="7">7</span> of 7 vs 2 of 11</div>
+        <p class="band-line">Tested 18 people on PhraseBee: plain copy was understood by everyone, jargon got repeated back.</p>
+        <span class="band-cta">Open study &rarr;</span>
+      </div>
+      <div class="band-visual">
+        <div class="phone-stage" id="phoneStage">
+          <div class="mini-phone">
+            <div class="timer-bar"><div class="timer-bar-fill"></div></div>
+            <div class="phone-content">
+              <h4>The all-in-one platform to unlock fluent language conversations</h4>
+              <p>AI-powered lessons built for modern global learners.</p>
+              <span class="phone-btn">Get started</span>
+            </div>
+            <div class="timepass-pop">
+              <div class="bubble-reply">"Timepass"</div>
+              <div class="bubble-cap">Tester A11 after 5 seconds</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </a>
+
+  <!-- ABOUT STRIP (No internal Google figures, no client names) -->
+  <section class="about-strip">
+    <div class="wrap">
+      <div class="about-lines">
+        <div><strong>Experience:</strong> Product marketer on Google's Marketing Partner Team; previously Decision Analytics Associate at ZS Associates.</div>
+        <div><strong>Recognition:</strong> Overall Winner and Most Creative Presentation at Google AI Hackathon 2025 for Gurukul AI.</div>
+        <div><strong>Education:</strong> B.Tech Biotechnology, JIIT Noida (2019–2023) · McKinsey Forward Program.</div>
+      </div>
+      <div class="top-actions">
+        <a class="btn btn-black" href="mailto:srimansi908@gmail.com">srimansi908@gmail.com</a>
+        <a class="btn btn-outline" href="https://www.linkedin.com/in/mansi-srivastava-586a83235" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">Independent personal portfolio. Not connected to my employer.</div>
+  </footer>
+
+  <script>
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function buildGrid(el) {
+      for (let i = 0; i < 90; i++) {
+        const d = document.createElement("span");
+        d.className = "dot";
+        el.appendChild(d);
+      }
+    }
+
+    buildGrid(document.getElementById("gridCanva"));
+    buildGrid(document.getElementById("gridExpress"));
+
+    function lightCanvaDots(instant) {
+      const dots = document.querySelectorAll("#gridCanva .dot");
+      for (let i = 0; i < 19; i++) {
+        if (instant) {
+          dots[i].classList.add("lit");
+        } else {
+          setTimeout(() => dots[i].classList.add("lit"), i * 35);
+        }
+      }
+    }
+
+    function animateCount(bandEl) {
+      if (reducedMotion) return;
+      bandEl.querySelectorAll(".countup").forEach(el => {
+        const target = parseInt(el.dataset.target, 10);
+        if (!target) return;
+        const start = performance.now();
+        const dur = 550;
+        const tick = (now) => {
+          const p = Math.min(1, (now - start) / dur);
+          el.textContent = Math.round(target * p);
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    }
+
+    function triggerBand(id, instant) {
+      const el = document.getElementById(id);
+      if (el.dataset.played) return;
+      el.dataset.played = "1";
+      animateCount(el);
+      if (id === "band1") lightCanvaDots(instant);
+      if (id === "band2") {
+        if (instant) {
+          document.getElementById("premStage").classList.add("is-done");
+        } else {
+          setTimeout(() => document.getElementById("premStage").classList.add("is-done"), 250);
+        }
+      }
+      if (id === "band3") {
+        if (instant) {
+          document.getElementById("phoneStage").classList.add("is-done");
+        } else {
+          setTimeout(() => document.getElementById("phoneStage").classList.add("is-done"), 300);
+        }
+      }
+    }
+
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+      triggerBand("band1", true);
+      triggerBand("band2", true);
+      triggerBand("band3", true);
+    } else {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            triggerBand(entry.target.id, false);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.25 });
+      ["band1", "band2", "band3"].forEach(id => obs.observe(document.getElementById(id)));
+    }
+  </script>
+</body>
+</html>
