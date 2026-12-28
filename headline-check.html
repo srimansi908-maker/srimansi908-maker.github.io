@@ -12,18 +12,12 @@
     :root {
       --bg: #FBFAF7;
       --ink: #15151C;
-      --muted: #5A5A6B;
+      --muted: #626272;
       --card: #FFFFFF;
-      --border: #E7E4DC;
+      --border: #E5E2DA;
       --green: #12A150;
-      --green-bg: #ECF8F1;
       --red: #FF3D57;
-      --red-bg: #FFF0F2;
       --purple: #7B4DFF;
-      --purple-bg: #F3EEFF;
-      --amber: #B27600;
-      --amber-bg: #FFF8E6;
-      --shadow: 0 12px 34px rgba(21, 21, 28, 0.06), 0 1px 3px rgba(21, 21, 28, 0.04);
       --radius: 20px;
     }
 
@@ -50,7 +44,7 @@
     a { color: inherit; }
 
     .wrap {
-      max-width: 1140px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 0 24px;
     }
@@ -109,7 +103,7 @@
       color: #fff;
       border: 1px solid var(--ink);
       border-radius: 999px;
-      padding: 9px 18px;
+      padding: 10px 20px;
       font-size: 14px;
       font-weight: 600;
       text-decoration: none;
@@ -125,7 +119,7 @@
       color: var(--ink);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 9px 18px;
+      padding: 10px 20px;
       font-size: 14px;
       font-weight: 600;
       text-decoration: none;
@@ -139,74 +133,58 @@
     .btn-outline:hover { border-color: var(--ink); }
     .btn-black:hover { opacity: 0.9; }
 
-    .eyebrow {
-      display: inline-block;
-      background: var(--purple-bg);
-      color: var(--purple);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    /* TOP RESULT HERO */
+    /* TOP RESULT: PLAIN BACKGROUND, NO OUTER BOXES, NO PILLS */
     .result-hero {
-      padding: 34px 0 42px;
+      padding: 46px 0 64px;
     }
 
-    .result-hero h1 {
-      font-size: clamp(32px, 4.6vw, 48px);
-      font-weight: 800;
-      line-height: 1.06;
-      max-width: 780px;
+    .small-kicker {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
       margin-bottom: 10px;
     }
 
+    .result-hero h1 {
+      font-size: clamp(34px, 4.8vw, 52px);
+      font-weight: 800;
+      line-height: 1.05;
+      max-width: 780px;
+      margin-bottom: 12px;
+    }
+
     .result-sub {
-      font-size: 17px;
+      font-size: 18px;
       color: var(--muted);
-      margin: 0 0 26px;
+      margin: 0 0 38px;
     }
 
     .hero-phones {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-      margin-bottom: 26px;
+      gap: 44px;
+      margin-bottom: 36px;
     }
 
-    .hero-phone-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 24px;
+    .hero-phone-col {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
-    .ver-badge {
-      display: inline-flex;
-      align-items: center;
-      font-size: 12px;
+    .plain-label {
+      font-size: 13px;
       font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      width: fit-content;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
     }
-
-    .ver-a { background: var(--red-bg); color: var(--red); }
-    .ver-b { background: var(--green-bg); color: var(--green); }
 
     .mini-phone {
-      background: #FCFBF9;
-      border: 2.5px solid #D7D3C8;
-      border-radius: 22px;
-      padding: 18px 18px 20px;
+      background: #FFFFFF;
+      border: 2.5px solid #D4D0C5;
+      border-radius: 26px;
+      padding: 24px 22px 26px;
     }
 
     .mini-phone-top {
@@ -215,78 +193,65 @@
       font-size: 11px;
       font-weight: 700;
       color: #8A8A9A;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
 
     .mini-phone h2 {
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 800;
       line-height: 1.18;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
+    /* Red used ONLY on jargon words inside Version A's headline */
     .jargon-hl {
-      background: #FFE0E5;
-      color: #C40E2A;
-      padding: 0 5px;
-      border-radius: 6px;
+      color: var(--red);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
     }
 
     .mini-phone p {
-      font-size: 14px;
+      font-size: 14.5px;
       color: var(--muted);
-      margin: 0 0 14px;
+      margin: 0 0 18px;
     }
 
     .mini-cta {
       display: inline-block;
       background: var(--ink);
       color: #fff;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
-      padding: 7px 14px;
+      padding: 8px 16px;
       border-radius: 999px;
     }
 
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+    .check-meta {
+      font-size: 13.5px;
+      color: var(--muted);
     }
-
-    .chip {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-    }
-
-    .chip-ok { background: var(--green-bg); color: var(--green); }
-    .chip-bad { background: var(--red-bg); color: var(--red); }
-    .chip-warn { background: var(--amber-bg); color: var(--amber); }
 
     .big-stat {
-      border-top: 1px solid var(--border);
-      padding-top: 14px;
+      padding-top: 6px;
     }
 
     .big-num {
       font-family: 'Bricolage Grotesque', sans-serif;
-      font-size: 42px;
+      font-size: 56px;
       font-weight: 800;
       line-height: 1;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
+      color: var(--ink);
     }
 
-    .big-num.num-red { color: var(--red); }
+    /* Green used ONLY on 7 of 7 */
     .big-num.num-green { color: var(--green); }
 
     .big-desc {
-      font-size: 15px;
+      font-size: 16px;
       color: var(--ink);
-      font-weight: 500;
+      max-width: 44ch;
     }
 
     .hero-cta-row {
@@ -296,142 +261,109 @@
       flex-wrap: wrap;
     }
 
-    /* MIDDLE: WHATSAPP CHAT BUBBLES + BEFORE/AFTER */
+    /* MIDDLE: PLAIN CHAT BUBBLES + STRIKETHROUGH DECISION (NO BOXES) */
     .band-white {
       background: #FFFFFF;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      padding: 44px 0;
+      padding: 64px 0;
     }
 
     .sec-title {
-      font-size: 28px;
+      font-size: 30px;
       font-weight: 800;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .sec-sub {
-      font-size: 16px;
+      font-size: 16.5px;
       color: var(--muted);
-      margin: 0 0 24px;
+      margin: 0 0 32px;
     }
 
     .chat-cols {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
+      gap: 40px;
     }
 
     .chat-col {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
     .bubble {
-      border-radius: 16px;
-      padding: 12px 15px;
-      font-size: 14.5px;
-      line-height: 1.45;
-      border: 1px solid transparent;
-    }
-
-    .bubble-a {
-      background: #FFF6F7;
-      border-color: #FADCE1;
-    }
-
-    .bubble-b {
-      background: #F2FBF5;
-      border-color: #D2EEDD;
-    }
-
-    .bubble-meta {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 4px;
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      border-bottom-left-radius: 4px;
+      padding: 14px 16px;
+      font-size: 15px;
+      line-height: 1.48;
     }
 
     .bubble-who {
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--muted);
-      margin-top: 5px;
+      margin-top: 6px;
+    }
+
+    .trans-note {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
     }
 
     .bubble-hidden { display: none; }
     .show-all .bubble-hidden { display: block; }
 
     .toggle-all-wrap {
-      margin-top: 20px;
-      text-align: center;
-    }
-
-    .decision-card {
       margin-top: 28px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
     }
 
-    .decision-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-      margin-top: 14px;
+    .decision-open {
+      margin-top: 56px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+      max-width: 760px;
     }
 
-    .ba-box {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-    }
-
-    .ba-box.after {
-      border: 2px solid var(--green);
-    }
-
-    .ba-quote {
+    .old-line {
       font-family: 'Bricolage Grotesque', sans-serif;
-      font-size: 21px;
-      font-weight: 800;
-      line-height: 1.25;
-      margin: 8px 0 10px;
+      font-size: clamp(20px, 2.6vw, 26px);
+      font-weight: 700;
+      color: #8A8A9A;
+      text-decoration: line-through;
+      margin: 12px 0 4px;
     }
 
-    /* BOTTOM: THE INTERACTIVE TOOL */
+    .old-note {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+
+    .new-line {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(28px, 3.8vw, 38px);
+      font-weight: 800;
+      line-height: 1.12;
+      color: var(--ink);
+      margin: 0 0 8px;
+    }
+
+    /* BOTTOM: THE TOOL IN ONE CLEAN CONTAINER */
     .tool-section {
-      padding: 46px 0 36px;
+      padding: 64px 0 56px;
     }
 
     .tool-change-note {
-      font-size: 14px;
+      font-size: 14.5px;
       color: var(--muted);
-      margin: 0 0 22px;
-    }
-
-    .workspace {
-      display: grid;
-      grid-template-columns: 380px minmax(0, 1fr);
-      gap: 22px;
-      align-items: start;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 22px;
+      margin: 0 0 24px;
+      max-width: 72ch;
     }
 
     .preset-bar {
@@ -456,20 +388,36 @@
 
     .preset-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
 
+    .tool-shell {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 350px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .tool-inputs {
+      border-right: 1px solid var(--border);
+      padding-right: 24px;
+    }
+
     .ver-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 6px;
       background: #F4F1EA;
       padding: 4px;
-      border-radius: 14px;
+      border-radius: 12px;
       margin-bottom: 14px;
     }
 
     .ver-tab {
       border: 0;
       background: transparent;
-      border-radius: 10px;
+      border-radius: 9px;
       padding: 8px 10px;
       font-size: 14px;
       font-weight: 600;
@@ -478,7 +426,7 @@
       font-family: inherit;
     }
 
-    .ver-tab.active { background: #fff; color: var(--ink); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06); }
+    .ver-tab.active { background: #fff; color: var(--ink); box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05); }
 
     label.field-lbl {
       display: block;
@@ -493,17 +441,17 @@
       font-family: inherit;
       font-size: 15px;
       color: var(--ink);
-      background: #fff;
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 10px;
       padding: 10px 12px;
       outline: none;
     }
 
-    input[type="text"]:focus, textarea:focus { border-color: var(--ink); }
+    input[type="text"]:focus, textarea:focus { border-color: var(--ink); background: #fff; }
     textarea { resize: vertical; }
 
-    .comp-note { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+    .comp-note { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
 
     .check-tabs {
       display: flex;
@@ -516,7 +464,7 @@
 
     .check-tab {
       border: 1px solid var(--border);
-      background: #FCFBF9;
+      background: var(--bg);
       color: var(--muted);
       border-radius: 999px;
       padding: 8px 16px;
@@ -541,7 +489,7 @@
       background: #F4F1EA;
       padding: 4px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .dev-btn {
@@ -556,18 +504,11 @@
       font-family: inherit;
     }
 
-    .dev-btn.active { background: #fff; color: var(--ink); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06); }
+    .dev-btn.active { background: #fff; color: var(--ink); box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05); }
 
-    .ab-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .ab-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
     .ab-grid.is-laptop-mode { grid-template-columns: 1fr; }
     .ab-grid > div { min-width: 0; }
-
-    .ab-col {
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      background: #FCFBF9;
-    }
 
     .screen-shell {
       background: #FFFFFF;
@@ -576,6 +517,7 @@
       position: relative;
       overflow: hidden;
       width: 100%;
+      margin-top: 8px;
     }
 
     .screen-shell.is-phone { max-width: 225px; border-width: 3px; border-radius: 22px; }
@@ -586,7 +528,7 @@
     .above-fold.phone-h { min-height: 390px; }
 
     .fold-divider {
-      border-top: 2px dashed var(--red);
+      border-top: 1.5px dashed var(--muted);
       background: #F4F2EC;
       padding: 7px 12px;
       font-size: 11px;
@@ -597,8 +539,6 @@
       align-items: center;
     }
 
-    .fold-divider strong { color: var(--red); }
-
     .mock-nav { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; color: #8C8C9B; margin-bottom: 14px; }
     .mock-h { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; line-height: 1.15; margin-bottom: 8px; word-wrap: break-word; }
     .mock-h.laptop-sz { font-size: 20px; }
@@ -606,28 +546,32 @@
     .mock-sub { font-size: 12px; color: var(--muted); line-height: 1.4; margin-bottom: 14px; }
     .mock-cta { display: inline-block; background: var(--ink); color: #fff; font-size: 12px; font-weight: 600; padding: 7px 14px; border-radius: 999px; }
 
-    .flag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .flag-line {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
 
-    .overlap-quote { font-family: 'Bricolage Grotesque', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.35; margin: 8px 0 12px; }
-    mark.hl-shared { background: #FFE0E5; color: #B80D27; padding: 1px 5px; border-radius: 6px; }
+    .overlap-quote { font-family: 'Bricolage Grotesque', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.35; margin: 8px 0 8px; }
+    mark.hl-shared { background: #EFECE4; color: var(--ink); padding: 1px 5px; border-radius: 6px; text-decoration: underline; }
     mark.hl-unique { background: transparent; color: inherit; }
 
-    .link-box { border: 1px solid var(--border); border-radius: 16px; padding: 16px; background: #FCFBF9; }
-    .link-url { font-size: 12px; color: var(--muted); word-break: break-all; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; margin: 8px 0 12px; max-height: 64px; overflow: hidden; }
-    .local-warn { background: var(--amber-bg); color: var(--amber); font-size: 13px; font-weight: 600; padding: 10px 14px; border-radius: 12px; margin-bottom: 14px; display: none; }
+    .link-url { font-size: 12px; color: var(--muted); word-break: break-all; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; margin: 8px 0 12px; max-height: 64px; overflow: hidden; }
+    .local-warn { background: #F4F1EA; color: var(--ink); font-size: 13px; font-weight: 600; padding: 10px 14px; border-radius: 10px; margin-bottom: 14px; display: none; }
 
     /* Tester Mode */
     #testerMode { display: none; min-height: 100vh; padding: 36px 20px; }
-    .tester-card { max-width: 620px; margin: 24px auto; background: #fff; border: 1px solid var(--border); border-radius: 24px; box-shadow: var(--shadow); padding: 32px 28px; }
+    .tester-card { max-width: 620px; margin: 24px auto; background: #fff; border: 1px solid var(--border); border-radius: 24px; padding: 32px 28px; }
     .timer-track { width: 100%; height: 6px; background: #EFECE4; border-radius: 999px; overflow: hidden; margin-bottom: 24px; }
-    .timer-fill { width: 100%; height: 100%; background: var(--purple); transform-origin: left; transform: scaleX(1); }
+    .timer-fill { width: 100%; height: 100%; background: var(--ink); transform-origin: left; transform: scaleX(1); }
     .hero-flash-h { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(28px, 6vw, 40px); font-weight: 800; line-height: 1.1; margin-bottom: 12px; }
     .hero-flash-sub { font-size: 17px; color: var(--muted); margin-bottom: 22px; }
 
-    footer { border-top: 1px solid var(--border); padding: 26px 0 42px; color: var(--muted); font-size: 14px; }
+    footer { border-top: 1px solid var(--border); padding: 28px 0 44px; color: var(--muted); font-size: 14px; }
 
     @media (max-width: 920px) {
-      .hero-phones, .chat-cols, .decision-grid, .workspace, .ab-grid { grid-template-columns: 1fr; }
+      .hero-phones, .chat-cols, .tool-shell, .ab-grid { grid-template-columns: 1fr; }
+      .tool-inputs { border-right: 0; border-bottom: 1px solid var(--border); padding-right: 0; padding-bottom: 22px; }
       .screen-shell.is-phone { max-width: 100%; }
     }
   </style>
@@ -636,9 +580,9 @@
   <!-- TESTER MODE (when ?t= is in URL) -->
   <main id="testerMode">
     <div class="tester-card" id="testerIntro" style="display:none;">
-      <div class="eyebrow">Quick 5-Second Test</div>
+      <div class="small-kicker">Quick 5-Second Test</div>
       <h1 style="font-size:30px; margin-bottom:10px;">Read the screen before it disappears.</h1>
-      <p style="color:var(--ink); font-weight:600; background:#FFF8E6; border:1px solid #F0DFB0; padding:12px 14px; border-radius:12px; margin:0 0 14px;">
+      <p style="color:var(--ink); font-weight:600; background:var(--bg); border:1px solid var(--border); padding:12px 14px; border-radius:12px; margin:0 0 14px;">
         When you tap Start, a website screen will appear for 5 seconds and then vanish automatically. That is the test, not an error or prank.
       </p>
       <p style="color:var(--muted); margin:0 0 20px;">
@@ -648,21 +592,21 @@
     </div>
 
     <div class="tester-card" id="testerReady" style="display:none; text-align:center; padding:48px 28px;">
-      <div class="eyebrow">Get ready...</div>
+      <div class="small-kicker">Get ready...</div>
       <h2 style="font-size:28px;">Screen appearing in a moment</h2>
       <p style="color:var(--muted); margin:8px 0 0;">Read what the product does and who it's for.</p>
     </div>
 
     <div class="tester-card" id="testerFlash" style="display:none;">
       <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
-      <div style="font-size:12px; font-weight:700; color:var(--purple); margin-bottom:16px;">WEBSITE SCREEN · 5 SECONDS</div>
+      <div class="small-kicker">WEBSITE SCREEN · 5 SECONDS</div>
       <div class="hero-flash-h" id="flashH"></div>
       <div class="hero-flash-sub" id="flashSub"></div>
       <span class="btn-black" id="flashCta"></span>
     </div>
 
     <div class="tester-card" id="testerForm" style="display:none;">
-      <div class="eyebrow">Time's up · 2 quick questions</div>
+      <div class="small-kicker">Time's up · 2 quick questions</div>
       <h2 style="font-size:26px; margin-bottom:14px;">What stood out?</h2>
       <label class="field-lbl" for="q1Input">1. What does this product do?</label>
       <textarea id="q1Input" rows="3" placeholder="Write in your own words..."></textarea>
@@ -674,10 +618,10 @@
     </div>
 
     <div class="tester-card" id="testerDone" style="display:none;">
-      <div class="eyebrow" style="background:var(--green-bg); color:var(--green);">Completed</div>
+      <div class="small-kicker">Completed</div>
       <h2 style="font-size:26px; margin-bottom:8px;">Thanks for taking the 5-second test!</h2>
       <p style="color:var(--muted); margin:0 0 14px;">Send your 2-line answer back:</p>
-      <div id="answerSummaryBox" style="background:#FCFBF9; border:1px solid var(--border); border-radius:12px; padding:12px; font-size:14px; white-space:pre-wrap; margin-bottom:16px;"></div>
+      <div id="answerSummaryBox" style="background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:12px; font-size:14px; white-space:pre-wrap; margin-bottom:16px;"></div>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
         <a class="btn-black" id="waSendBtn" target="_blank" rel="noopener">Send on WhatsApp</a>
         <button class="btn-outline" id="copyAnsBtn">Copy answer</button>
@@ -685,7 +629,7 @@
     </div>
 
     <div class="tester-card" id="testerRepeat" style="display:none;">
-      <div class="eyebrow">Already completed</div>
+      <div class="small-kicker">Already completed</div>
       <h2 style="font-size:26px; margin-bottom:8px;">You've already completed this 5-second test.</h2>
       <p style="color:var(--muted); margin:0;">Thanks for helping! Each person only takes the test once.</p>
     </div>
@@ -709,47 +653,41 @@
       </div>
     </header>
 
-    <!-- TOP: RESULT IN ONE SCREEN -->
+    <!-- TOP: RESULT ON PLAIN BACKGROUND -->
     <section class="result-hero">
       <div class="wrap">
-        <span class="eyebrow">Project 3 · 5-Second Headline Test · Dec 2026</span>
+        <div class="small-kicker">Project 3 · 5-second headline test · Dec 2026</div>
         <h1>Which headline do people understand in 5 seconds?</h1>
         <p class="result-sub">PhraseBee is an invented language app. 18 people, 5 seconds each (11 saw A, 7 saw B).</p>
 
         <div class="hero-phones">
-          <div class="hero-phone-card">
-            <span class="ver-badge ver-a">Version A · Jargon</span>
+          <div class="hero-phone-col">
+            <div class="plain-label">Version A</div>
             <div class="mini-phone">
               <div class="mini-phone-top"><span>PhraseBee</span><span>Menu</span></div>
               <h2>The <span class="jargon-hl">all-in-one</span> <span class="jargon-hl">platform</span> to <span class="jargon-hl">unlock</span> fluent language conversations</h2>
               <p><span class="jargon-hl">AI-powered</span> lessons built for modern global learners.</p>
               <span class="mini-cta">Get started</span>
             </div>
-            <div class="chip-row">
-              <span class="chip chip-bad">4 jargon words</span>
-              <span class="chip chip-warn">2 of 6 words shared</span>
-            </div>
+            <div class="check-meta">4 jargon words · 2 of 6 words shared with competitors</div>
             <div class="big-stat">
-              <div class="big-num num-red"><span class="countup" data-target="2">2</span> of 11</div>
-              <div class="big-desc">said it teaches a language (8 repeated the headline's own words; 1 said "Timepass")</div>
+              <div class="big-num"><span class="countup" data-target="2">2</span> of 11</div>
+              <div class="big-desc">said in their own words that it teaches a language. 8 repeated words from the headline; 1 said "Timepass".</div>
             </div>
           </div>
 
-          <div class="hero-phone-card">
-            <span class="ver-badge ver-b">Version B · Plain</span>
+          <div class="hero-phone-col">
+            <div class="plain-label">Version B</div>
             <div class="mini-phone">
               <div class="mini-phone-top"><span>PhraseBee</span><span>Menu</span></div>
               <h2>Speak a new language in 10 minutes a day</h2>
               <p>Short voice lessons you can practice on your commute.</p>
               <span class="mini-cta">Try 1 free lesson</span>
             </div>
-            <div class="chip-row">
-              <span class="chip chip-ok">No jargon</span>
-              <span class="chip chip-ok">1 of 6 shared</span>
-            </div>
+            <div class="check-meta">No jargon · 1 of 6 words shared with competitors</div>
             <div class="big-stat">
               <div class="big-num num-green"><span class="countup" data-target="7">7</span> of 7</div>
-              <div class="big-desc">said it teaches a language (2 of 7 remembered "10 minutes a day" as "10 days")</div>
+              <div class="big-desc">said it teaches a language. 2 of 7 remembered "10 minutes a day" as "10 days".</div>
             </div>
           </div>
         </div>
@@ -761,122 +699,104 @@
       </div>
     </section>
 
-    <!-- MIDDLE: CHAT BUBBLES + BEFORE/AFTER -->
+    <!-- MIDDLE: PLAIN CHAT BUBBLES + STRIKETHROUGH DECISION -->
     <section class="band-white">
       <div class="wrap">
         <h2 class="sec-title">What people said after 5 seconds</h2>
-        <p class="sec-sub">Real replies sent after seeing one screen for 5 seconds.</p>
+        <p class="sec-sub">Verbatim answers from the 18 testers.</p>
 
         <div class="chat-cols" id="chatCols">
           <!-- VERSION A BUBBLES -->
           <div class="chat-col">
-            <span class="ver-badge ver-a">Version A · 11 answers</span>
+            <div class="plain-label">Version A · 11 answers</div>
 
-            <div class="bubble bubble-a">
-              <div class="bubble-meta"><span>Tester A1</span><span>Parroted headline</span></div>
+            <div class="bubble">
               <div>"Its an all in one platform that helps one to unlock their fluent language conversation"</div>
-              <div class="bubble-who">Who it's for: Everyone who wants to get fluent in language conversation</div>
+              <div class="bubble-who">Tester A1 · For: Everyone who wants to get fluent in language conversation</div>
             </div>
 
-            <div class="bubble bubble-a">
-              <div class="bubble-meta"><span>Tester A4</span><span>Parroted headline</span></div>
+            <div class="bubble">
               <div>"All in one platform for language skills"</div>
-              <div class="bubble-who">Who it's for: Marketers</div>
+              <div class="bubble-who">Tester A4 · For: Marketers</div>
             </div>
 
-            <div class="bubble bubble-a">
-              <div class="bubble-meta"><span>Tester A8</span><span>Parroted headline</span></div>
-              <div>"Something about fluent language conversation"</div>
-              <div class="bubble-who">Who it's for: For new language learners</div>
+            <div class="bubble">
+              <div>"Fluent language conversation tha kuch to"<span class="trans-note">[Something about fluent language conversation — my translation]</span></div>
+              <div class="bubble-who">Tester A8 · For: For new language learner's</div>
             </div>
 
-            <div class="bubble bubble-a">
-              <div class="bubble-meta"><span>Tester A11</span><span>Could not say</span></div>
+            <div class="bubble">
               <div>"Timepass"</div>
-              <div class="bubble-who">Who it's for: N/A</div>
+              <div class="bubble-who">Tester A11 · For: N/A</div>
             </div>
 
             <!-- Remaining 7 Version A bubbles -->
-            <div class="bubble bubble-a bubble-hidden">
-              <div class="bubble-meta"><span>Tester A2</span><span>Understood</span></div>
+            <div class="bubble bubble-hidden">
               <div>"Probably not just to learn a language, but can also be used as a way to easily communicate with people of different countries removing a persistant language barrier."</div>
-              <div class="bubble-who">Who it's for: Tourists, People Trying to Expand their Business out of Country, Artists and Freelancers.</div>
+              <div class="bubble-who">Tester A2 · For: Tourists, People Trying to Expand their Business out of Country, Artists and Freelancers.</div>
             </div>
-            <div class="bubble bubble-a bubble-hidden">
-              <div class="bubble-meta"><span>Tester A3</span><span>Understood</span></div>
+            <div class="bubble bubble-hidden">
               <div>"Teach a new language to users"</div>
-              <div class="bubble-who">Who it's for: People wanting to learn a new language</div>
+              <div class="bubble-who">Tester A3 · For: People wanting to learn a new language</div>
             </div>
-            <div class="bubble bubble-a bubble-hidden">
-              <div class="bubble-meta"><span>Tester A5</span><span>Parroted headline</span></div>
+            <div class="bubble bubble-hidden">
               <div>"Ai powered learning"</div>
-              <div class="bubble-who">Who it's for: Students</div>
+              <div class="bubble-who">Tester A5 · For: Students</div>
             </div>
-            <div class="bubble bubble-a bubble-hidden">
-              <div class="bubble-meta"><span>Tester A6</span><span>Parroted headline</span></div>
+            <div class="bubble bubble-hidden">
               <div>"Language"</div>
-              <div class="bubble-who">Who it's for: Students</div>
+              <div class="bubble-who">Tester A6 · For: Students</div>
             </div>
-            <div class="bubble bubble-a bubble-hidden">
-              <div class="bubble-meta"><span>Tester A7</span><span>Parroted headline</span></div>
+            <div class="bubble bubble-hidden">
               <div>"Fluency increase"</div>
-              <div class="bubble-who">Who it's for: Founders</div>
+              <div class="bubble-who">Tester A7 · For: Founders</div>
             </div>
-            <div class="bubble bubble-a bubble-hidden">
-              <div class="bubble-meta"><span>Tester A9</span><span>Parroted headline</span></div>
+            <div class="bubble bubble-hidden">
               <div>"Help with fluent language"</div>
-              <div class="bubble-who">Who it's for: Students, professionals</div>
+              <div class="bubble-who">Tester A9 · For: Students, professionals</div>
             </div>
-            <div class="bubble bubble-a bubble-hidden">
-              <div class="bubble-meta"><span>Tester A10</span><span>Parroted headline</span></div>
+            <div class="bubble bubble-hidden">
               <div>"Increases language fluency"</div>
-              <div class="bubble-who">Who it's for: Students</div>
+              <div class="bubble-who">Tester A10 · For: Students</div>
             </div>
           </div>
 
           <!-- VERSION B BUBBLES -->
           <div class="chat-col">
-            <span class="ver-badge ver-b">Version B · 7 answers</span>
+            <div class="plain-label">Version B · 7 answers</div>
 
-            <div class="bubble bubble-b">
-              <div class="bubble-meta"><span>Tester B1</span><span>Understood</span></div>
+            <div class="bubble">
               <div>"Learn new language"</div>
-              <div class="bubble-who">Who it's for: Everyone</div>
+              <div class="bubble-who">Tester B1 · For: Everyone</div>
             </div>
 
-            <div class="bubble bubble-b">
-              <div class="bubble-meta"><span>Tester B3</span><span>Misread time</span></div>
+            <div class="bubble">
               <div>"Help people speak a new language in 10 days"</div>
-              <div class="bubble-who">Who it's for: Students, travellers, professional translators</div>
+              <div class="bubble-who">Tester B3 · For: Students, travellers, professional translators</div>
             </div>
 
-            <div class="bubble bubble-b">
-              <div class="bubble-meta"><span>Tester B5</span><span>Understood</span></div>
+            <div class="bubble">
               <div>"The product helps an individual to learn a new language by providing short lessons everyday"</div>
-              <div class="bubble-who">Who it's for: Students who want to learn new language, people with international business clients and partners etc</div>
+              <div class="bubble-who">Tester B5 · For: Students who want to learn new language, people with international business clients and partners etc</div>
             </div>
 
-            <div class="bubble bubble-b">
-              <div class="bubble-meta"><span>Tester B6</span><span>Misread time</span></div>
+            <div class="bubble">
               <div>"Helps to learn a new language in 10 days"</div>
-              <div class="bubble-who">Who it's for: For someone who wants to improve their language skills</div>
+              <div class="bubble-who">Tester B6 · For: For someone who wants to improve their language skills</div>
             </div>
 
             <!-- Remaining 3 Version B bubbles -->
-            <div class="bubble bubble-b bubble-hidden">
-              <div class="bubble-meta"><span>Tester B2</span><span>Understood</span></div>
+            <div class="bubble bubble-hidden">
               <div>"teaches a new language"</div>
-              <div class="bubble-who">Who it's for: students or someone who wants to learn a new language</div>
+              <div class="bubble-who">Tester B2 · For: students or someone who wants to learn a new language</div>
             </div>
-            <div class="bubble bubble-b bubble-hidden">
-              <div class="bubble-meta"><span>Tester B4</span><span>Understood</span></div>
+            <div class="bubble bubble-hidden">
               <div>"Learning new languages"</div>
-              <div class="bubble-who">Who it's for: Anyone</div>
+              <div class="bubble-who">Tester B4 · For: Anyone</div>
             </div>
-            <div class="bubble bubble-b bubble-hidden">
-              <div class="bubble-meta"><span>Tester B7</span><span>Understood</span></div>
+            <div class="bubble bubble-hidden">
               <div>"Helps people who want to learn new languages and are interested in expanding their knowledge"</div>
-              <div class="bubble-who">Who it's for: Students or individuals interested in different languages</div>
+              <div class="bubble-who">Tester B7 · For: Students or individuals interested in different languages</div>
             </div>
           </div>
         </div>
@@ -885,27 +805,18 @@
           <button class="btn-outline" id="toggleAllBtn">See all 18 answers</button>
         </div>
 
-        <!-- BEFORE / AFTER DECISION CARD -->
-        <div class="decision-card">
-          <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--green);">What I would do</div>
-          <h3 style="font-size:22px; font-weight:800; margin-top:4px;">Keep Version B, and rewrite the time phrase</h3>
-          <div class="decision-grid">
-            <div class="ba-box">
-              <span class="chip chip-bad">2 of 7 read this as "10 days"</span>
-              <div class="ba-quote">"Speak a new language in 10 minutes a day"</div>
-              <div style="font-size:14px; color:var(--muted);">In a quick glance, "10" + "day" blurred into "10 days".</div>
-            </div>
-            <div class="ba-box after">
-              <span class="chip chip-ok">My rewrite</span>
-              <div class="ba-quote">"Speak a new language with 10-minute daily lessons"</div>
-              <div style="font-size:14px; color:var(--muted);">Keeps "10-minute" tied to "lessons" so it cannot be read as 10 days.</div>
-            </div>
-          </div>
+        <!-- OPEN DECISION (NO BOX) -->
+        <div class="decision-open">
+          <div class="plain-label">What I would do</div>
+          <div class="old-line">"Speak a new language in 10 minutes a day"</div>
+          <p class="old-note">2 of 7 testers read this as "10 days" in a 5-second glance.</p>
+          <div class="new-line">"Speak a new language with 10-minute daily lessons"</div>
+          <p style="font-size:15.5px; color:var(--muted); margin:0;">Keep Version B and tie "10-minute" directly to "daily lessons" so it cannot be read as 10 days.</p>
         </div>
       </div>
     </section>
 
-    <!-- BOTTOM: THE TOOL -->
+    <!-- BOTTOM: THE TOOL IN ONE CLEAN CONTAINER -->
     <section class="tool-section" id="try-tool">
       <div class="wrap">
         <h2 class="sec-title">Try it on your own headline</h2>
@@ -918,9 +829,9 @@
           <button class="preset-btn" data-preset="chailedger">Jargon example: ChaiLedger (invented)</button>
         </div>
 
-        <div class="workspace">
-          <!-- LEFT PANEL: CLEAN INPUTS -->
-          <aside class="card">
+        <div class="tool-shell">
+          <!-- LEFT INPUTS -->
+          <aside class="tool-inputs">
             <div class="ver-tabs">
               <button class="ver-tab active" data-ver="A">Edit Version A</button>
               <button class="ver-tab" data-ver="B">Edit Version B</button>
@@ -949,15 +860,15 @@
             <p class="comp-note" id="compSources"></p>
           </aside>
 
-          <!-- RIGHT PANEL: 3 CLEAN TABS -->
-          <main class="card">
+          <!-- RIGHT TABS -->
+          <main>
             <div class="check-tabs">
               <button class="check-tab active" data-tab="fit">1. Does it fit?</button>
               <button class="check-tab" data-tab="overlap">2. Sounds like others?</button>
               <button class="check-tab" data-tab="share">3. 5-second test links</button>
             </div>
 
-            <!-- TAB 1: DOES IT FIT? -->
+            <!-- TAB 1 -->
             <div class="tab-panel active" id="tab-fit">
               <div class="panel-head">
                 <h3>Does it fit above the fold?</h3>
@@ -970,64 +881,64 @@
               </div>
 
               <div class="ab-grid" id="fitGrid">
-                <div class="ab-col">
-                  <span class="ver-badge ver-a">Version A</span>
+                <div>
+                  <div class="plain-label">Version A</div>
                   <div class="screen-shell is-phone" id="shellA">
                     <div class="above-fold phone-h" id="foldBoxA">
                       <div class="mock-nav"><span>Product</span><span>Menu</span></div>
                       <div id="c1ContentA"></div>
                     </div>
-                    <div class="fold-divider" id="foldDivA">
-                      <strong>Approximate fold</strong>
+                    <div class="fold-divider">
+                      <span>Approximate fold</span>
                       <span>Below requires scroll</span>
                     </div>
                   </div>
-                  <div class="flag-row" id="c1FlagsA"></div>
+                  <div class="flag-line" id="c1FlagsA"></div>
                 </div>
 
-                <div class="ab-col">
-                  <span class="ver-badge ver-b">Version B</span>
+                <div>
+                  <div class="plain-label">Version B</div>
                   <div class="screen-shell is-phone" id="shellB">
                     <div class="above-fold phone-h" id="foldBoxB">
                       <div class="mock-nav"><span>Product</span><span>Menu</span></div>
                       <div id="c1ContentB"></div>
                     </div>
-                    <div class="fold-divider" id="foldDivB">
-                      <strong>Approximate fold</strong>
+                    <div class="fold-divider">
+                      <span>Approximate fold</span>
                       <span>Below requires scroll</span>
                     </div>
                   </div>
-                  <div class="flag-row" id="c1FlagsB"></div>
+                  <div class="flag-line" id="c1FlagsB"></div>
                 </div>
               </div>
 
-              <p class="comp-note" style="margin-top:14px;">
+              <p class="comp-note" style="margin-top:16px;">
                 Approximate fold line only; real pages vary by font, OS, and browser. Jargon list: all-in-one, platform, streamline, leverage, empower, unlock, seamless, next-gen, solution, revolutionize, ai-powered.
               </p>
             </div>
 
-            <!-- TAB 2: SOUNDS LIKE OTHERS? -->
+            <!-- TAB 2 -->
             <div class="tab-panel" id="tab-overlap">
               <div class="panel-head">
                 <h3>Does it sound like everyone else?</h3>
-                <p>Words shared with the competitor headlines are highlighted in red. Simple plurals (like headline and headlines) are matched together.</p>
+                <p>Words shared with the competitor headlines are underlined. Simple plurals (like headline and headlines) are matched together.</p>
               </div>
 
               <div class="ab-grid">
-                <div class="ab-col">
-                  <span class="ver-badge ver-a">Version A</span>
+                <div>
+                  <div class="plain-label">Version A</div>
                   <div class="overlap-quote" id="c2TextA"></div>
-                  <div class="flag-row" id="c2StatA"></div>
+                  <div class="flag-line" id="c2StatA"></div>
                 </div>
-                <div class="ab-col">
-                  <span class="ver-badge ver-b">Version B</span>
+                <div>
+                  <div class="plain-label">Version B</div>
                   <div class="overlap-quote" id="c2TextB"></div>
-                  <div class="flag-row" id="c2StatB"></div>
+                  <div class="flag-line" id="c2StatB"></div>
                 </div>
               </div>
             </div>
 
-            <!-- TAB 3: 5-SECOND TEST LINKS -->
+            <!-- TAB 3 -->
             <div class="tab-panel" id="tab-share">
               <div class="panel-head">
                 <h3>Send two separate 5-second test links</h3>
@@ -1050,16 +961,16 @@
               </div>
 
               <div class="ab-grid">
-                <div class="link-box">
-                  <span class="ver-badge ver-a">Link A</span>
+                <div>
+                  <div class="plain-label">Link A</div>
                   <div class="link-url" id="linkUrlA"></div>
                   <div style="display:flex; gap:8px; flex-wrap:wrap;">
                     <button class="btn-black" id="copyLinkA">Copy Link A</button>
                     <a class="btn-outline" id="openLinkA" target="_blank" rel="noopener">Preview test A</a>
                   </div>
                 </div>
-                <div class="link-box">
-                  <span class="ver-badge ver-b">Link B</span>
+                <div>
+                  <div class="plain-label">Link B</div>
                   <div class="link-url" id="linkUrlB"></div>
                   <div style="display:flex; gap:8px; flex-wrap:wrap;">
                     <button class="btn-black" id="copyLinkB">Copy Link B</button>
@@ -1186,17 +1097,17 @@
         if (JARGON.has(clean) && !foundJargon.includes(clean)) foundJargon.push(clean);
       });
 
-      const flags = [];
-      flags.push(fitsAboveFold
-        ? `<span class="chip chip-ok">${isPhone ? "Phone" : "Laptop"}: fits above fold</span>`
-        : `<span class="chip chip-bad">${isPhone ? "Phone" : "Laptop"}: CTA below fold</span>`);
-      flags.push(foundJargon.length
-        ? `<span class="chip chip-bad">Jargon: ${escapeHtml(foundJargon.join(", "))}</span>`
-        : `<span class="chip chip-ok">No jargon flagged</span>`);
+      const parts = [];
+      parts.push(fitsAboveFold
+        ? `${isPhone ? "Phone" : "Laptop"}: fits above fold`
+        : `${isPhone ? "Phone" : "Laptop"}: CTA below fold`);
+      parts.push(foundJargon.length
+        ? `Jargon: ${escapeHtml(foundJargon.join(", "))}`
+        : `No jargon flagged`);
       if (longSentences.length) {
-        flags.push(`<span class="chip chip-warn">Long sentence (${Math.max(...longSentences)} words &gt; 18)</span>`);
+        parts.push(`Long sentence (${Math.max(...longSentences)} words > 18)`);
       }
-      document.getElementById(`c1Flags${ver}`).innerHTML = flags.join("");
+      document.getElementById(`c1Flags${ver}`).textContent = parts.join(" · ");
     }
 
     function check2Analyze(head, compText) {
@@ -1222,13 +1133,11 @@
         return `<mark class="hl-unique">${escapeHtml(tok)}</mark>`;
       }).join(" ");
 
-      const statHtml = meaningful === 0
-        ? `<span class="chip chip-warn">Enter a headline</span>`
-        : shared === 0
-          ? `<span class="chip chip-ok">0 of ${meaningful} meaningful words shared</span>`
-          : `<span class="chip ${shared >= 2 ? "chip-bad" : "chip-warn"}">${shared} of ${meaningful} meaningful words shared</span>`;
+      const statText = meaningful === 0
+        ? "Enter a headline"
+        : `${shared} of ${meaningful} meaningful words shared`;
 
-      return { html, statHtml };
+      return { html, statText };
     }
 
     function encodePayload(obj) {
@@ -1262,9 +1171,9 @@
       const c2A = check2Analyze(aH, comp);
       const c2B = check2Analyze(bH, comp);
       document.getElementById("c2TextA").innerHTML = c2A.html;
-      document.getElementById("c2StatA").innerHTML = c2A.statHtml;
+      document.getElementById("c2StatA").textContent = c2A.statText;
       document.getElementById("c2TextB").innerHTML = c2B.html;
-      document.getElementById("c2StatB").innerHTML = c2B.statHtml;
+      document.getElementById("c2StatB").textContent = c2B.statText;
 
       const sender = document.getElementById("senderName").value.trim();
       const wa = document.getElementById("senderWa").value.replace(/[^0-9]/g, "");
@@ -1290,7 +1199,6 @@
       document.getElementById("linkUrlB").textContent = linkB;
       document.getElementById("openLinkB").href = linkB;
 
-      // Wire the top "Take the 5-second test yourself" button to Version B
       document.getElementById("takeTestSelfBtn").href = `${base}?t=${encodePayload({ v: "B", h: PRESETS.mansi.bHead, s: PRESETS.mansi.bSub, c: PRESETS.mansi.bCta, preview: 1 })}`;
     }
 
