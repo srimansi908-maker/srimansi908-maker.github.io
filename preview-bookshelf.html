@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mansi Srivastava — Design 1: Playful Bookshelf</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F5EE;
+      --dark: #0D0E12;
+      --ink: #15151C;
+      --muted: #5F5F6C;
+      --line: #E2DFD5;
+      --coral: #FF5D3A;
+      --blue: #2F6FED;
+      --mint: #20B46A;
+      --butter: #FFD84D;
+      --pink: #FF77A9;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --display: 'Bricolage Grotesque', sans-serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --hand: 'Caveat', cursive;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background-color: var(--bg);
+      background-image: radial-gradient(#D3CFC2 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16.5px;
+      line-height: 1.58;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* Minimal Top Bar */
+    header { padding: 20px 0 10px; }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .wordmark { font-family: var(--serif); font-size: 28px; font-style: italic; text-decoration: none; font-weight: 400; }
+    .nav-r { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .nav-link { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none; color: var(--muted); }
+    .nav-link:hover { color: var(--ink); }
+    .cta-pill { background: var(--butter); color: var(--ink); border: 1.5px solid var(--ink); padding: 8px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 700; text-decoration: none; }
+
+    /* Hero */
+    .hero { padding: 38px 0 20px; text-align: center; }
+    .hand-hi { font-family: var(--hand); font-size: 28px; color: var(--muted); margin-bottom: 4px; }
+    h1 {
+      font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 7vw, 84px);
+      line-height: 0.98; letter-spacing: -0.02em; margin: 0 auto 18px; max-width: 14ch;
+    }
+    .italic-pop { font-style: italic; color: var(--coral); position: relative; display: inline-block; }
+    .squiggle { position: absolute; left: 0; bottom: -6px; width: 100%; height: 12px; }
+    .hero-sub { font-size: 18px; color: var(--muted); max-width: 52ch; margin: 0 auto 28px; }
+
+    /* Signature Interactive Bookshelf */
+    .shelf-wrap { padding: 14px 0 56px; position: relative; }
+    .shelf-note {
+      font-family: var(--hand); font-size: 24px; color: var(--ink);
+      display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 14px;
+    }
+    .bookshelf {
+      display: flex; align-items: flex-end; justify-content: center; gap: 12px;
+      border-bottom: 3px solid var(--ink); padding: 16px 12px 0; min-height: 290px;
+      flex-wrap: wrap;
+    }
+
+    .book {
+      text-decoration: none; border: 2px solid var(--ink); border-bottom: 0;
+      border-radius: 10px 10px 0 0; padding: 18px 14px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.22s cubic-bezier(.22,1,.36,1), box-shadow 0.22s;
+      cursor: pointer; position: relative;
+    }
+    .book:hover { transform: translateY(-16px) rotate(-1deg); box-shadow: 6px 10px 0 var(--ink); }
+
+    .b-coral { background: var(--coral); color: #fff; width: 145px; height: 250px; }
+    .b-spiral {
+      background: #fff; color: var(--ink); width: 220px; height: 225px;
+      border-left: 8px dashed var(--ink); padding-left: 18px;
+    }
+    .b-mint { background: var(--mint); color: #fff; width: 155px; height: 265px; }
+    .b-stack {
+      width: 220px; display: flex; flex-direction: column; gap: 8px; border: 0; padding: 0;
+    }
+    .b-stack:hover { transform: none; box-shadow: none; }
+    .flat-book {
+      border: 2px solid var(--ink); border-radius: 8px; padding: 12px 14px;
+      text-decoration: none; transition: transform 0.2s;
+    }
+    .flat-book:hover { transform: translateX(6px); }
+    .b-pink { background: var(--pink); color: var(--ink); width: 125px; height: 210px; }
+
+    .book-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.85; }
+    .book-title { font-family: var(--display); font-size: 20px; font-weight: 800; line-height: 1.15; }
+    .book-stat { font-size: 13px; font-weight: 600; opacity: 0.92; }
+
+    /* Dark Editorial Section ("Part researcher, part builder") */
+    .dark-sec { background: var(--dark); color: #fff; padding: 72px 0; }
+    .dark-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: start; }
+    .dark-h { font-family: var(--serif); font-size: clamp(36px, 4.5vw, 54px); font-weight: 400; line-height: 1.05; margin: 0 0 18px; }
+    .dark-h em { font-style: italic; color: var(--butter); }
+    .dark-bio { color: #B8C0D0; font-size: 16.5px; margin: 0 0 22px; }
+    .pill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .d-tag { border: 1px solid rgba(255,255,255,0.2); border-radius: 999px; padding: 6px 13px; font-size: 13px; color: #E2E6F0; }
+
+    .exp-item { border-top: 1px solid rgba(255,255,255,0.14); padding: 20px 0; }
+    .exp-item:last-child { border-bottom: 1px solid rgba(255,255,255,0.14); }
+    .exp-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+    .exp-title { font-family: var(--display); font-size: 20px; font-weight: 800; }
+    .exp-date { font-size: 13px; color: #8F98AD; }
+    .exp-bullets { margin: 8px 0 0; padding-left: 18px; color: #C7CEDD; font-size: 14.5px; display: grid; gap: 6px; }
+
+    /* Education & Certs */
+    .edu-sec { padding: 56px 0; }
+    .edu-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+    .edu-lbl { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 6px; }
+    .edu-val { font-family: var(--display); font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+
+    footer { border-top: 2px solid var(--ink); padding: 34px 0 48px; }
+    .foot-row { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+
+    @media (max-width: 860px) {
+      .dark-grid, .edu-grid { grid-template-columns: 1fr; }
+      .bookshelf { justify-content: flex-start; gap: 10px; }
+      .book { height: auto !important; min-height: 150px; width: calc(50% - 6px) !important; border-bottom: 2px solid var(--ink); border-radius: 12px; }
+      .b-stack { width: 100% !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="wordmark" href="#">mansi.</a>
+      <div class="nav-r">
+        <a class="nav-link" href="#shelf">Work</a>
+        <a class="nav-link" href="#story">Experience</a>
+        <a class="nav-link" href="#edu">Education</a>
+        <a class="nav-link" href="https://www.linkedin.com/in/mansi-srivastava-586a83235" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="cta-pill" href="mailto:srimansi908@gmail.com">Let's talk</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hand-hi">Hi, I'm Mansi Srivastava — Google, ex-ZS Associates</div>
+      <h1>
+        I make products people <span class="italic-pop">want<svg class="squiggle" viewBox="0 0 120 12" fill="none"><path d="M2 8C22 2 38 11 58 6C78 1 98 11 118 5" stroke="#FF5D3A" stroke-width="3.5" stroke-linecap="round"/></svg></span> to pick.
+      </h1>
+      <p class="hero-sub">
+        2+ years in Digital Business Marketing &amp; Analytics. I run GTM campaigns, talk to real users, and build small AI tools.
+      </p>
+    </div>
+  </section>
+
+  <section class="shelf-wrap" id="shelf">
+    <div class="wrap">
+      <div class="shelf-note">pick a study, any study ↘</div>
+      <div class="bookshelf">
+        <a class="book b-coral" href="geo-radar.html">
+          <div class="book-tag">Project 01</div>
+          <div class="book-title">GEO Radar</div>
+          <div class="book-stat">Canva 19 vs Express 0 in AI answers →</div>
+        </a>
+
+        <a class="book b-spiral" href="linkedin-premium.html">
+          <div class="book-tag">Project 02 · Notebook</div>
+          <div class="book-title">Why People Cancel LinkedIn Premium</div>
+          <div class="book-stat">145 public posts · 18 of 30 trial trouble →</div>
+        </a>
+
+        <a class="book b-mint" href="headline-check.html">
+          <div class="book-tag">Project 03 · Tool</div>
+          <div class="book-title">5-Second Headline Check</div>
+          <div class="book-stat">18 real testers · 7 of 7 vs 2 of 11 →</div>
+        </a>
+
+        <div class="b-stack">
+          <a class="flat-book" href="#story" style="background:var(--butter);">
+            <div class="book-tag">Google AI Hackathon</div>
+            <div class="book-title" style="font-size:16px;">Overall Winner (1 of 100+ teams)</div>
+          </a>
+          <a class="flat-book" href="#story" style="background:#DCE7FF;">
+            <div class="book-tag">Google Impact</div>
+            <div class="book-title" style="font-size:16px;">$2.75M+ influenced revenue</div>
+          </a>
+          <a class="flat-book" href="#edu" style="background:#fff;">
+            <div class="book-tag">Education</div>
+            <div class="book-title" style="font-size:16px;">B.Tech Biotech · JIIT Noida</div>
+          </a>
+        </div>
+
+        <a class="book b-pink" href="mailto:srimansi908@gmail.com">
+          <div class="book-tag">Say hi!</div>
+          <div class="book-title">Let's talk</div>
+          <div class="book-stat">srimansi908@gmail.com</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark-sec" id="story">
+    <div class="wrap dark-grid">
+      <div>
+        <h2 class="dark-h">Part researcher, part builder, <em>mostly curious.</em></h2>
+        <p class="dark-bio">
+          At Google and ZS Associates, I have worked on everything from pre-launch pharma positioning across 4 countries to scaling festive ad adoption and building internal Google AI Studio tools.
+        </p>
+        <div class="pill-tags">
+          <span class="d-tag">3&times; Google Peer Bonus</span>
+          <span class="d-tag">Google AI Studio</span>
+          <span class="d-tag">GTM Campaigns</span>
+          <span class="d-tag">Positioning &amp; Messaging</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="exp-item">
+          <div class="exp-top">
+            <div class="exp-title">Google · Digital Business Marketing</div>
+            <div class="exp-date">Apr 2025 – Present</div>
+          </div>
+          <ul class="exp-bullets">
+            <li>Lifted WPP Media weekly certifications from 5 to 90+ in 12 weeks (#1 agency in India; 70% faster turnaround for Myntra).</li>
+            <li>Contributed to $2.75M+ influenced revenue taking festive playbooks to 370+ planners across 10 agency networks.</li>
+            <li>Built 2 Google AI Studio apps (600+ untapped brands; 60+ GML launches) and cut video production cost by 80%.</li>
+            <li>Expanded Search AI Mode TV into Tamil &amp; Kannada (40+ integrations) and launched a 10-film Cloud founder series.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-top">
+            <div class="exp-title">ZS Associates · Decision Analytics Associate</div>
+            <div class="exp-date">Jan 2024 – Jul 2024</div>
+          </div>
+          <ul class="exp-bullets">
+            <li>Defined pre-launch positioning for a kidney therapy across US, Canada, China &amp; Japan from ~200 physician interviews.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-top">
+            <div class="exp-title">Google AI Hackathon 2025 · Overall Winner</div>
+            <div class="exp-date">Oct 2025</div>
+          </div>
+          <ul class="exp-bullets">
+            <li>Beat 100+ teams &amp; won Most Creative Presentation for Gurukul AI (Gemini learning app).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="edu-sec" id="edu">
+    <div class="wrap edu-grid">
+      <div>
+        <div class="edu-lbl">Education</div>
+        <div class="edu-val">B.Tech Biotechnology</div>
+        <div style="color:var(--muted);">Jaypee Institute of Information Technology, Noida · 2019–2023</div>
+      </div>
+      <div>
+        <div class="edu-lbl">Certifications</div>
+        <div class="edu-val">McKinsey Forward Program</div>
+        <div style="color:var(--muted);">Coursera: Brand Strategy &amp; Messaging, Market Intelligence &amp; Audience Insights, GTM Planning &amp; Campaign Execution</div>
+      </div>
+      <div>
+        <div class="edu-lbl">Skills</div>
+        <div style="font-weight:600;">Product Marketing · Go-to-Market · Positioning · Customer Research · Google AI Studio · NotebookLM</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div style="font-family:var(--serif); font-size:28px; font-style:italic;">Mansi Srivastava · Product Marketing</div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a class="nav-link" href="https://www.linkedin.com/in/mansi-srivastava-586a83235" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="cta-pill" href="mailto:srimansi908@gmail.com">srimansi908@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

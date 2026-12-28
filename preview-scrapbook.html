@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mansi Srivastava — Design 3: Graph-Paper Scrapbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --ink: #14141A;
+      --muted: #5A5A68;
+      --red: #E11D48;
+      --blue: #2563EB;
+      --butter: #FEF08A;
+      --mint: #D1FAE5;
+      --lav: #EDE9FE;
+      --display: 'Bricolage Grotesque', sans-serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --hand: 'Caveat', cursive;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background-color: #FFFFFF;
+      background-image:
+        linear-gradient(to right, #EFEFEF 1px, transparent 1px),
+        linear-gradient(to bottom, #EFEFEF 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    header { padding: 18px 0; }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .brand { font-family: var(--display); font-weight: 800; font-size: 18px; text-decoration: none; background: #fff; padding: 4px 10px; border: 1.5px solid var(--ink); }
+    .nav-r { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .nav-a { font-size: 14px; font-weight: 600; text-decoration: none; background: #fff; padding: 6px 12px; border: 1px solid #DDD; }
+    .btn-red { background: var(--red); color: #fff; text-decoration: none; font-size: 14px; font-weight: 700; padding: 8px 16px; border: 1.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+
+    /* Hero Collage */
+    .hero { padding: 44px 0 36px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center; }
+    .sticker {
+      display: inline-block; background: var(--butter); border: 1.5px solid var(--ink);
+      padding: 4px 12px; font-family: var(--hand); font-size: 22px; transform: rotate(-2deg); margin-bottom: 12px;
+    }
+    h1 { font-family: var(--display); font-size: clamp(36px, 5vw, 60px); font-weight: 800; line-height: 1.03; margin: 0 0 14px; letter-spacing: -0.03em; }
+    .red-mark { color: var(--red); }
+
+    /* Polaroid / Notebook Desk Sketch */
+    .desk-card {
+      background: #fff; border: 2px solid var(--ink); padding: 18px; box-shadow: 6px 6px 0 var(--ink);
+      transform: rotate(1.5deg);
+    }
+    .desk-note { font-family: var(--hand); font-size: 22px; color: var(--blue); margin-top: 8px; }
+
+    /* Tilted Project Polaroids */
+    .sec { padding: 36px 0 44px; }
+    .sec-title { font-family: var(--display); font-size: 28px; font-weight: 800; margin: 0 0 22px; display: flex; align-items: center; gap: 12px; }
+    .cards-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .polaroid {
+      background: #fff; border: 2px solid var(--ink); padding: 20px; text-decoration: none;
+      box-shadow: 5px 5px 0 var(--ink); display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.18s;
+    }
+    .polaroid:nth-child(1) { transform: rotate(-1deg); }
+    .polaroid:nth-child(2) { transform: rotate(0.8deg); }
+    .polaroid:nth-child(3) { transform: rotate(-0.6deg); }
+    .polaroid:hover { transform: rotate(0deg) translateY(-4px); }
+
+    .tape {
+      display: inline-block; font-size: 11.5px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.05em; padding: 4px 10px; border: 1.5px solid var(--ink); margin-bottom: 14px; width: fit-content;
+    }
+    .p-big { font-family: var(--display); font-size: 36px; font-weight: 800; margin: 10px 0 6px; }
+
+    /* Resume Tear-Sheet */
+    .sheet {
+      background: #fff; border: 2px solid var(--ink); padding: 28px; box-shadow: 6px 6px 0 var(--ink);
+      display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 28px;
+    }
+    .ul { margin: 8px 0 0; padding-left: 18px; font-size: 14.5px; display: grid; gap: 7px; }
+
+    footer { padding: 36px 0 54px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+
+    @media (max-width: 900px) {
+      .hero, .cards-3, .sheet { grid-template-columns: 1fr; }
+      .desk-card, .polaroid { transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">MANSI SRIVASTAVA</a>
+      <div class="nav-r">
+        <a class="nav-a" href="#work">Case Studies</a>
+        <a class="nav-a" href="#resume">Resume</a>
+        <a class="nav-a" href="https://www.linkedin.com/in/mansi-srivastava-586a83235" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn-red" href="mailto:srimansi908@gmail.com">Email me</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="wrap hero">
+    <div>
+      <div class="sticker">Google · ex-ZS Associates · 2+ years</div>
+      <h1>Product marketer who <span class="red-mark">tests</span> before guessing.</h1>
+      <p style="font-size:18px; color:var(--muted); max-width:50ch;">
+        I get new products adopted through GTM campaigns, real customer research, and small AI tools I build myself.
+      </p>
+    </div>
+
+    <div class="desk-card">
+      <!-- Clean fine-line desk SVG -->
+      <svg viewBox="0 0 260 130" width="100%" fill="none" stroke="#14141A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="20" y="18" width="130" height="84" rx="8" fill="#FAF7F2"/>
+        <line x1="34" y1="36" x2="112" y2="36" stroke="#E11D48" stroke-width="3"/>
+        <line x1="34" y1="50" x2="132" y2="50"/>
+        <line x1="34" y1="62" x2="96" y2="62"/>
+        <rect x="34" y="74" width="48" height="16" rx="8" fill="#FEF08A"/>
+        <rect x="172" y="34" width="66" height="72" rx="10" fill="#EDE9FE"/>
+        <circle cx="205" cy="58" r="10" fill="#fff"/>
+        <line x1="184" y1="80" x2="226" y2="80"/>
+        <line x1="184" y1="90" x2="218" y2="90"/>
+      </svg>
+      <div class="desk-note">3 live studies + 1 Google AI Hackathon win ↑</div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="work">
+    <h2 class="sec-title">01–03 · Case Studies <span style="font-family:var(--hand); color:var(--red); font-size:24px;">(click to open)</span></h2>
+    <div class="cards-3">
+      <a class="polaroid" href="geo-radar.html">
+        <div>
+          <span class="tape" style="background:var(--mint);">01 · AI Search</span>
+          <h3 style="margin:0; font-family:var(--display); font-size:21px;">GEO Radar: Canva vs Express</h3>
+          <div class="p-big" style="color:var(--red);">19 vs 0</div>
+          <p style="margin:0; font-size:14px; color:var(--muted);">90 AI buying answers tested. Express is mentioned in 45 and chosen in none.</p>
+        </div>
+        <div style="margin-top:16px; font-weight:700; font-size:14px;">Read study &rarr;</div>
+      </a>
+
+      <a class="polaroid" href="linkedin-premium.html">
+        <div>
+          <span class="tape" style="background:var(--butter);">02 · Retention</span>
+          <h3 style="margin:0; font-family:var(--display); font-size:21px;">Why people cancel LinkedIn Premium</h3>
+          <div class="p-big">67 of 145</div>
+          <p style="margin:0; font-size:14px; color:var(--muted);">145 public 2026 posts; 18 of 30 trial posts reported trouble leaving.</p>
+        </div>
+        <div style="margin-top:16px; font-weight:700; font-size:14px;">Read study &rarr;</div>
+      </a>
+
+      <a class="polaroid" href="headline-check.html">
+        <div>
+          <span class="tape" style="background:var(--lav);">03 · Working Tool</span>
+          <h3 style="margin:0; font-family:var(--display); font-size:21px;">5-Second Headline Check</h3>
+          <div class="p-big" style="color:var(--blue);">7 of 7</div>
+          <p style="margin:0; font-size:14px; color:var(--muted);">18 people tested on PhraseBee: plain copy beat jargon (2 of 11).</p>
+        </div>
+        <div style="margin-top:16px; font-weight:700; font-size:14px;">Try tool &rarr;</div>
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="resume">
+    <div class="sheet">
+      <div>
+        <div style="font-size:12px; font-weight:800; color:var(--red); text-transform:uppercase;">Experience</div>
+        <h3 style="font-family:var(--display); font-size:22px; margin:4px 0 4px;">Google · Digital Business Marketing</h3>
+        <div style="font-size:13.5px; color:var(--muted);">Marketing Partner Team · Apr 2025 – Present</div>
+        <ul class="ul">
+          <li><strong>$2.75M+ influenced revenue</strong> across 370+ planners &amp; 10 agency networks.</li>
+          <li>Lifted WPP Media weekly certs from <strong>5 to 90+</strong> (#1 agency in India).</li>
+          <li>Built 2 Google AI Studio tools (600+ brands, 60+ GML launches) · <strong>3&times; Peer Bonus</strong>.</li>
+          <li>Search AI Mode TV in Tamil &amp; Kannada (40+ integrations) + 10-film Cloud series.</li>
+        </ul>
+        <h3 style="font-family:var(--display); font-size:20px; margin:18px 0 4px;">ZS Associates · Decision Analytics</h3>
+        <div style="font-size:13.5px; color:var(--muted);">Jan 2024 – Jul 2024</div>
+        <ul class="ul">
+          <li>Pre-launch kidney therapy positioning across 4 global markets (~200 physician interviews).</li>
+        </ul>
+      </div>
+
+      <div style="border-left:1.5px dashed #CCC; padding-left:24px;">
+        <div style="font-size:12px; font-weight:800; color:var(--blue); text-transform:uppercase;">Wins &amp; Education</div>
+        <div style="margin:10px 0 14px;">
+          <strong>Google AI Hackathon 2025</strong><br/>
+          <span style="font-size:14px; color:var(--muted);">Overall Winner (100+ teams) &amp; Most Creative Presentation for Gurukul AI.</span>
+        </div>
+        <div style="margin:0 0 14px;">
+          <strong>B.Tech Biotechnology</strong><br/>
+          <span style="font-size:14px; color:var(--muted);">JIIT Noida · 2019–2023</span>
+        </div>
+        <div>
+          <strong>Certifications</strong><br/>
+          <span style="font-size:14px; color:var(--muted);">McKinsey Forward Program; Coursera (Brand Strategy, Market Intelligence, GTM Planning).</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wrap">
+    <div style="font-weight:700;">Mansi Srivastava · Independent PMM Portfolio</div>
+    <div><a class="btn-red" href="mailto:srimansi908@gmail.com">srimansi908@gmail.com</a></div>
+  </footer>
+</body>
+</html>

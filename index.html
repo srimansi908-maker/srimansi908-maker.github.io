@@ -4,164 +4,569 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mansi Srivastava | Product Marketing Portfolio</title>
-  <meta name="description" content="Three product marketing projects by Mansi Srivastava: AI search positioning for Adobe Express vs. Canva, customer research on LinkedIn Premium cancellations, and 5-Second Headline Check." />
+  <meta name="description" content="Product Marketing portfolio of Mansi Srivastava (Google, ex-ZS Associates): 3 independent PMM projects, GTM experience, and AI tools." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Caveat:wght@600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #FBFAF7;
       --white: #FFFFFF;
-      --navy: #0E1320;
+      --dark: #0E1320;
       --ink: #15151C;
-      --ink-2: #3F3F4A;
-      --muted: #6B6B78;
-      --line: #E8E6DF;
+      --muted: #5F5F6D;
+      --line: #E6E3DA;
       --green: #12A150;
-      --purple: #7B4DFF;
       --red: #FF3D57;
+      --purple: #7B4DFF;
       --gold: #C9A227;
-      --card-shadow: 0 12px 34px rgba(21, 21, 28, 0.07), 0 1px 3px rgba(21, 21, 28, 0.04);
-      --radius: 22px;
-      --display: 'Bricolage Grotesque', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 18px; line-height: 1.6; -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; }
-    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 28px; width: 100%; }
-    .topbar { padding: 18px 0 8px; }
-    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .brand-name { font-family: var(--display); font-weight: 800; font-size: 18px; text-decoration: none; color: var(--ink); white-space: nowrap; }
-    .top-actions { display: flex; align-items: center; gap: 10px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 6px; padding: 9px 17px; border-radius: 999px;
-      font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; flex-shrink: 0;
-      transition: transform 0.14s ease;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-outline { border: 1.5px solid var(--line); background: var(--white); color: var(--ink); }
-    .btn-black { background: var(--ink); color: var(--white); border: 1.5px solid var(--ink); }
-
-    main { flex: 1; padding: 44px 0 64px; }
-    h1 { font-family: var(--display); font-weight: 800; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.06; letter-spacing: -0.03em; margin: 0 0 14px; max-width: 18ch; }
-    .intro { font-size: 18px; color: var(--ink-2); max-width: 58ch; margin: 0 0 36px; }
-
-    .projects-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-    .proj-card {
-      position: relative; overflow: hidden; border-radius: var(--radius); padding: 30px;
-      box-shadow: var(--card-shadow); text-decoration: none; display: flex; flex-direction: column;
-      justify-content: space-between; gap: 26px; min-height: 310px;
-      transition: transform 0.16s ease;
-    }
-    .proj-card:hover { transform: translateY(-3px); }
-
-    /* Project 1: Light card with shapes */
-    .card-p1 { background: var(--white); border: 1px solid var(--line); color: var(--ink); }
-    .p1-shapes { position: relative; height: 42px; display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-    .sh-sq { width: 22px; height: 22px; border-radius: 6px; background: var(--purple); }
-    .sh-ci { width: 20px; height: 20px; border-radius: 999px; background: #FFCE3D; }
-    .sh-tr { width: 0; height: 0; border-left: 11px solid transparent; border-right: 11px solid transparent; border-bottom: 19px solid var(--green); }
-    .sh-ri { width: 20px; height: 20px; border-radius: 999px; border: 4px solid var(--red); }
-
-    /* Project 2: Dark card with gold badge */
-    .card-p2 { background: var(--navy); border: 1px solid rgba(255,255,255,0.12); color: #FFFFFF; }
-    .p2-top { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
-    .gold-badge {
-      display: inline-block; padding: 5px 13px; border-radius: 999px; font-size: 12px; font-weight: 800;
-      letter-spacing: 0.05em; text-transform: uppercase; background: var(--gold); color: #0E1320;
-    }
-    .cancel-chip {
-      display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      background: rgba(255,61,87,0.18); color: #FF7588; border: 1px solid rgba(255,61,87,0.4);
+      --butter: #FEF3C7;
+      --display: 'Bricolage Grotesque', sans-serif;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --hand: 'Caveat', cursive;
     }
 
-    .proj-tag { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--green); margin-bottom: 8px; }
-    .card-p2 .proj-tag { color: var(--gold); }
-    .proj-title { font-family: var(--display); font-weight: 800; font-size: 26px; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 10px; }
-    .proj-line { font-size: 16.5px; color: var(--ink-2); margin: 0; }
-    .card-p2 .proj-line { color: #C5CBD8; }
-    .proj-cta { font-size: 14.5px; font-weight: 700; }
-    .card-p2 .proj-cta { color: var(--gold); }
+    * { box-sizing: border-box; }
 
-    /* Project 3: Working PMM tool card */
-    .card-p3 { background: var(--white); border: 1px solid var(--line); color: var(--ink); }
-    .p3-pill {
-      display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 800;
-      letter-spacing: 0.05em; text-transform: uppercase; background: #F3EEFF; color: var(--purple); margin-bottom: 16px;
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      background-image: radial-gradient(#DFDCD2 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16.5px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
-    .card-p3 .proj-tag { color: var(--purple); }
-    .card-p3 .proj-cta { color: var(--purple); }
 
-    footer { padding: 28px 0 40px; text-align: center; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); }
+    a { color: inherit; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
-    @media (max-width: 980px) { .projects-grid { grid-template-columns: 1fr; } }
-    @media (max-width: 520px) {
-      .wrap { padding: 0 18px; }
-      .brand-name { font-size: 16px; }
-      .top-actions .btn { padding: 7px 12px; font-size: 13px; }
+    /* Minimal Sticky Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(251, 250, 247, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 17px;
+    }
+
+    .brand-role {
+      font-family: var(--sans);
+      font-weight: 400;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 999px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-a:hover { background: #EFECE3; color: var(--ink); }
+
+    .btn-black {
+      background: var(--ink);
+      color: #fff;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-outline:hover { border-color: var(--ink); }
+    .btn-black:hover { opacity: 0.9; }
+
+    /* Hero (85% clean PMM, 15% tasteful personality) */
+    .hero { padding: 56px 0 36px; }
+
+    .hero-kicker {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(36px, 5.2vw, 60px);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      margin: 0 0 18px;
+      max-width: 17ch;
+    }
+
+    .serif-accent {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.08em;
+      position: relative;
+      display: inline-block;
+    }
+
+    .squiggle {
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 10px;
+    }
+
+    .hero-sub {
+      font-size: 18.5px;
+      color: var(--muted);
+      max-width: 56ch;
+      margin: 0 0 18px;
+    }
+
+    .hand-note {
+      font-family: var(--hand);
+      font-size: 24px;
+      color: var(--purple);
+      transform: rotate(-1.5deg);
+      display: inline-block;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* 4 Subtle Interactive Hover-Shutter Tiles */
+    .facets-sec { padding: 12px 0 60px; }
+    .facets-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
+    .facet {
+      position: relative;
+      height: 176px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--white);
+      padding: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .facet:hover, .facet.is-open { border-color: var(--ink); transform: translateY(-2px); }
+    .facet-num { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .facet-title { font-family: var(--display); font-size: 23px; font-weight: 800; }
+    .facet-hint { font-size: 12.5px; color: var(--muted); }
+
+    .facet-shutter {
+      position: absolute;
+      inset: 0;
+      background: var(--dark);
+      color: #fff;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: translateY(101%);
+      transition: transform 0.26s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .facet:hover .facet-shutter, .facet.is-open .facet-shutter { transform: translateY(0); }
+    .facet-shutter p { margin: 0; font-size: 14.5px; line-height: 1.45; color: #D8DFEE; }
+    .facet-shutter strong { color: var(--butter); }
+
+    /* Editorial Case Study Showcase (Signature visuals per project) */
+    .work-sec {
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 68px 0;
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 24px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .sec-head h2 { font-family: var(--display); font-size: 32px; font-weight: 800; margin: 0; }
+    .sec-head span { font-size: 14.5px; color: var(--muted); }
+
+    .proj-row {
+      display: grid;
+      grid-template-columns: 64px 1fr 270px;
+      gap: 28px;
+      align-items: center;
+      padding: 34px 0;
+      border-top: 1px solid var(--line);
+      text-decoration: none;
+    }
+
+    .proj-row:last-child { border-bottom: 1px solid var(--line); }
+    .proj-row:hover .proj-cta { text-decoration: underline; }
+
+    .proj-idx { font-family: var(--display); font-size: 20px; font-weight: 800; color: var(--muted); }
+    .proj-meta { font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 6px; }
+    .proj-title { font-family: var(--display); font-size: 26px; font-weight: 800; line-height: 1.15; margin: 0 0 8px; }
+    .proj-desc { font-size: 16px; color: var(--muted); margin: 0 0 12px; max-width: 56ch; }
+    .proj-cta { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+
+    /* Signature Mini Previews (Not generic text boxes) */
+    .sig-box {
+      border-radius: 16px;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+    }
+
+    .sig-p1-shapes { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+    .sh-sq { width: 14px; height: 14px; border-radius: 4px; background: var(--purple); }
+    .sh-ci { width: 14px; height: 14px; border-radius: 999px; background: #FFCE3D; }
+    .sh-tr { width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-bottom: 13px solid var(--green); }
+    .sh-ri { width: 14px; height: 14px; border-radius: 999px; border: 3px solid var(--red); }
+
+    .sig-p2 { background: var(--dark); color: #fff; border-color: var(--dark); }
+    .gold-pill { display: inline-block; background: var(--gold); color: #0E1320; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 10px; border-radius: 999px; margin-right: 6px; }
+    .cancel-pill { display: inline-block; background: rgba(255,61,87,0.18); color: #FF7588; border: 1px solid rgba(255,61,87,0.4); font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
+
+    .sig-num { font-family: var(--display); font-size: 34px; font-weight: 800; line-height: 1; margin: 6px 0 4px; }
+    .sig-cap { font-size: 13px; color: var(--muted); }
+    .sig-p2 .sig-cap { color: #B4BCCB; }
+
+    /* Dark Experience & Recognition Band */
+    .dark-band { background: var(--dark); color: #FFFFFF; padding: 72px 0; }
+    .dark-band .sec-head h2 { color: #FFFFFF; }
+    .dark-band .sec-head span { color: #9BA4B8; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      padding: 28px 0 44px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      margin-bottom: 44px;
+    }
+
+    .kpi-num { font-family: var(--display); font-size: clamp(36px, 4vw, 50px); font-weight: 800; color: var(--butter); line-height: 1; margin-bottom: 8px; }
+    .kpi-lbl { font-size: 15px; color: #C5CBD8; }
+
+    .exp-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; }
+    .exp-role { font-family: var(--display); font-size: 21px; font-weight: 800; margin: 0 0 4px; }
+    .exp-org { font-size: 14px; color: #9BA4B8; margin-bottom: 14px; }
+    .exp-list { margin: 0; padding-left: 18px; color: #D7DCE8; font-size: 15px; display: grid; gap: 8px; }
+
+    /* Education, Certs & Skills */
+    .edu-sec { padding: 60px 0; }
+    .edu-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+    .edu-h { font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 8px; }
+    .edu-main { font-family: var(--display); font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+    .edu-sub { font-size: 15px; color: var(--muted); margin: 0; }
+
+    footer { background: var(--dark); color: #C5CBD8; padding: 48px 0; }
+    .foot-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .foot-title { font-family: var(--display); font-size: 28px; font-weight: 800; color: #fff; margin: 0 0 6px; }
+
+    @media (max-width: 900px) {
+      .facets-grid { grid-template-columns: repeat(2, 1fr); }
+      .proj-row { grid-template-columns: 1fr; gap: 14px; }
+      .kpi-grid, .exp-grid, .edu-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 540px) {
+      .facets-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a class="brand-name" href="index.html">Mansi Srivastava</a>
-      <div class="top-actions">
-        <a class="btn btn-outline" href="https://www.linkedin.com/in/mansi-srivastava-586a83235" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn btn-black" href="mailto:srimansi908@gmail.com">Email me</a>
-      </div>
+  <header>
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html">
+        <span>Mansi Srivastava</span>
+        <span class="brand-role">Product Marketing</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-a" href="#work">Case Studies</a>
+        <a class="nav-a" href="#experience">Experience</a>
+        <a class="nav-a" href="#education">Education</a>
+        <a class="btn-outline" href="https://www.linkedin.com/in/mansi-srivastava-586a83235" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn-black" href="mailto:srimansi908@gmail.com">Email me</a>
+      </nav>
     </div>
   </header>
 
-  <main>
+  <section class="hero">
     <div class="wrap">
-      <h1>Product marketing case studies</h1>
-      <p class="intro">Three independent projects pairing public evidence, customer research, and a working 5-second headline test.</p>
-
-      <div class="projects-grid">
-        <a class="proj-card card-p1" href="geo-radar.html">
-          <div>
-            <div class="p1-shapes" aria-hidden="true">
-              <span class="sh-sq"></span>
-              <span class="sh-ci"></span>
-              <span class="sh-tr"></span>
-              <span class="sh-ri"></span>
-            </div>
-            <div class="proj-tag">Case study 1 · AI search positioning</div>
-            <h2 class="proj-title">When a marketer asks AI which design tool to buy, what does it recommend?</h2>
-            <p class="proj-line">Canva is recommended 19 of 90 times; Adobe Express is mentioned in 45 and chosen in none.</p>
-          </div>
-          <div class="proj-cta">Open study &rarr;</div>
-        </a>
-
-        <a class="proj-card card-p2" href="linkedin-premium.html">
-          <div>
-            <div class="p2-top">
-              <span class="gold-badge">Premium</span>
-              <span class="cancel-chip">Cancelled</span>
-            </div>
-            <div class="proj-tag">Case study 2 · Customer research</div>
-            <h2 class="proj-title">Why people cancel LinkedIn Premium</h2>
-            <p class="proj-line">I read 145 public 2026 posts: 67 said it wasn't worth the money, and 18 of 30 trial posts had trouble leaving.</p>
-          </div>
-          <div class="proj-cta">Open study &rarr;</div>
-        </a>
-
-        <a class="proj-card card-p3" href="headline-check.html">
-          <div>
-            <span class="p3-pill">5-Second Test</span>
-            <div class="proj-tag">Project 3 · Working PMM tool</div>
-            <h2 class="proj-title">5-Second Headline Check</h2>
-            <p class="proj-line">22 people, two headlines: 2 of 11 understood the jargon one, 10 of 11 understood the plain one.</p>
-          </div>
-          <div class="proj-cta">Open tool &rarr;</div>
-        </a>
+      <div class="hero-kicker">Marketing Partner Team at Google · Ex-ZS Associates · 2+ years</div>
+      <h1>
+        Getting new products <span class="serif-accent">adopted<svg class="squiggle" viewBox="0 0 120 10" fill="none"><path d="M2 7C22 2 38 9 58 5C78 1 98 9 118 4" stroke="#12A150" stroke-width="3" stroke-linecap="round"/></svg></span> through GTM, research, and AI.
+      </h1>
+      <p class="hero-sub">
+        Product marketer focused on turning messy customer signals into clear positioning, launch playbooks, and practical AI tools.
+      </p>
+      <div class="hand-note">hover any tile below to see the receipts ↓</div>
+      <div class="hero-actions">
+        <a class="btn-black" href="#work">See 3 case studies</a>
+        <a class="btn-outline" href="mailto:srimansi908@gmail.com">srimansi908@gmail.com</a>
       </div>
     </div>
-  </main>
+  </section>
+
+  <!-- 4 Interactive Hover-Shutter Tiles -->
+  <section class="facets-sec">
+    <div class="wrap">
+      <div class="facets-grid">
+        <div class="facet" onclick="this.classList.toggle('is-open')">
+          <div class="facet-num">01</div>
+          <div>
+            <div class="facet-title">Researcher</div>
+            <div class="facet-hint">Hover or tap</div>
+          </div>
+          <div class="facet-shutter">
+            <div class="facet-num" style="color:#9BA4B8;">01 · RESEARCHER</div>
+            <p>Analysed <strong>~200 physician interviews</strong> across 4 markets at ZS, and read <strong>145 public posts</strong> on LinkedIn Premium.</p>
+          </div>
+        </div>
+
+        <div class="facet" onclick="this.classList.toggle('is-open')">
+          <div class="facet-num">02</div>
+          <div>
+            <div class="facet-title">Strategist</div>
+            <div class="facet-hint">Hover or tap</div>
+          </div>
+          <div class="facet-shutter">
+            <div class="facet-num" style="color:#9BA4B8;">02 · STRATEGIST</div>
+            <p>Contributed to <strong>$2.75M+ influenced revenue</strong> across 370+ planners, and lifted WPP Media certs from <strong>5 to 90+</strong>.</p>
+          </div>
+        </div>
+
+        <div class="facet" onclick="this.classList.toggle('is-open')">
+          <div class="facet-num">03</div>
+          <div>
+            <div class="facet-title">Builder</div>
+            <div class="facet-hint">Hover or tap</div>
+          </div>
+          <div class="facet-shutter">
+            <div class="facet-num" style="color:#9BA4B8;">03 · BUILDER</div>
+            <p>Built 2 internal <strong>Google AI Studio</strong> apps (600+ untapped brands; 60+ GML launches) and won <strong>Google AI Hackathon</strong>.</p>
+          </div>
+        </div>
+
+        <div class="facet" onclick="this.classList.toggle('is-open')">
+          <div class="facet-num">04</div>
+          <div>
+            <div class="facet-title">Storyteller</div>
+            <div class="facet-hint">Hover or tap</div>
+          </div>
+          <div class="facet-shutter">
+            <div class="facet-num" style="color:#9BA4B8;">04 · STORYTELLER</div>
+            <p>Expanded Google Search AI Mode TV into <strong>40+ Tamil &amp; Kannada integrations</strong> and built a <strong>10-film</strong> Cloud series.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Editorial Project Rows with Real Visual Signatures -->
+  <section class="work-sec" id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Independent PMM case studies</h2>
+        <span>Click any study for the full breakdown and data</span>
+      </div>
+
+      <a class="proj-row" href="geo-radar.html">
+        <div class="proj-idx">01</div>
+        <div>
+          <div class="proj-meta">AI search positioning · Adobe Express vs Canva</div>
+          <h3 class="proj-title">When a marketer asks AI which design tool to buy, what does it recommend?</h3>
+          <p class="proj-desc">Tested 90 buying answers across 3 AI assistants. Canva is recommended 19 times; Adobe Express is mentioned in 45 and chosen in none.</p>
+          <span class="proj-cta">Open study &rarr;</span>
+        </div>
+        <div class="sig-box">
+          <div class="sig-p1-shapes" aria-hidden="true">
+            <span class="sh-sq"></span><span class="sh-ci"></span><span class="sh-tr"></span><span class="sh-ri"></span>
+          </div>
+          <div class="sig-num" style="color:var(--green);">19 <span style="color:var(--ink); font-size:20px;">vs</span> <span style="color:var(--red);">0</span></div>
+          <div class="sig-cap">recommendations out of 90 answers</div>
+        </div>
+      </a>
+
+      <a class="proj-row" href="linkedin-premium.html">
+        <div class="proj-idx">02</div>
+        <div>
+          <div class="proj-meta">Customer research &amp; retention · LinkedIn Premium</div>
+          <h3 class="proj-title">Why people cancel LinkedIn Premium</h3>
+          <p class="proj-desc">Analysed 145 public 2026 posts: paying members leave over value, while free-trial posters hit friction leaving.</p>
+          <span class="proj-cta">Open study &rarr;</span>
+        </div>
+        <div class="sig-box sig-p2">
+          <div>
+            <span class="gold-pill">Premium</span>
+            <span class="cancel-pill">Cancelled</span>
+          </div>
+          <div class="sig-num" style="color:var(--gold);">67 <span style="font-size:18px; color:#C5CBD8;">of 145</span></div>
+          <div class="sig-cap">said not worth the money · 18 of 30 trial trouble</div>
+        </div>
+      </a>
+
+      <a class="proj-row" href="headline-check.html">
+        <div class="proj-idx">03</div>
+        <div>
+          <div class="proj-meta">Working PMM tool &amp; 18-person test · PhraseBee</div>
+          <h3 class="proj-title">Which headline do people understand in 5 seconds?</h3>
+          <p class="proj-desc">Built a browser-based headline tester and tested two headlines with 18 people: jargon got repeated back, plain copy landed for everyone.</p>
+          <span class="proj-cta">Try tool &amp; see answers &rarr;</span>
+        </div>
+        <div class="sig-box">
+          <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--purple);">5-Second Test</div>
+          <div class="sig-num" style="color:var(--green);">7 <span style="font-size:18px; color:var(--muted);">of 7</span></div>
+          <div class="sig-cap">understood plain copy vs 2 of 11 for jargon</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Dark Experience & Recognition Band -->
+  <section class="dark-band" id="experience">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Work &amp; recognition</h2>
+        <span>Google · ZS Associates · Google AI Hackathon Winner</span>
+      </div>
+
+      <div class="kpi-grid">
+        <div>
+          <div class="kpi-num">$2.75M+</div>
+          <div class="kpi-lbl">Influenced revenue taking Google's festive playbook to 370+ media planners across 10 agency networks</div>
+        </div>
+        <div>
+          <div class="kpi-num">1 of 100+</div>
+          <div class="kpi-lbl">Overall Winner &amp; Most Creative Presentation at Google AI Hackathon 2025 for Gurukul AI</div>
+        </div>
+        <div>
+          <div class="kpi-num">3&times;</div>
+          <div class="kpi-lbl">Google Peer Bonus awards for AI tools, partner matchmaking summit, and Disruptors' Toolkit GTM</div>
+        </div>
+      </div>
+
+      <div class="exp-grid">
+        <div>
+          <h3 class="exp-role">Google · Digital Business Marketing</h3>
+          <div class="exp-org">Marketing Partner Team · Gurugram · Apr 2025 – Present</div>
+          <ul class="exp-list">
+            <li>Led WPP Media to India's #1 agency on Google's partner learning platform, lifting weekly certifications from 5 to 90+ in 12 weeks (70% faster turnaround for Myntra).</li>
+            <li>Built 2 self-serve Google AI Studio apps: mapped 600+ untapped festive brands and organised 60+ Google Marketing Live announcements for India sales teams.</li>
+            <li>Cut partner training video production from 1 month to 2 weeks at 80% lower cost using Gemini, Google Vids, Flow, Chirp, and NotebookLM.</li>
+            <li>Expanded Google Search AI Mode's TV campaign into Tamil &amp; Kannada across 40+ integrations and launched a 10-film Google Cloud founder series.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="exp-role">ZS Associates · Decision Analytics Associate</h3>
+          <div class="exp-org">Gurugram · Jan 2024 – Jul 2024</div>
+          <ul class="exp-list">
+            <li>Defined pre-launch positioning for a new kidney therapy across 4 global markets (US, Canada, China, Japan) by analysing nearly 200 physician interviews.</li>
+          </ul>
+          <h3 class="exp-role" style="margin-top:28px;">Google AI Hackathon 2025</h3>
+          <div class="exp-org">Oct 2025 · Overall Winner</div>
+          <ul class="exp-list">
+            <li>Beat 100+ teams with Gurukul AI, a Gemini-powered learning app, owning market research and the pitch video.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education, Certifications & Skills -->
+  <section class="edu-sec" id="education">
+    <div class="wrap">
+      <div class="edu-grid">
+        <div>
+          <div class="edu-h">Education</div>
+          <div class="edu-main">B.Tech Biotechnology</div>
+          <p class="edu-sub">Jaypee Institute of Information Technology, Noida · 2019–2023</p>
+        </div>
+        <div>
+          <div class="edu-h">Certifications</div>
+          <div class="edu-main">McKinsey Forward Program</div>
+          <p class="edu-sub">Coursera: Brand Strategy &amp; Messaging, Market Intelligence &amp; Audience Insights, GTM Planning &amp; Execution</p>
+        </div>
+        <div>
+          <div class="edu-h">Core Toolkit</div>
+          <p class="edu-sub" style="color:var(--ink); font-weight:500;">
+            Product Positioning &amp; Messaging · Go-to-Market Strategy · Customer Research · Google AI Studio · NotebookLM · Marketing Analytics
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <footer>
-    <div class="wrap">Independent personal portfolio by Mansi Srivastava.</div>
+    <div class="wrap foot-inner">
+      <div>
+        <div class="foot-title">Let's talk product marketing.</div>
+        <div>Independent personal portfolio by Mansi Srivastava.</div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn-outline" href="https://www.linkedin.com/in/mansi-srivastava-586a83235" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn-black" style="background:#fff; color:var(--ink); border-color:#fff;" href="mailto:srimansi908@gmail.com">srimansi908@gmail.com</a>
+      </div>
+    </div>
   </footer>
 </body>
 </html>

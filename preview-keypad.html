@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mansi Srivastava — Design 2: Tactile Keypad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0C0D10;
+      --surface: #15171D;
+      --ink: #F5F6FA;
+      --muted: #9BA3B4;
+      --line: rgba(255,255,255,0.12);
+      --orange: #FF5D2E;
+      --amber: #FFB020;
+      --green: #22C55E;
+      --pink: #FF6B9D;
+      --blue: #3B82F6;
+      --display: 'Bricolage Grotesque', sans-serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.55; overflow-x: hidden; }
+    a { color: inherit; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    header { padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .brand { font-family: var(--display); font-weight: 800; font-size: 18px; text-decoration: none; }
+    .nav-r { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+    .nav-a { font-size: 14px; color: var(--muted); text-decoration: none; }
+    .nav-a:hover { color: #fff; }
+    .btn-orange { background: var(--orange); color: #fff; text-decoration: none; font-size: 13.5px; font-weight: 700; padding: 8px 16px; border-radius: 999px; }
+
+    /* Hero + Tactile Keypad Device */
+    .hero { padding: 48px 0 56px; display: grid; grid-template-columns: 1fr 460px; gap: 40px; align-items: center; }
+    h1 { font-family: var(--display); font-size: clamp(36px, 5vw, 56px); font-weight: 800; line-height: 1.04; margin: 0 0 14px; letter-spacing: -0.03em; }
+    .sub { color: var(--muted); font-size: 18px; margin: 0 0 24px; }
+
+    /* Teenage Engineering inspired Keypad */
+    .keypad-chassis {
+      background: linear-gradient(145deg, #2B2E38, #1C1E26);
+      border: 2px solid #3C404D;
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+    }
+    .oled-screen {
+      background: #07080A;
+      border: 2px solid #2C303A;
+      border-radius: 14px;
+      padding: 16px 18px;
+      min-height: 120px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .oled-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--orange); }
+    .oled-main { font-family: var(--display); font-size: 20px; font-weight: 800; margin: 6px 0 4px; }
+    .oled-sub { font-size: 13.5px; color: var(--muted); }
+    .oled-go { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--amber); text-decoration: none; }
+
+    .keys-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .keycap {
+      border: 0; border-radius: 12px; padding: 14px 8px; cursor: pointer;
+      font-family: var(--display); font-weight: 800; font-size: 14px; color: #15151C;
+      box-shadow: 0 5px 0 rgba(0,0,0,0.45); transition: transform 0.08s, box-shadow 0.08s;
+      text-align: center;
+    }
+    .keycap:active, .keycap.active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,0.45); }
+    .k-o { background: var(--orange); color: #fff; }
+    .k-a { background: var(--amber); }
+    .k-g { background: var(--green); color: #fff; }
+    .k-p { background: var(--pink); }
+    .k-w { background: #ECEAE2; }
+    .k-b { background: var(--blue); color: #fff; }
+    .k-wide { grid-column: span 2; background: #2D313D; color: #fff; border: 1px solid #454A59; }
+
+    /* Clean Dark Rows Below */
+    .sec { border-top: 1px solid var(--line); padding: 48px 0; }
+    .sec-h { font-family: var(--display); font-size: 26px; font-weight: 800; margin: 0 0 22px; }
+    .cards-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .dark-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+      padding: 22px; text-decoration: none; display: flex; flex-direction: column; justify-content: space-between;
+      transition: border-color 0.15s;
+    }
+    .dark-card:hover { border-color: var(--orange); }
+    .dc-num { font-family: var(--display); font-size: 32px; font-weight: 800; margin: 10px 0 6px; }
+
+    .exp-2 { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; }
+    .ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 14.5px; display: grid; gap: 7px; }
+
+    @media (max-width: 920px) {
+      .hero, .cards-3, .exp-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">MANSI SRIVASTAVA</a>
+      <div class="nav-r">
+        <a class="nav-a" href="#projects">Projects</a>
+        <a class="nav-a" href="#work">Experience</a>
+        <a class="nav-a" href="https://www.linkedin.com/in/mansi-srivastava-586a83235" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn-orange" href="mailto:srimansi908@gmail.com">Let's talk</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="wrap hero">
+    <div>
+      <div style="font-size:13px; font-weight:700; color:var(--orange); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px;">Google · Ex-ZS Associates · 2+ yrs</div>
+      <h1>Product marketer who ships &amp; tests.</h1>
+      <p class="sub">Press any key on the pad to inspect my 3 case studies, hackathon win, or Google &amp; ZS highlights.</p>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a class="btn-orange" href="#projects">Browse all 3 studies</a>
+        <a class="nav-a" style="padding:8px 14px; border:1px solid var(--line); border-radius:999px;" href="mailto:srimansi908@gmail.com">srimansi908@gmail.com</a>
+      </div>
+    </div>
+
+    <div class="keypad-chassis">
+      <div class="oled-screen">
+        <div class="oled-tag" id="oledTag">01 · AI SEARCH STUDY</div>
+        <div>
+          <div class="oled-main" id="oledMain">GEO Radar: Canva 19 vs Express 0</div>
+          <div class="oled-sub" id="oledSub">90 AI buying answers tested across ChatGPT, Gemini &amp; Perplexity.</div>
+          <a class="oled-go" id="oledLink" href="geo-radar.html">Open case study &rarr;</a>
+        </div>
+      </div>
+      <div class="keys-grid">
+        <button class="keycap k-o active" data-k="p1">01 GEO</button>
+        <button class="keycap k-a" data-k="p2">02 LI</button>
+        <button class="keycap k-g" data-k="p3">03 5S</button>
+        <button class="keycap k-p" data-k="hack">WIN</button>
+        <button class="keycap k-w" data-k="goog">GOOG</button>
+        <button class="keycap k-b" data-k="zs">ZS</button>
+        <button class="keycap k-wide" data-k="talk">LET'S TALK ↵</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="projects">
+    <h2 class="sec-h">3 Flagship Projects</h2>
+    <div class="cards-3">
+      <a class="dark-card" href="geo-radar.html">
+        <div>
+          <div style="font-size:12px; color:var(--green); font-weight:700;">01 · POSITIONING</div>
+          <div class="dc-num" style="color:var(--green);">19 vs 0</div>
+          <div style="font-weight:700; margin-bottom:6px;">Adobe Express vs Canva in AI search</div>
+          <p style="margin:0; font-size:14px; color:var(--muted);">Express is in 45 of 90 answers and recommended in none.</p>
+        </div>
+        <div style="margin-top:16px; font-size:13.5px; font-weight:700;">Open &rarr;</div>
+      </a>
+
+      <a class="dark-card" href="linkedin-premium.html">
+        <div>
+          <div style="font-size:12px; color:var(--amber); font-weight:700;">02 · CUSTOMER RESEARCH</div>
+          <div class="dc-num" style="color:var(--amber);">67 of 145</div>
+          <div style="font-weight:700; margin-bottom:6px;">Why people cancel LinkedIn Premium</div>
+          <p style="margin:0; font-size:14px; color:var(--muted);">145 public 2026 posts; 18 of 30 trial posts had trouble leaving.</p>
+        </div>
+        <div style="margin-top:16px; font-size:13.5px; font-weight:700;">Open &rarr;</div>
+      </a>
+
+      <a class="dark-card" href="headline-check.html">
+        <div>
+          <div style="font-size:12px; color:var(--pink); font-weight:700;">03 · WORKING TOOL + TEST</div>
+          <div class="dc-num" style="color:var(--pink);">7 of 7</div>
+          <div style="font-weight:700; margin-bottom:6px;">5-Second Headline Check</div>
+          <p style="margin:0; font-size:14px; color:var(--muted);">18 real people tested: plain copy beat jargon (2 of 11).</p>
+        </div>
+        <div style="margin-top:16px; font-size:13.5px; font-weight:700;">Open &rarr;</div>
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="work">
+    <h2 class="sec-h">Experience, Education &amp; Wins</h2>
+    <div class="exp-2">
+      <div>
+        <div style="font-weight:700; font-size:18px;">Google · Digital Business Marketing (Apr 2025 – Present)</div>
+        <ul class="ul">
+          <li>$2.75M+ influenced revenue across 370+ planners; WPP Media #1 agency (5 to 90+ weekly certs).</li>
+          <li>Built 2 Google AI Studio tools (600+ brands, 60+ GML launches) &amp; cut video cost 80% (3&times; Peer Bonus).</li>
+          <li>Search AI Mode TV in Tamil &amp; Kannada (40+ integrations) + 10-film Google Cloud founder series.</li>
+        </ul>
+        <div style="font-weight:700; font-size:18px; margin-top:20px;">ZS Associates · Decision Analytics Associate (Jan – Jul 2024)</div>
+        <ul class="ul">
+          <li>Pre-launch kidney therapy positioning across 4 global markets from ~200 physician interviews.</li>
+        </ul>
+      </div>
+      <div style="background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:22px;">
+        <div style="font-size:12px; font-weight:700; color:var(--amber);">RECOGNITION &amp; EDUCATION</div>
+        <div style="font-weight:700; margin:10px 0 4px;">Google AI Hackathon 2025 Winner</div>
+        <div style="font-size:14px; color:var(--muted); margin-bottom:14px;">Overall Winner (100+ teams) &amp; Most Creative Presentation for Gurukul AI.</div>
+        <div style="font-weight:700; margin:0 0 4px;">B.Tech Biotechnology · JIIT Noida</div>
+        <div style="font-size:14px; color:var(--muted); margin-bottom:14px;">2019–2023</div>
+        <div style="font-weight:700; margin:0 0 4px;">Certifications</div>
+        <div style="font-size:14px; color:var(--muted);">McKinsey Forward Program; Coursera (Brand Strategy, Market Intelligence, GTM Planning).</div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const DATA = {
+      p1: { tag: "01 · AI SEARCH STUDY", main: "GEO Radar: Canva 19 vs Express 0", sub: "90 AI buying answers tested across ChatGPT, Gemini & Perplexity.", link: "geo-radar.html", go: "Open case study →" },
+      p2: { tag: "02 · CUSTOMER RESEARCH", main: "LinkedIn Premium: 67 of 145 value gap", sub: "Plus 18 of 30 free-trial posts hit trouble cancelling or getting refunds.", link: "linkedin-premium.html", go: "Open case study →" },
+      p3: { tag: "03 · WORKING TOOL + TEST", main: "5-Second Test: 7 of 7 vs 2 of 11", sub: "Built a browser headline tester and ran it with 18 real people.", link: "headline-check.html", go: "Try tool & see answers →" },
+      hack: { tag: "GOOGLE AI HACKATHON 2025", main: "Overall Winner (1 of 100+ teams)", sub: "Also won Most Creative Presentation for Gurukul AI (Gemini learning app).", link: "#work", go: "See details ↓" },
+      goog: { tag: "GOOGLE · APR 2025 – PRESENT", main: "$2.75M+ influenced revenue · 3× Peer Bonus", sub: "WPP Media 5→90+ certs, 2 AI Studio apps, Search AI Mode Tamil/Kannada TV.", link: "#work", go: "See details ↓" },
+      zs: { tag: "ZS ASSOCIATES · JAN – JUL 2024", main: "~200 physician interviews across 4 markets", sub: "Defined pre-launch kidney therapy positioning for US, Canada, China & Japan.", link: "#work", go: "See details ↓" },
+      talk: { tag: "CONTACT", main: "srimansi908@gmail.com", sub: "Open to Product Marketing & Growth roles. Click below to email or connect.", link: "mailto:srimansi908@gmail.com", go: "Email Mansi →" }
+    };
+    document.querySelectorAll(".keycap").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".keycap").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const d = DATA[btn.dataset.k];
+        document.getElementById("oledTag").textContent = d.tag;
+        document.getElementById("oledMain").textContent = d.main;
+        document.getElementById("oledSub").textContent = d.sub;
+        document.getElementById("oledLink").href = d.link;
+        document.getElementById("oledLink").textContent = d.go;
+      });
+    });
+  </script>
+</body>
+</html>
