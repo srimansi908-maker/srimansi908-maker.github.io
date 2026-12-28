@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Which headline do people understand in 5 seconds? | Mansi Srivastava</title>
-  <meta name="description" content="PhraseBee 5-second headline test by Mansi Srivastava: 19 people tested two headlines, plus an interactive tool to test your own." />
+  <meta name="description" content="PhraseBee 5-second headline test by Mansi Srivastava: 22 people tested two headlines, plus an interactive tool to test your own." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -388,17 +388,50 @@
       line-height: 1.48;
     }
 
-    .bubble-who {
-      font-size: 13px;
+    .bubble-corner {
+      font-size: 11.5px;
+      font-weight: 700;
       color: var(--muted);
-      margin-top: 6px;
+      text-align: right;
+      margin-bottom: 4px;
+      letter-spacing: 0.03em;
     }
 
-    .trans-note {
-      display: block;
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 4px;
+    .bubble-line {
+      font-size: 15px;
+      color: var(--ink);
+      line-height: 1.48;
+      margin-bottom: 4px;
+    }
+
+    .bubble-line:last-child { margin-bottom: 0; }
+
+    .bubble-lbl {
+      font-weight: 700;
+      color: var(--ink);
+      margin-right: 4px;
+    }
+
+    .pop-line {
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.38;
+      margin-bottom: 3px;
+    }
+
+    .pop-line:last-child { margin-bottom: 0; }
+
+    .replay-link {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--purple);
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     .bubble-hidden { display: none; }
@@ -764,7 +797,7 @@
       <div class="wrap">
         <div class="small-kicker">Project 3 · Message testing · Dec 2026</div>
         <h1>Which headline do people understand in 5 seconds?</h1>
-        <p class="result-sub">Picking the words on a product page is a PMM's job. I tested two options for PhraseBee (an invented language app) with 19 people and picked one.</p>
+        <p class="result-sub">Picking the words on a product page is a PMM's job. I tested two options for PhraseBee (an invented language app) with 22 people and picked one.</p>
 
         <div class="hero-phones">
           <!-- VERSION A STAGE -->
@@ -782,25 +815,27 @@
               </div>
               <div class="hero-pop-col">
                 <div class="pop-bubble" id="popA1">
-                  <div>"All in one platform for language skills"</div>
-                  <div class="pop-who">Tester A4 · For: Marketers</div>
+                  <div class="bubble-corner">A4</div>
+                  <div class="pop-line"><span class="bubble-lbl">Does:</span>All in one platform for language skills</div>
+                  <div class="pop-line"><span class="bubble-lbl">For:</span>Marketers</div>
                 </div>
                 <div class="pop-bubble" id="popA2">
-                  <div>"Timepass"</div>
-                  <div class="pop-who">Tester A11 · For: N/A</div>
+                  <div class="bubble-corner">A11</div>
+                  <div class="pop-line"><span class="bubble-lbl">Does:</span>Timepass</div>
+                  <div class="pop-line"><span class="bubble-lbl">For:</span>N/A</div>
                 </div>
               </div>
             </div>
             <div class="check-meta">4 jargon words · 2 of 6 words shared with competitors</div>
             <div class="big-stat">
               <div class="big-num"><span id="heroNumA">2</span> of 11</div>
-              <div class="big-desc">said in their own words that it teaches a language. 8 repeated words from the headline; 1 said "Timepass".</div>
+              <div class="big-desc">said in their own words that it teaches a language (8 repeated the headline; 1 said "Timepass"). 4 of 11 guessed "Students", even though nothing mentions students.</div>
             </div>
           </div>
 
           <!-- VERSION B STAGE -->
           <div class="hero-phone-col">
-            <div class="plain-label">Version B · 8 testers</div>
+            <div class="plain-label">Version B · 11 testers</div>
             <div class="hero-stage">
               <div class="mini-phone" id="heroPhoneB">
                 <div class="hero-timer-track"><div class="hero-timer-fill" id="heroBarB"></div></div>
@@ -813,19 +848,21 @@
               </div>
               <div class="hero-pop-col">
                 <div class="pop-bubble" id="popB1">
-                  <div>"Teaches language"</div>
-                  <div class="pop-who">Tester B8 · For: Anyone</div>
+                  <div class="bubble-corner">B8</div>
+                  <div class="pop-line"><span class="bubble-lbl">Does:</span>Teaches language</div>
+                  <div class="pop-line"><span class="bubble-lbl">For:</span>Anyone</div>
                 </div>
                 <div class="pop-bubble" id="popB2">
-                  <div>"Help people speak a new language in 10 days"</div>
-                  <div class="pop-who">Tester B3 · For: Students, travellers</div>
+                  <div class="bubble-corner">B3</div>
+                  <div class="pop-line"><span class="bubble-lbl">Does:</span>Help people speak a new language in 10 days</div>
+                  <div class="pop-line"><span class="bubble-lbl">For:</span>Students, travellers, professional translators</div>
                 </div>
               </div>
             </div>
             <div class="check-meta">No jargon · 1 of 6 words shared with competitors</div>
             <div class="big-stat">
-              <div class="big-num num-green"><span id="heroNumB">8</span> of 8</div>
-              <div class="big-desc">said it teaches a language. 2 of 8 remembered "10 minutes a day" as "10 days".</div>
+              <div class="big-num num-green"><span id="heroNumB">10</span> of 11</div>
+              <div class="big-desc">said it teaches a language (2 of 11 remembered "10 minutes a day" as "10 days"). 6 of 11 guessed "Students" and 3 of 11 said "Everyone" or "Anyone".</div>
             </div>
           </div>
         </div>
@@ -833,6 +870,7 @@
         <div class="hero-cta-row">
           <a class="btn-purple" id="takeTestSelfBtn" target="_blank" rel="noopener">Take the 5-second test yourself &rarr;</a>
           <a class="btn-outline" href="#try-tool">Try it on your own headline</a>
+          <button class="replay-link" id="replayHeroBtn" type="button">Replay 5-second animation</button>
         </div>
       </div>
     </section>
@@ -841,7 +879,7 @@
     <section class="band-white">
       <div class="wrap">
         <h2 class="sec-title">What people said after 5 seconds</h2>
-        <p class="sec-sub">Verbatim answers from the 19 testers.</p>
+        <p class="sec-sub">Verbatim answers from all 22 testers.</p>
 
         <div class="chat-cols" id="chatCols">
           <!-- VERSION A BUBBLES -->
@@ -849,102 +887,136 @@
             <div class="plain-label">Version A · 11 answers</div>
 
             <div class="bubble">
-              <div>"Its an all in one platform that helps one to unlock their fluent language conversation"</div>
-              <div class="bubble-who">Tester A1 · For: Everyone who wants to get fluent in language conversation</div>
+              <div class="bubble-corner">Tester A1</div>
+              <div class="bubble-line"><span class="bubble-lbl">Does:</span>Its an all in one platform that helps one to unlock their fluent language conversation</div>
+              <div class="bubble-line"><span class="bubble-lbl">For:</span>Everyone who wants to get fluent in language conversation</div>
             </div>
 
             <div class="bubble">
-              <div>"All in one platform for language skills"</div>
-              <div class="bubble-who">Tester A4 · For: Marketers</div>
+              <div class="bubble-corner">Tester A4</div>
+              <div class="bubble-line"><span class="bubble-lbl">Does:</span>All in one platform for language skills</div>
+              <div class="bubble-line"><span class="bubble-lbl">For:</span>Marketers</div>
             </div>
 
             <div class="bubble">
-              <div>"Fluent language conversation tha kuch to"<span class="trans-note">[Something about fluent language conversation — my translation]</span></div>
-              <div class="bubble-who">Tester A8 · For: For new language learner's</div>
+              <div class="bubble-corner">Tester A8</div>
+              <div class="bubble-line"><span class="bubble-lbl">Does:</span>Something about fluent language conversation</div>
+              <div class="bubble-line"><span class="bubble-lbl">For:</span>New language learners</div>
             </div>
 
             <div class="bubble">
-              <div>"Timepass"</div>
-              <div class="bubble-who">Tester A11 · For: N/A</div>
+              <div class="bubble-corner">Tester A11</div>
+              <div class="bubble-line"><span class="bubble-lbl">Does:</span>Timepass</div>
+              <div class="bubble-line"><span class="bubble-lbl">For:</span>N/A</div>
             </div>
 
             <!-- Remaining 7 Version A bubbles -->
             <div class="bubble bubble-hidden">
-              <div>"Probably not just to learn a language, but can also be used as a way to easily communicate with people of different countries removing a persistant language barrier."</div>
-              <div class="bubble-who">Tester A2 · For: Tourists, People Trying to Expand their Business out of Country, Artists and Freelancers.</div>
+              <div class="bubble-corner">Tester A2</div>
+              <div class="bubble-line"><span class="bubble-lbl">Does:</span>Probably not just to learn a language, but can also be used as a way to easily communicate with people of different countries removing a persistant language barrier.</div>
+              <div class="bubble-line"><span class="bubble-lbl">For:</span>Tourists, People Trying to Expand their Business out of Country, Artists and Freelancers.</div>
             </div>
             <div class="bubble bubble-hidden">
-              <div>"Teach a new language to users"</div>
-              <div class="bubble-who">Tester A3 · For: People wanting to learn a new language</div>
+              <div class="bubble-corner">Tester A3</div>
+              <div class="bubble-line"><span class="bubble-lbl">Does:</span>Teach a new language to users</div>
+              <div class="bubble-line"><span class="bubble-lbl">For:</span>People wanting to learn a new language</div>
             </div>
             <div class="bubble bubble-hidden">
-              <div>"Ai powered learning"</div>
-              <div class="bubble-who">Tester A5 · For: Students</div>
+              <div class="bubble-corner">Tester A5</div>
+              <div class="bubble-line"><span class="bubble-lbl">Does:</span>Ai powered learning</div>
+              <div class="bubble-line"><span class="bubble-lbl">For:</span>Students</div>
             </div>
             <div class="bubble bubble-hidden">
-              <div>"Language"</div>
-              <div class="bubble-who">Tester A6 · For: Students</div>
+              <div class="bubble-corner">Tester A6</div>
+              <div class="bubble-line"><span class="bubble-lbl">Does:</span>Language</div>
+              <div class="bubble-line"><span class="bubble-lbl">For:</span>Students</div>
             </div>
             <div class="bubble bubble-hidden">
-              <div>"Fluency increase"</div>
-              <div class="bubble-who">Tester A7 · For: Founders</div>
+              <div class="bubble-corner">Tester A7</div>
+              <div class="bubble-line"><span class="bubble-lbl">Does:</span>Fluency increase</div>
+              <div class="bubble-line"><span class="bubble-lbl">For:</span>Founders</div>
             </div>
             <div class="bubble bubble-hidden">
-              <div>"Help with fluent language"</div>
-              <div class="bubble-who">Tester A9 · For: Students, professionals</div>
+              <div class="bubble-corner">Tester A9</div>
+              <div class="bubble-line"><span class="bubble-lbl">Does:</span>Help with fluent language</div>
+              <div class="bubble-line"><span class="bubble-lbl">For:</span>Students, professionals</div>
             </div>
             <div class="bubble bubble-hidden">
-              <div>"Increases language fluency"</div>
-              <div class="bubble-who">Tester A10 · For: Students</div>
+              <div class="bubble-corner">Tester A10</div>
+              <div class="bubble-line"><span class="bubble-lbl">Does:</span>Increases language fluency</div>
+              <div class="bubble-line"><span class="bubble-lbl">For:</span>Students</div>
             </div>
           </div>
 
           <!-- VERSION B BUBBLES -->
           <div class="chat-col">
-            <div class="plain-label">Version B · 8 answers</div>
+            <div class="plain-label">Version B · 11 answers</div>
 
             <div class="bubble">
-              <div>"Learn new language"</div>
-              <div class="bubble-who">Tester B1 · For: Everyone</div>
-            </div>
-
-            <div class="bubble">
-              <div>"Help people speak a new language in 10 days"</div>
-              <div class="bubble-who">Tester B3 · For: Students, travellers, professional translators</div>
+              <div class="bubble-corner">Tester B1</div>
+              <div class="bubble-line"><span class="bubble-lbl">Does:</span>Learn new language</div>
+              <div class="bubble-line"><span class="bubble-lbl">For:</span>Everyone</div>
             </div>
 
             <div class="bubble">
-              <div>"Helps to learn a new language in 10 days"</div>
-              <div class="bubble-who">Tester B6 · For: For someone who wants to improve their language skills</div>
+              <div class="bubble-corner">Tester B3</div>
+              <div class="bubble-line"><span class="bubble-lbl">Does:</span>Help people speak a new language in 10 days</div>
+              <div class="bubble-line"><span class="bubble-lbl">For:</span>Students, travellers, professional translators</div>
             </div>
 
             <div class="bubble">
-              <div>"Teaches language"</div>
-              <div class="bubble-who">Tester B8 · For: Anyone</div>
+              <div class="bubble-corner">Tester B6</div>
+              <div class="bubble-line"><span class="bubble-lbl">Does:</span>Helps to learn a new language in 10 days</div>
+              <div class="bubble-line"><span class="bubble-lbl">For:</span>For someone who wants to improve their language skills</div>
             </div>
 
-            <!-- Remaining 4 Version B bubbles -->
+            <div class="bubble">
+              <div class="bubble-corner">Tester B11</div>
+              <div class="bubble-line"><span class="bubble-lbl">Does:</span>Improves learning skills</div>
+              <div class="bubble-line"><span class="bubble-lbl">For:</span>Students, people looking for jobs</div>
+            </div>
+
+            <!-- Remaining 7 Version B bubbles -->
             <div class="bubble bubble-hidden">
-              <div>"teaches a new language"</div>
-              <div class="bubble-who">Tester B2 · For: students or someone who wants to learn a new language</div>
+              <div class="bubble-corner">Tester B2</div>
+              <div class="bubble-line"><span class="bubble-lbl">Does:</span>teaches a new language</div>
+              <div class="bubble-line"><span class="bubble-lbl">For:</span>students or someone who wants to learn a new language</div>
             </div>
             <div class="bubble bubble-hidden">
-              <div>"Learning new languages"</div>
-              <div class="bubble-who">Tester B4 · For: Anyone</div>
+              <div class="bubble-corner">Tester B4</div>
+              <div class="bubble-line"><span class="bubble-lbl">Does:</span>Learning new languages</div>
+              <div class="bubble-line"><span class="bubble-lbl">For:</span>Anyone</div>
             </div>
             <div class="bubble bubble-hidden">
-              <div>"The product helps an individual to learn a new language by providing short lessons everyday"</div>
-              <div class="bubble-who">Tester B5 · For: Students who want to learn new language, people with international business clients and partners etc</div>
+              <div class="bubble-corner">Tester B5</div>
+              <div class="bubble-line"><span class="bubble-lbl">Does:</span>The product helps an individual to learn a new language by providing short lessons everyday</div>
+              <div class="bubble-line"><span class="bubble-lbl">For:</span>Students who want to learn new language, people with international business clients and partners etc</div>
             </div>
             <div class="bubble bubble-hidden">
-              <div>"Helps people who want to learn new languages and are interested in expanding their knowledge"</div>
-              <div class="bubble-who">Tester B7 · For: Students or individuals interested in different languages</div>
+              <div class="bubble-corner">Tester B7</div>
+              <div class="bubble-line"><span class="bubble-lbl">Does:</span>Helps people who want to learn new languages and are interested in expanding their knowledge</div>
+              <div class="bubble-line"><span class="bubble-lbl">For:</span>Students or individuals interested in different languages</div>
+            </div>
+            <div class="bubble bubble-hidden">
+              <div class="bubble-corner">Tester B8</div>
+              <div class="bubble-line"><span class="bubble-lbl">Does:</span>Teaches language</div>
+              <div class="bubble-line"><span class="bubble-lbl">For:</span>Anyone</div>
+            </div>
+            <div class="bubble bubble-hidden">
+              <div class="bubble-corner">Tester B9</div>
+              <div class="bubble-line"><span class="bubble-lbl">Does:</span>It helps people learn a new language through short voice lessons that take just 10 minutes a day.</div>
+              <div class="bubble-line"><span class="bubble-lbl">For:</span>It is for busy people, students, and commuters who want to learn a new language easily while travelling or during their free time.</div>
+            </div>
+            <div class="bubble bubble-hidden">
+              <div class="bubble-corner">Tester B10</div>
+              <div class="bubble-line"><span class="bubble-lbl">Does:</span>Provides short voice lessons</div>
+              <div class="bubble-line"><span class="bubble-lbl">For:</span>To people who want to learn new ways of communicating such as a new language</div>
             </div>
           </div>
         </div>
 
         <div class="toggle-all-wrap">
-          <button class="btn-outline" id="toggleAllBtn">See all 19 answers</button>
+          <button class="btn-outline" id="toggleAllBtn">See all 22 answers</button>
         </div>
 
         <!-- BEFORE -> AFTER DECISION (NO STRIKE-THROUGH) -->
@@ -954,13 +1026,14 @@
             <div>
               <div class="plain-label">Tested</div>
               <div class="ba-quote-old">"Speak a new language in 10 minutes a day"</div>
-              <p style="font-size:14px; color:var(--muted); margin:0;">2 of 8 testers read this as "10 days" in a 5-second glance.</p>
+              <p style="font-size:14px; color:var(--muted); margin:0;">2 of 11 testers read this as "10 days" in a 5-second glance.</p>
             </div>
             <div class="ba-arrow" aria-hidden="true">&rarr;</div>
             <div>
               <div class="plain-label" style="color:var(--green);">My fix</div>
               <div class="ba-quote-new">"Speak a new language with 10-minute daily lessons"</div>
-              <p style="font-size:14px; color:var(--muted); margin:0;">Ties "10-minute" directly to "daily lessons" so it cannot be read as 10 days.</p>
+              <p style="font-size:14px; color:var(--muted); margin:0 0 8px;">Ties "10-minute" directly to "daily lessons" so it cannot be read as 10 days.</p>
+              <p style="font-size:14px; color:var(--ink); font-weight:500; margin:0;">Next, I would test naming the audience in the line under the headline, since neither version told people who it is for.</p>
             </div>
           </div>
         </div>
@@ -1416,21 +1489,32 @@
       const numB = document.getElementById("heroNumB");
 
       if (reduced) {
-        phoneA.classList.add("is-blurred");
-        phoneB.classList.add("is-blurred");
+        phoneA.classList.remove("is-blurred");
+        phoneB.classList.remove("is-blurred");
         barA.style.transform = "scaleX(0)";
         barB.style.transform = "scaleX(0)";
         popsA.concat(popsB).forEach(el => el.classList.add("is-visible"));
+        numA.textContent = "2";
+        numB.textContent = "10";
         return;
       }
 
+      phoneA.classList.remove("is-blurred");
+      phoneB.classList.remove("is-blurred");
+      barA.style.transition = "none";
+      barB.style.transition = "none";
+      barA.style.transform = "scaleX(1)";
+      barB.style.transform = "scaleX(1)";
+      popsA.concat(popsB).forEach(el => el.classList.remove("is-visible"));
       numA.textContent = "0";
       numB.textContent = "0";
 
-      // Step 1: Run Version A bar (2.2s), blur A, pop A bubbles, count up A
+      // Step 1: Run Version A bar (2.2s), blur A, pop A bubbles, count up A, then unblur A
       requestAnimationFrame(() => {
-        barA.style.transition = "transform 2.2s linear";
-        barA.style.transform = "scaleX(0)";
+        requestAnimationFrame(() => {
+          barA.style.transition = "transform 2.2s linear";
+          barA.style.transform = "scaleX(0)";
+        });
       });
 
       setTimeout(() => {
@@ -1438,8 +1522,9 @@
         popsA[0].classList.add("is-visible");
         setTimeout(() => popsA[1].classList.add("is-visible"), 220);
         countUp(numA, 2);
+        setTimeout(() => phoneA.classList.remove("is-blurred"), 1200);
 
-        // Step 2: Run Version B bar (2.2s), blur B, pop B bubbles, count up B
+        // Step 2: Run Version B bar (2.2s), blur B, pop B bubbles, count up B, then unblur B
         requestAnimationFrame(() => {
           barB.style.transition = "transform 2.2s linear";
           barB.style.transform = "scaleX(0)";
@@ -1449,7 +1534,8 @@
           phoneB.classList.add("is-blurred");
           popsB[0].classList.add("is-visible");
           setTimeout(() => popsB[1].classList.add("is-visible"), 220);
-          countUp(numB, 8);
+          countUp(numB, 10);
+          setTimeout(() => phoneB.classList.remove("is-blurred"), 1200);
         }, 2200);
       }, 2200);
     }
@@ -1534,10 +1620,11 @@
     } else {
       loadPreset("mansi");
       runHeroAnimation();
+      document.getElementById("replayHeroBtn").addEventListener("click", runHeroAnimation);
       document.getElementById("toggleAllBtn").addEventListener("click", () => {
         const cols = document.getElementById("chatCols");
         const expanded = cols.classList.toggle("show-all");
-        document.getElementById("toggleAllBtn").textContent = expanded ? "Show top 4 per version" : "See all 19 answers";
+        document.getElementById("toggleAllBtn").textContent = expanded ? "Show top 4 per version" : "See all 22 answers";
       });
       ["aHead", "aSub", "aCta", "bHead", "bSub", "bCta", "comp1", "comp2", "comp3", "senderName", "senderWa"].forEach(id => {
         document.getElementById(id).addEventListener("input", updateAll);
