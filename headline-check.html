@@ -629,10 +629,10 @@
   <!-- TESTER MODE (when ?t= is in URL) -->
   <main id="testerMode">
     <div class="tester-card" id="testerIntro" style="display:none;">
-      <div class="eyebrow">5-Second Headline Test</div>
-      <h1 style="font-size:30px; margin-bottom:10px;">Look at this screen for 5 seconds.</h1>
+      <div class="eyebrow">Quick 5-Second Test</div>
+      <h1 style="font-size:30px; margin-bottom:10px;">Read the screen in 5 seconds.</h1>
       <p style="color:var(--muted); margin:0 0 14px;">
-        After 5 seconds, the screen will disappear and two quick questions will pop up.
+        When you tap Start, a website screen will appear for <strong>5 seconds</strong> and then disappear. Read what it says, then answer 2 quick questions.
       </p>
       <p id="testerPrivacy" style="font-size:13px; background:#FCFBF9; border:1px solid var(--border); padding:10px 12px; border-radius:12px; color:var(--muted); margin:0 0 20px;">
         Your answers go only to the sender for this test. Please don't include personal details.
@@ -640,9 +640,15 @@
       <button class="btn-black" id="startTestBtn" style="font-size:16px; padding:12px 22px;">Start 5-second test</button>
     </div>
 
+    <div class="tester-card" id="testerReady" style="display:none; text-align:center; padding:48px 28px;">
+      <div class="eyebrow">Get ready...</div>
+      <h2 style="font-size:28px;">Screen appearing in a moment</h2>
+      <p style="color:var(--muted); margin:8px 0 0;">Read what the product does and who it's for.</p>
+    </div>
+
     <div class="tester-card" id="testerFlash" style="display:none;">
       <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
-      <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:18px;">5-SECOND PREVIEW</div>
+      <div style="font-size:12px; font-weight:700; color:var(--purple); margin-bottom:16px;">WEBSITE SCREEN · 5 SECONDS</div>
       <div class="hero-flash-h" id="flashH"></div>
       <div class="hero-flash-sub" id="flashSub"></div>
       <span class="btn-black" id="flashCta"></span>
@@ -1147,29 +1153,33 @@
       document.getElementById("testerIntro").style.display = "block";
 
       document.getElementById("startTestBtn").addEventListener("click", () => {
-        localStorage.setItem(storeKey, "started");
         document.getElementById("testerIntro").style.display = "none";
+        document.getElementById("testerReady").style.display = "block";
         document.getElementById("flashH").textContent = payload.h || "";
         document.getElementById("flashSub").textContent = payload.s || "";
         document.getElementById("flashCta").textContent = payload.c || "Get started";
-        document.getElementById("testerFlash").style.display = "block";
 
-        const startTimer = () => {
-          requestAnimationFrame(() => {
-            const fill = document.getElementById("timerFill");
-            fill.style.transition = "transform 5s linear";
-            fill.style.transform = "scaleX(0)";
-            setTimeout(() => {
-              document.getElementById("testerFlash").style.display = "none";
-              document.getElementById("testerForm").style.display = "block";
-            }, 5000);
-          });
-        };
-        if (document.fonts && document.fonts.ready) {
-          document.fonts.ready.then(startTimer);
-        } else {
-          startTimer();
-        }
+        setTimeout(() => {
+          document.getElementById("testerReady").style.display = "none";
+          document.getElementById("testerFlash").style.display = "block";
+
+          const startTimer = () => {
+            requestAnimationFrame(() => {
+              const fill = document.getElementById("timerFill");
+              fill.style.transition = "transform 5s linear";
+              fill.style.transform = "scaleX(0)";
+              setTimeout(() => {
+                document.getElementById("testerFlash").style.display = "none";
+                document.getElementById("testerForm").style.display = "block";
+              }, 5000);
+            });
+          };
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(startTimer);
+          } else {
+            startTimer();
+          }
+        }, 1500);
       });
 
       document.getElementById("submitAnsBtn").addEventListener("click", () => {
