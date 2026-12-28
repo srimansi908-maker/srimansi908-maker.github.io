@@ -631,11 +631,8 @@
     <div class="tester-card" id="testerIntro" style="display:none;">
       <div class="eyebrow">Quick 5-Second Test</div>
       <h1 style="font-size:30px; margin-bottom:10px;">Read the screen in 5 seconds.</h1>
-      <p style="color:var(--muted); margin:0 0 14px;">
+      <p style="color:var(--muted); margin:0 0 20px;">
         When you tap Start, a website screen will appear for <strong>5 seconds</strong> and then disappear. Read what it says, then answer 2 quick questions.
-      </p>
-      <p id="testerPrivacy" style="font-size:13px; background:#FCFBF9; border:1px solid var(--border); padding:10px 12px; border-radius:12px; color:var(--muted); margin:0 0 20px;">
-        Your answers go only to the sender for this test. Please don't include personal details.
       </p>
       <button class="btn-black" id="startTestBtn" style="font-size:16px; padding:12px 22px;">Start 5-second test</button>
     </div>
@@ -882,7 +879,7 @@
             I am sending Link A to 5 people and Link B to 5 people who have not seen this tool.
           </div>
           <div style="font-size:14px; color:var(--muted);">
-            Their verbatim answers, which headline I kept, and what surprised me will be published here after the 48-hour cutoff.
+            Their verbatim answers, which headline I kept, and what surprised me will be published here once replies are in.
           </div>
         </div>
       </section>
@@ -1148,8 +1145,6 @@
         return;
       }
 
-      document.getElementById("testerPrivacy").textContent =
-        `Your answers go only to ${payload.n || "the sender"} for this test. Please don't include personal details.`;
       document.getElementById("testerIntro").style.display = "block";
 
       document.getElementById("startTestBtn").addEventListener("click", () => {
