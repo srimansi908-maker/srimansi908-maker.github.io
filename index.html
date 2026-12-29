@@ -510,7 +510,7 @@ header{position:sticky;top:0;z-index:80;background:var(--indigo);border-bottom:v
           <div class="bt">
             <h3 class="b-h">Why people cancel LinkedIn Premium</h3>
             <div class="b-num"><span id="n2">67</span> <span style="font-size:.42em;color:var(--muted);">of 145 posts</span></div>
-            <p class="b-line">Nearly half of the public posts I read said it wasn't worth the money — the #1 reason people left. 18 of 30 free-trial posts also had trouble leaving.</p>
+            <p class="b-line">Nearly half of the public posts I read said it wasn't worth the money, the #1 reason people left. 18 of 30 free-trial posts also had trouble leaving.</p>
             <span class="b-cta">Open project →</span>
           </div>
           <div class="bv">
@@ -551,7 +551,7 @@ header{position:sticky;top:0;z-index:80;background:var(--indigo);border-bottom:v
       <div>
         <div class="kicker rv">Work experience</div>
         <h2 class="sec-h rv">Where I've done this for real.</h2>
-        <p class="sec-sub rv">The kinds of work I do day to day. Company figures stay private; the full detail is on my resume.</p>
+        <p class="sec-sub rv">The kinds of work I do day to day.</p>
       </div>
       <div class="stk stk-pink rv bob-a desktop-only" style="transform:rotate(3deg);"><span class="stk-hand">Hover any tile!</span> ↗</div>
     </div>
@@ -702,7 +702,7 @@ header{position:sticky;top:0;z-index:80;background:var(--indigo);border-bottom:v
   <div class="wrap">
     <div class="kicker k-ink rv">★ Achievements &amp; Education</div>
     <h2 class="sec-h rv">Recognition &amp; where I started.</h2>
-    <p class="sec-sub rv" style="color:var(--ink);">Awards inside and outside Google — plus the science degree behind how I think.</p>
+    <p class="sec-sub rv" style="color:var(--ink);">Awards inside and outside Google, plus the science degree behind how I think.</p>
     <div class="ach">
       <div class="a-card big rv">
         <div class="a-tag">Oct 2025</div>
@@ -893,7 +893,7 @@ document.getElementById("resumeChip").addEventListener("click",function(){
   const body=document.getElementById("chatBody"),chips=document.getElementById("chips");
   const u=document.createElement("div");u.className="m-user";u.textContent="Can I see her resume?";
   const a=document.createElement("div");a.className="m-ai";
-  a.innerHTML='<div class="ai-av">AI</div><div class="ai-t">Here you go — you can open Mansi\'s full resume right here.<br/><a class="btn btn-lime" style="margin-top:10px;" href="'+RES+'" target="_blank" rel="noopener">Open resume (PDF) ↗</a></div>';
+  a.innerHTML='<div class="ai-av">AI</div><div class="ai-t">Here you go: you can open Mansi\'s full resume right here.<br/><a class="btn btn-lime" style="margin-top:10px;" href="'+RES+'" target="_blank" rel="noopener">Open resume (PDF) ↗</a></div>';
   body.insertBefore(u,chips.nextSibling);body.insertBefore(a,u.nextSibling);
   if(typeof gsap!=="undefined"&&!reduced){gsap.from(u,{opacity:0,y:12,duration:.35});gsap.from(a,{opacity:0,y:12,duration:.4,delay:.4})}
 });
