@@ -247,7 +247,7 @@ header{position:sticky;top:0;z-index:80;background:var(--indigo);border-bottom:v
 .ph-bub{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);background:var(--lime);border:2.5px solid var(--ink);border-radius:16px 16px 16px 4px;padding:8px 14px;font-family:var(--display);font-weight:800;font-size:19px;white-space:nowrap;box-shadow:3px 3px 0 var(--ink)}
 
 /* ACHIEVEMENTS (LIME SECTION) */
-.ach{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:20px}
+.ach{display:grid;grid-template-columns:1.35fr 1fr;gap:20px}
 .a-card{position:relative;border:var(--b3);border-radius:var(--r);padding:26px;background:#fff;box-shadow:var(--sh)}
 .a-card.big{background:var(--indigo);color:#fff}
 .a-card.big p{color:rgba(255,255,255,.88)}
@@ -343,7 +343,7 @@ header{position:sticky;top:0;z-index:80;background:var(--indigo);border-bottom:v
 .foot{margin-top:56px;font-size:13px;color:rgba(255,255,255,.72);font-weight:600}
 
 @media(max-width:920px){
-  .links,.h-stk,.h-star,.h-spark,.float-svg,.nav-r a.btn-white,.barcode{display:none}
+  .links,.h-stk,.h-star,.h-spark,.float-svg,.nav-r a.btn-white,.barcode,.desktop-only{display:none}
   #soundBtn{padding:6px 10px;font-size:13px}
   .wrap{padding:0 18px}
   .brand{font-size:16px}
@@ -422,7 +422,7 @@ header{position:sticky;top:0;z-index:80;background:var(--indigo);border-bottom:v
         <path d="M30 4C31 20 40 29 56 30C40 31 31 40 30 56C29 40 20 31 4 30C20 29 29 20 30 4Z" fill="#FF6FA8" stroke="#111114" stroke-width="3.5" stroke-linejoin="round"/>
       </svg>
       <div class="stk stk-lime h-stk h-stk1 bob-a">Spoiler: it's me →</div>
-      <div class="stk h-stk h-stk2 bob-b"><span class="stk-hand">3 studies,</span> 18 real testers</div>
+      <div class="stk h-stk h-stk2 bob-b"><span class="stk-hand">3 projects,</span> 22 real testers</div>
 
       <div class="chat">
         <div class="chat-top">
@@ -432,15 +432,14 @@ header{position:sticky;top:0;z-index:80;background:var(--indigo);border-bottom:v
         <div class="chat-body" id="chatBody">
           <div class="m-user" id="uMsg">I'm looking for a marketer who blends storytelling, research and go-to-market. Who should I meet?</div>
           <div class="think" id="think"><i></i><i></i><i></i></div>
-          <div class="m-ai" id="aMsg"><div class="ai-av">AI</div><div class="ai-t" id="aTxt">You should meet <strong>Mansi Srivastava</strong>. At Google she runs partner programmes, regional campaigns and customer stories. On her own, she has run 3 studies with real data and tested headlines with 18 people.</div></div>
+          <div class="m-ai" id="aMsg"><div class="ai-av">AI</div><div class="ai-t" id="aTxt">You should meet <strong>Mansi Srivastava</strong>. At Google she runs partner programmes, regional campaigns and customer stories. On her own, she has run 3 projects with real data and tested headlines with 22 people.</div></div>
           <div class="pill" id="pill"><img src="assets/mansi-collage.jpg" alt="Photo-collage caricature of Mansi Srivastava" /><div><b>Mansi Srivastava</b><span>Marketer · Google · ex-ZS Associates</span></div></div>
           <div class="chips" id="chips">
             <a class="chip" href="#experience">Her experience</a>
-            <a class="chip" href="#projects">3 case studies</a>
+            <a class="chip" href="#projects">3 projects</a>
             <button class="chip" id="resumeChip" type="button">Can I see her resume?</button>
           </div>
         </div>
-        <div class="chat-in"><span class="typed" id="typed"></span><span class="send">↑</span></div>
       </div>
     </div>
   </div>
@@ -462,8 +461,8 @@ header{position:sticky;top:0;z-index:80;background:var(--indigo);border-bottom:v
 <!-- MARQUEE -->
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
-    <span>Now launching</span><span>★</span><span>Mansi Srivastava</span><span>★</span><span>GTM · Brand · Research</span><span>★</span><span>Tests before guessing</span><span>★</span><span>3 studies · 18 real testers</span><span>★</span>
-    <span>Now launching</span><span>★</span><span>Mansi Srivastava</span><span>★</span><span>GTM · Brand · Research</span><span>★</span><span>Tests before guessing</span><span>★</span><span>3 studies · 18 real testers</span><span>★</span>
+    <span>Now launching</span><span>★</span><span>Mansi Srivastava</span><span>★</span><span>GTM · Brand · Research</span><span>★</span><span>Tests before guessing</span><span>★</span><span>3 projects · 22 real testers</span><span>★</span>
+    <span>Now launching</span><span>★</span><span>Mansi Srivastava</span><span>★</span><span>GTM · Brand · Research</span><span>★</span><span>Tests before guessing</span><span>★</span><span>3 projects · 22 real testers</span><span>★</span>
   </div>
 </div>
 
@@ -516,7 +515,7 @@ header{position:sticky;top:0;z-index:80;background:var(--indigo);border-bottom:v
       <p class="about-p mute rv">I like work where research meets a real launch: positioning a product, shaping a campaign for a new audience, or turning customer voices into stories.</p>
       <div class="pillars">
         <div class="pillar rv"><b>01 · Insight first</b><span>Interviews, reviews and tests before any copy</span></div>
-        <div class="pillar rv"><b>02 · Full-funnel</b><span>GTM, brand campaigns, partners and events</span></div>
+        <div class="pillar rv"><b>02 · Launch to follow-up</b><span>GTM, brand campaigns, partners and events</span></div>
         <div class="pillar rv"><b>03 · Builds with AI</b><span>Small tools that save teams real time</span></div>
       </div>
     </div>
@@ -537,19 +536,12 @@ header{position:sticky;top:0;z-index:80;background:var(--indigo);border-bottom:v
     <div class="hobby-pills">
       <span class="h-pill lime">📚 Reading books</span>
       <span class="h-pill">✈️ Travelling</span>
-      <span class="h-pill">✨ Manifestation &amp; mindset</span>
       <span class="h-pill">🏺 Pottery</span>
       <span class="h-pill">🎄 Festive city walks</span>
     </div>
     <div class="life-grid">
       <figure class="pola" style="margin:0;"><span class="tp"></span><span class="pola-tag">📚 Reading</span><img src="assets/life-books.jpg" alt="Mansi browsing shelves in a bookstore" /><figcaption>Lost in a bookstore</figcaption></figure>
       <figure class="pola" style="margin:0;"><span class="tp"></span><span class="pola-tag">✈️ Travel</span><img src="assets/life-hills.jpg" alt="Mansi sitting on a wall in front of green hills" /><figcaption>Chasing hills &amp; clouds</figcaption></figure>
-      <div class="mind-card">
-        <span class="b-em">✨</span>
-        <h3>Mindset &amp; manifestation</h3>
-        <p>I love reading about manifestation. I write my goals down clearly, then test my way towards them.</p>
-        <span class="hand">Intention → Test → Real</span>
-      </div>
       <figure class="pola" style="margin:0;"><span class="tp"></span><span class="pola-tag">🏺 Pottery</span><img src="assets/life-pottery.jpg" alt="Mansi shaping clay on a pottery wheel" /><figcaption>One wobbly bowl at a time</figcaption></figure>
       <figure class="pola" style="margin:0;"><span class="tp"></span><span class="pola-tag">🏔️ Travel</span><img src="assets/life-mountains.jpg" alt="Mansi standing on a hilltop facing mountains" /><figcaption>Mountains reset my brain</figcaption></figure>
       <figure class="pola" style="margin:0;"><span class="tp"></span><span class="pola-tag">🎄 City walks</span><img src="assets/life-festive.jpg" alt="Mansi in front of a lit Christmas tree at night" /><figcaption>Festive lights &amp; walks</figcaption></figure>
@@ -564,9 +556,9 @@ header{position:sticky;top:0;z-index:80;background:var(--indigo);border-bottom:v
       <div>
         <div class="kicker rv">Work experience</div>
         <h2 class="sec-h rv">Where I've done this for real.</h2>
-        <p class="sec-sub rv">The kinds of work I lead day to day. Company figures stay private; the full detail is on my resume.</p>
+        <p class="sec-sub rv">The kinds of work I do day to day. Company figures stay private; the full detail is on my resume.</p>
       </div>
-      <div class="stk stk-pink rv bob-a" style="transform:rotate(3deg);"><span class="stk-hand">Hover any tile!</span> ↗</div>
+      <div class="stk stk-pink rv bob-a desktop-only" style="transform:rotate(3deg);"><span class="stk-hand">Hover any tile!</span> ↗</div>
     </div>
     <div class="timeline">
       <div class="job rv">
@@ -598,19 +590,19 @@ header{position:sticky;top:0;z-index:80;background:var(--indigo);border-bottom:v
     <path d="M40 2L48 26L72 18L56 38L78 52L52 54L58 78L40 60L22 78L28 54L2 52L24 38L8 18L32 26L40 2Z" fill="#C6F24E" stroke="#111114" stroke-width="3.5" stroke-linejoin="round"/>
   </svg>
   <div class="wrap">
-    <div class="kicker rv">Independent studies</div>
+    <div class="kicker rv">Independent projects</div>
     <h2 class="sec-h rv">Three projects, built on my own.</h2>
-    <p class="sec-sub rv">Each one starts with a question and ends with a number. Click any card to open the full study.</p>
+    <p class="sec-sub rv">Each one starts with a question and ends with a number. Click any card to open the full project.</p>
 
     <div class="proj-stack">
       <a class="band rv" href="geo-radar.html" id="p1">
-        <span class="band-tag">Study 01 · Brand visibility in AI search</span>
+        <span class="band-tag">Project 01 · Brand visibility in AI search</span>
         <div class="band-g">
           <div class="bt">
             <h3 class="b-h">When a marketer asks AI which design tool to buy, what does it recommend?</h3>
             <div class="b-num"><span style="color:var(--green);" id="n1">19</span> vs <span style="color:var(--red);">0</span></div>
             <p class="b-line">Canva is recommended 19 of 90 times. Adobe Express is mentioned in 45 and chosen in none.</p>
-            <span class="b-cta">Open study →</span>
+            <span class="b-cta">Open project →</span>
           </div>
           <div class="bv">
             <div class="dots-w">
@@ -622,13 +614,13 @@ header{position:sticky;top:0;z-index:80;background:var(--indigo);border-bottom:v
       </a>
 
       <a class="band flip rv" href="linkedin-premium.html" id="p2">
-        <span class="band-tag">Study 02 · Consumer insights</span>
+        <span class="band-tag">Project 02 · Consumer insights</span>
         <div class="band-g">
           <div class="bt">
             <h3 class="b-h">Why people cancel LinkedIn Premium</h3>
-            <div class="b-num"><span id="n2">67</span> of 145</div>
-            <p class="b-line">Public posts said it wasn't worth the money. 18 of 30 free-trial posts had trouble leaving.</p>
-            <span class="b-cta">Open study →</span>
+            <div class="b-num"><span id="n2">67</span> <span style="font-size:.42em;color:var(--muted);">of 145 posts</span></div>
+            <p class="b-line">Nearly half of the public posts I read said it wasn't worth the money — the #1 reason people left. 18 of 30 free-trial posts also had trouble leaving.</p>
+            <span class="b-cta">Open project →</span>
           </div>
           <div class="bv">
             <div class="card3d" id="card">
@@ -640,12 +632,12 @@ header{position:sticky;top:0;z-index:80;background:var(--indigo);border-bottom:v
       </a>
 
       <a class="band rv" href="headline-check.html" id="p3">
-        <span class="band-tag">Study 03 · Message testing tool</span>
+        <span class="band-tag">Project 03 · Message testing tool</span>
         <div class="band-g">
           <div class="bt">
             <h3 class="b-h">Which headline do people understand in 5 seconds?</h3>
-            <div class="b-num"><span style="color:var(--indigo);" id="n3">7</span> of 7 <span style="font-size:.42em;color:var(--muted);">vs 2 of 11</span></div>
-            <p class="b-line">I built a 5-second test and ran it with 18 people. Everyone understood the plain headline; the jargon one got its own words repeated back.</p>
+            <div class="b-num"><span style="color:var(--indigo);" id="n3">10</span> of 11 <span style="font-size:.42em;color:var(--muted);">vs 2 of 11</span></div>
+            <p class="b-line">I built a 5-second test and ran it with 22 people. 10 of 11 understood the plain headline; the jargon one got its own words repeated back.</p>
             <span class="b-cta">Try the tool →</span>
           </div>
           <div class="bv">
@@ -679,11 +671,6 @@ header{position:sticky;top:0;z-index:80;background:var(--indigo);border-bottom:v
         <div class="a-tag">Google</div>
         <h3>Google Peer Bonus awards</h3>
         <p>Recognised by colleagues for an AI sales tool, a partner matchmaking summit and a challenger-brands report launch.</p>
-      </div>
-      <div class="a-card rv">
-        <div class="a-tag">Learning</div>
-        <h3>McKinsey Forward Program</h3>
-        <p>Plus Coursera certificates in brand strategy, audience insights and GTM planning.</p>
       </div>
     </div>
   </div>
@@ -761,14 +748,13 @@ header{position:sticky;top:0;z-index:80;background:var(--indigo);border-bottom:v
     <div class="sec-head-row">
       <div>
         <div class="kicker rv">Education</div>
-        <h2 class="sec-h rv">Trained as a scientist.</h2>
+        <h2 class="sec-h rv">Started out in a science lab.</h2>
         <p class="sec-sub rv">Which is probably why I like testing things.</p>
       </div>
       <div class="stk rv bob-a" style="transform:rotate(2deg);"><span class="stk-hand">Hypothesis → Test → Launch</span></div>
     </div>
     <div class="spec rv">
       <div class="spec-head">
-        <span>Academic spec sheet · MS-EDU-01</span>
         <span>B.Tech + Certifications</span>
         <span class="barcode" aria-hidden="true"></span>
       </div>
@@ -832,7 +818,7 @@ header{position:sticky;top:0;z-index:80;background:var(--indigo);border-bottom:v
         <a class="btn btn-lime" href="mailto:srimansi908@gmail.com">srimansi908@gmail.com</a>
       </div>
     </div>
-    <div class="foot">Independent personal portfolio. Not connected to my employer.</div>
+    <div class="foot">Personal site. The three projects are my own work, not my employer's.</div>
   </div>
 </section>
 
@@ -909,8 +895,6 @@ document.querySelectorAll('.pola,.mind-card').forEach(el=>el.addEventListener('m
 function dots(id,lit){const el=document.getElementById(id),a=[];for(let i=0;i<90;i++){const d=document.createElement("span");d.className="dot"+(i<lit?" lit":"");el.appendChild(d);a.push(d)}return a}
 const dC=dots("dC",19),dE=dots("dE",0);
 const reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-const PROMPT="I'm looking for a marketer who blends storytelling, research and go-to-market. Who should I meet?";
-const typed=document.getElementById("typed");
 const RES="assets/Mansi_Srivastava_Resume.pdf";
 
 document.getElementById("resumeChip").addEventListener("click",function(){
@@ -923,7 +907,7 @@ document.getElementById("resumeChip").addEventListener("click",function(){
   if(typeof gsap!=="undefined"&&!reduced){gsap.from(u,{opacity:0,y:12,duration:.35});gsap.from(a,{opacity:0,y:12,duration:.4,delay:.4})}
 });
 
-if(reduced||typeof gsap==="undefined"){typed.textContent="Ask anything about Mansi..."}
+if(reduced||typeof gsap==="undefined"){}
 else{
 gsap.registerPlugin(ScrollTrigger);
 gsap.to("#progress",{scaleX:1,ease:"none",scrollTrigger:{trigger:document.body,start:"top top",end:"bottom bottom",scrub:.3}});
@@ -946,17 +930,15 @@ gsap.timeline({defaults:{ease:"expo.out"}})
  .from(".chat",{y:44,opacity:0,duration:.95},"-=.85")
  .from([".h-stk",".h-star",".h-spark"],{scale:0,opacity:0,duration:.7,stagger:.08,ease:"back.out(2.2)"},"-=.5");
 
-let i=0;typed.innerHTML='<span class="caret"></span>';
-function typeNext(){if(i<=PROMPT.length){typed.innerHTML=PROMPT.slice(0,i)+'<span class="caret"></span>';i++;setTimeout(typeNext,20+Math.random()*24)}else setTimeout(send,280)}
-setTimeout(typeNext,1100);
-function send(){typed.textContent="Ask anything about Mansi...";typed.style.color="#8E8B96";gsap.to(uMsg,{opacity:1,y:0,duration:.38,ease:"back.out(1.8)"});setTimeout(()=>{think.style.display="flex";setTimeout(stream,900)},350)}
+setTimeout(send,550);
+function send(){gsap.to(uMsg,{opacity:1,y:0,duration:.38,ease:"back.out(1.8)"});setTimeout(()=>{think.style.display="flex";setTimeout(stream,700)},350)}
 function stream(){think.style.display="none";const t=document.createElement("div");t.innerHTML=aHTML;const tk=[];t.childNodes.forEach(n=>{if(n.nodeType===3)n.textContent.split(/(\s+)/).forEach(w=>w&&tk.push(w));else tk.push(n.outerHTML)});aTxt.innerHTML="";gsap.to(aMsg,{opacity:1,y:0,duration:.28});let k=0;(function nx(){if(k<tk.length){aTxt.innerHTML+=tk[k++];setTimeout(nx,26)}else{gsap.to("#pill",{opacity:1,y:0,duration:.45,ease:"back.out(2)"});gsap.to("#chips",{opacity:1,y:0,duration:.38,delay:.3})}})()}
 
 /* section reveals */
 gsap.utils.toArray(".rv").forEach(el=>{gsap.from(el,{y:30,opacity:0,duration:.75,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%",once:true}})});
 
 function count(tl,id,to,at){const el=document.getElementById(id),o={v:0};el.textContent="0";tl.to(o,{v:to,duration:.9,ease:"power2.out",onUpdate:()=>el.textContent=Math.round(o.v)},at)}
-function onView(id,tl){ScrollTrigger.create({trigger:id,start:"top 68%",once:true,onEnter:()=>tl.play()})}
+function onView(id,tl){ScrollTrigger.create({trigger:id,start:"top 85%",once:true,onEnter:()=>tl.play()})}
 
 /* project 1 */
 dC.forEach(d=>d.classList.remove("lit"));
@@ -975,7 +957,7 @@ count(t2,"n2",67,.4);onView("#p2",t2);
 gsap.set("#phone",{rotationY:-55,x:70,opacity:0});gsap.set("#phC",{filter:"blur(0px)",opacity:1});gsap.set("#phF",{scaleX:1});gsap.set("#phB",{opacity:0,scale:.5});
 const t3=gsap.timeline({paused:true});
 t3.to("#phone",{rotationY:0,x:0,opacity:1,duration:.95,ease:"power3.out"}).to("#phF",{scaleX:0,duration:1.7,ease:"none"},"+=.1").to("#phC",{filter:"blur(5px)",opacity:.3,duration:.45}).to("#phB",{opacity:1,scale:1,duration:.48,ease:"back.out(2.4)"},"-=.1");
-count(t3,"n3",7,2.3);onView("#p3",t3);
+count(t3,"n3",10,.4);onView("#p3",t3);
 
 /* WINNER stamp slam */
 gsap.from("#winnerStamp",{scale:2.4,opacity:0,rotation:-20,duration:.55,ease:"back.out(1.7)",scrollTrigger:{trigger:"#achievements",start:"top 72%",once:true}});
