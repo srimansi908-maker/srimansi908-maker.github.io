@@ -343,7 +343,8 @@ header{position:sticky;top:0;z-index:80;background:var(--indigo);border-bottom:v
 .foot{margin-top:56px;font-size:13px;color:rgba(255,255,255,.72);font-weight:600}
 
 @media(max-width:920px){
-  .links,.h-stk,.h-star,.h-spark,.float-svg,.nav-r .btn-white,.barcode{display:none}
+  .links,.h-stk,.h-star,.h-spark,.float-svg,.nav-r a.btn-white,.barcode{display:none}
+  #soundBtn{padding:6px 10px;font-size:13px}
   .wrap{padding:0 18px}
   .brand{font-size:16px}
   .nav .btn{padding:6px 12px;font-size:12.5px}
@@ -842,6 +843,7 @@ header{position:sticky;top:0;z-index:80;background:var(--indigo);border-bottom:v
 /* ============ WEB AUDIO SOUND ENGINE (OFF BY DEFAULT) ============ */
 let soundOn=false,audioCtx=null;
 function ensureAudio(){
+  try{if(navigator.audioSession)navigator.audioSession.type="playback";}catch(e){}
   if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audioCtx=new AC();}
   if(audioCtx&&audioCtx.state==="suspended")audioCtx.resume();
 }
@@ -873,10 +875,11 @@ if(soundBtn){
   soundBtn.addEventListener("click",()=>{
     soundOn=!soundOn;
     soundBtn.setAttribute("aria-pressed",String(soundOn));
-    soundBtn.textContent=soundOn?"🔊 Sound On":"🔇 Sound";
+    const isMob=window.innerWidth<=920;
+    soundBtn.textContent=soundOn?(isMob?"🔊":"🔊 Sound On"):(isMob?"🔇":"🔇 Sound");
     soundBtn.classList.toggle("btn-lime",soundOn);
     soundBtn.classList.toggle("btn-white",!soundOn);
-    if(soundOn){playFx("chime");if(window.scrollY<window.innerHeight&&typeof heroDrop==="function")setTimeout(heroDrop,250);}
+    if(soundOn){ensureAudio();playFx("chime");if(window.scrollY<window.innerHeight&&typeof heroDrop==="function")setTimeout(heroDrop,250);}
   });
 }
 document.addEventListener("click",e=>{
